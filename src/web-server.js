@@ -151,7 +151,9 @@ export class WebServer {
       // 2. GET /api/config & POST /api/config
       if (pathname === "/api/config") {
         if (method === "GET") {
-          const config = JSON.parse(fs.readFileSync(CONFIG_FILE, "utf-8"));
+          const fallbackFile = path.join(__dirname, "..", "config.example.json");
+          const target = fs.existsSync(CONFIG_FILE) ? CONFIG_FILE : fallbackFile;
+          const config = fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, "utf-8")) : {};
           return jsonResponse(config);
         } else if (method === "POST") {
           const body = await this.readBody(req);

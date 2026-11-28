@@ -44,13 +44,17 @@ function parseArgs() {
 }
 
 function loadConfig() {
+  const examplePath = path.join(__dirname, "config.example.json");
   try {
     if (fsSync.existsSync(CONFIG_PATH)) {
-      const content = fsSync.readFileSync(CONFIG_PATH, "utf8");
-      return JSON.parse(content);
+      return JSON.parse(fsSync.readFileSync(CONFIG_PATH, "utf8"));
+    }
+    if (fsSync.existsSync(examplePath)) {
+      console.log("[Config] config.json not found — using config.example.json defaults. Save settings in the Web UI to create config.json.");
+      return JSON.parse(fsSync.readFileSync(examplePath, "utf8"));
     }
   } catch (err) {
-    console.warn(`[Config] Failed to read config.json: ${err.message}`);
+    console.warn(`[Config] Failed to read config: ${err.message}`);
   }
   return {};
 }
@@ -469,6 +473,14 @@ async function main() {
 
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
+
+  // Prevent unhandled LLM, network, or pathfinder errors from crashing the process
+  process.on("unhandledRejection", (reason) => {
+    console.error("[Runtime Guard] Unhandled Promise Rejection:", reason?.message || reason);
+  });
+  process.on("uncaughtException", (err) => {
+    console.error("[Runtime Guard] Uncaught Exception:", err?.message || err);
+  });
 }
 
 main().catch((err) => {

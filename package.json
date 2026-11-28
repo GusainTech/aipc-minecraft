@@ -1,40 +1,22 @@
 {
-  "name": "companion",
-  "version": "0.5.0",
+  "name": "aipc-minecraft",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "The Aro companion: the Minecraft friend's code, by area.",
+  "main": "index.js",
+  "description": "Autonomous multi-model AI Minecraft companion with real-time Web UI, schematic building, and place memory bank.",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=20.0.0"
   },
   "scripts": {
-    "postinstall": "node scripts/setup-runtime.js",
-    "prestart": "node scripts/setup-runtime.js",
-    "prestart:headless": "node scripts/setup-runtime.js",
-    "pretest": "node scripts/setup-runtime.js",
-    "start": "node ../products/studio/start.js",
-    "start:headless": "node ../products/studio/start.js --no-browser",
-    "test": "node --test --test-concurrency=6 */test/*.test.js ../products/studio/test/*.test.js ../eval/test/*.test.js",
-    "test:ui": "playwright test --config ../products/studio/playwright.config.js",
-    "check": "node scripts/check.js"
+    "start": "node index.js",
+    "start:bot": "node index.js --auto-start",
+    "start:headless": "node index.js --no-web --auto-start",
+    "check": "node -e \"import('node:child_process').then(({execFileSync})=>['index.js','src/action-executor.js','src/ai-provider.js','src/idle-agent.js','src/memory-bank.js','src/perception.js','src/permission-guard.js','src/schematic-manager.js','src/web-server.js'].forEach(f=>execFileSync(process.execPath,['--check',f],{stdio:'inherit'})))\""
   },
   "dependencies": {
-    "fflate": "0.8.3",
-    "minecraft-data": "3.117.0",
-    "mineflayer": "4.39.0",
-    "mineflayer-pathfinder": "2.4.5",
-    "pngjs": "7.0.0",
-    "prismarine-block": "1.23.0",
-    "prismarine-chat": "1.13.0",
-    "prismarine-physics": "1.11.1",
-    "prismarine-world": "3.7.0",
-    "vec3": "0.1.10",
-    "yaml": "2.9.1"
-  },
-  "devDependencies": {
-    "@playwright/test": "1.63.0"
-  },
-  "overrides": {
-    "uuid": "11.1.1"
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "vec3": "^0.1.10"
   }
 }

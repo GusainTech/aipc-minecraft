@@ -1,7 +1,0 @@
-@@ -2947,3 +2947,6 @@ module.exports =
-     }
-   }
- }
-+
-+// Kindred's explicit, pinned experimental 26.3 registry. See patches/minecraft-26.3/manifest.json.
-+module.exports.pc['26.3'] = require('./kindred-26.3.json')

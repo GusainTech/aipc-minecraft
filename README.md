@@ -48,11 +48,26 @@ Comes with a **Spotify & YouTube-inspired dark Web Management Interface** (`http
 
 ## 🚀 Quick Start
 
-### 1. Start the Companion App
-From inside the `AiPC` directory:
+### 1. Clone & Install
+```bash
+git clone https://github.com/GusainTech/aipc-minecraft.git
+cd aipc-minecraft
+npm install
+```
+
+### 2. Configure
+Copy `config.example.json` to `config.json` (or configure directly inside the Web UI):
+```bash
+cp config.example.json config.json
+```
+*(On Windows PowerShell: `Copy-Item config.example.json config.json`)*
+
+### 3. Start the Companion App
 ```bash
 node index.js
 ```
+*(Or `npm start`)*
+
 The console will display:
 ```text
 =========================================
