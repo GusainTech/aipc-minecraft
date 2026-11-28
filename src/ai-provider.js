@@ -40,7 +40,7 @@ ONLY use actions from this exact list:
 - build_schematic: { "filename": string }
 - combat: { "target": string } (Attacks a specific nearby hostile mob)
 - flee: {} (Sprints away from nearby threats)
-- equip: { "item_name": "iron_sword" | "axe" | "pickaxe", "destination": "hand" }
+- equip: { "item_name": "iron_sword" | "axe" | "diamond_helmet", "destination": "hand" | "head" | "torso" | "legs" | "feet" } (Armor pieces auto-equip to head/torso/legs/feet!)
 - eat: {}
 - drop: { "item_name": string, "count": number }
 - sleep: {}
@@ -125,7 +125,7 @@ export class AIProvider {
     }
   }
 
-  async decide(observation, conversationHistory = []) {
+  async decide(observation, conversationHistory = [], lastCommandReport = null) {
     const pastTurns = conversationHistory.slice(0, -1);
     const currentTurn = conversationHistory[conversationHistory.length - 1] || { sender: "Master", text: "" };
 
@@ -136,9 +136,18 @@ export class AIProvider {
       return `[Past message from ${c.sender}]: ${c.text}`;
     }).join("\n");
 
+    const deltaSection = lastCommandReport
+      ? `\nLast Completed Command Delta (${lastCommandReport.seconds_ago}s ago, took ${lastCommandReport.duration_sec}s):\n${JSON.stringify({
+          command: lastCommandReport.command,
+          moved_blocks: lastCommandReport.moved_blocks,
+          inventory_delta: lastCommandReport.inventory_delta,
+          actions_summary: lastCommandReport.actions_summary,
+        })}\n`
+      : "";
+
     const userPrompt = `Current Game State:
 ${JSON.stringify(observation)}
-
+${deltaSection}
 Past Context (Already handled — DO NOT re-execute old commands):
 ${pastLines || "(None)"}
 

@@ -111,7 +111,16 @@ export class Perception {
       ? (this.bot.pathfinder.isMoving() ? "moving_to_goal" : "goal_reached_waiting")
       : "idle";
 
+    const tod = this.bot.time?.timeOfDay ?? 0;
+    const mcPhase = tod < 12000 ? "day" : tod < 13000 ? "sunset" : tod < 23000 ? "night" : "sunrise";
+
     return {
+      time: {
+        irl_time: new Date().toLocaleTimeString(),
+        mc_day: this.bot.time?.day ?? 0,
+        mc_time_of_day: tod,
+        mc_phase: mcPhase,
+      },
       bot: {
         username: this.bot.username,
         position: {
@@ -123,6 +132,9 @@ export class Perception {
         food,
         dimension: this.bot.game?.dimension || "overworld",
         is_in_water: this.bot.entity.isInWater || false,
+        is_sleeping: Boolean(this.bot.isSleeping),
+        is_sneaking: Boolean(this.bot.getControlState?.("sneak")),
+        is_sprinting: Boolean(this.bot.getControlState?.("sprint")),
         is_riding_vehicle: Boolean(this.bot.vehicle),
         vehicle_name: this.bot.vehicle?.name || null,
         vehicle_passengers: this.bot.vehicle?.passengers?.map(p => p.username || p.name).filter(Boolean) || [],

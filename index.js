@@ -352,6 +352,12 @@ class AiPCController {
       return { success: false, reason: "unauthorized_silently_dropped" };
     }
 
+    // Ignore server command echo spam (e.g. "Teleported ...", "Gave ...", "Removed ...")
+    if (!isWeb && message.endsWith("]") && /^(Teleported|Gave|Removed|Set|Cleared)\b/i.test(message)) {
+      console.log(`[Chat] Ignored server command echo: ${message}`);
+      return { success: true, ignored_echo: true };
+    }
+
     console.log(`[Chat] <${sender}> ${message}`);
 
     // 2. Direct Fast Commands
@@ -394,10 +400,22 @@ class AiPCController {
 
     if (this.idleAgent) this.idleAgent.setBusy(true);
 
+    // Snapshot before-command state for accurate state-delta reporting on next turn
+    const startMs = Date.now();
+    const startObs = this.perception ? this.perception.getSnapshot() : { bot: { position: { x: 0, y: 0, z: 0 }, health: 20, food: 20 }, inventory: {} };
+
     try {
       const MAX_AUTO_STEPS = 3;
       let lastDecision = null;
       let allActionResults = [];
+
+      // Compute seconds elapsed since previous command finished
+      const prevReport = this.lastCommandReport
+        ? {
+            ...this.lastCommandReport,
+            seconds_ago: Math.round((Date.now() - this.lastCommandReport.completed_at_ms) / 1000),
+          }
+        : null;
 
       for (let step = 0; step < MAX_AUTO_STEPS; step++) {
         if (loopToken !== this.activeLoopToken) break;
@@ -409,7 +427,7 @@ class AiPCController {
           console.log(`[AI] Re-evaluating multi-step / recovery (step ${step + 1}/${MAX_AUTO_STEPS})...`);
         }
 
-        const decision = await this.aiProvider.decide(observation, this.chatHistory);
+        const decision = await this.aiProvider.decide(observation, this.chatHistory, prevReport);
         lastDecision = decision;
 
         if (decision.thought) {
@@ -461,6 +479,32 @@ class AiPCController {
         if (this.chatHistory.length > 12) this.chatHistory.shift();
 
         await new Promise((r) => setTimeout(r, 1000));
+      }
+
+      // Compute Before -> After state delta report for the next LLM turn
+      if (this.perception) {
+        const endObs = this.perception.getSnapshot();
+        const invDelta = [];
+        const allKeys = new Set([...Object.keys(startObs.inventory || {}), ...Object.keys(endObs.inventory || {})]);
+        for (const k of allKeys) {
+          const diff = (endObs.inventory?.[k] || 0) - (startObs.inventory?.[k] || 0);
+          if (diff !== 0) invDelta.push(`${diff > 0 ? "+" : ""}${diff} ${k}`);
+        }
+        const sPos = startObs.bot?.position || { x: 0, y: 0, z: 0 };
+        const ePos = endObs.bot?.position || { x: 0, y: 0, z: 0 };
+        const movedDist = Math.round(Math.hypot(ePos.x - sPos.x, ePos.y - sPos.y, ePos.z - sPos.z));
+
+        this.lastCommandReport = {
+          command: message,
+          started_irl: startObs.time?.irl_time,
+          duration_sec: +((Date.now() - startMs) / 1000).toFixed(1),
+          pos_before: sPos,
+          pos_after: ePos,
+          moved_blocks: movedDist,
+          inventory_delta: invDelta,
+          actions_summary: allActionResults,
+          completed_at_ms: Date.now(),
+        };
       }
 
       return {

@@ -205,6 +205,12 @@ export class ActionExecutor {
     try {
       if (this.bot.vehicle) await this.dismount();
       this.useTravelMovements();
+      const dist = this.bot.entity.position.distanceTo(new Vec3(x, y, z));
+      if (dist > 50) {
+        // Long-distance travel: set continuous goal instead of blocking on a single A* pass
+        this.bot.pathfinder.setGoal(new goals.GoalNear(x, y, z, 2), false);
+        return { success: true, navigating_long_distance: true, distance: Math.round(dist), target: { x, y, z } };
+      }
       await this.bot.pathfinder.goto(new goals.GoalNear(x, y, z, 1.5));
       return { success: true, arrived: { x, y, z } };
     } catch (err) {
@@ -272,25 +278,65 @@ export class ActionExecutor {
     return { success: choppedCount > 0, chopped: choppedCount };
   }
 
+  countInventoryItem(itemName) {
+    const query = itemName.toLowerCase().trim();
+    return this.bot.inventory.items()
+      .filter((i) => i.name === query || i.name.includes(query))
+      .reduce((sum, i) => sum + i.count, 0);
+  }
+
+  expectedDropName(blockQuery) {
+    const q = blockQuery.toLowerCase().trim();
+    if (q === "grass" || q === "grass_block") return "dirt";
+    if (q === "stone") return "cobblestone";
+    if (q === "coal" || q === "coal_ore") return "coal";
+    if (q === "diamond" || q === "diamond_ore") return "diamond";
+    if (q === "iron" || q === "iron_ore") return "raw_iron";
+    return q;
+  }
+
   async collect(params = {}) {
     const itemName = (params.item_name || params.block_name || "").toLowerCase().trim();
-    const count = Math.min(params.count || 1, 16);
+    const count = Math.min(Math.max(Number(params.count) || 1, 1), 32);
     if (!itemName) return { success: false, reason: "missing_item_name" };
 
     if (itemName === "wood" || itemName === "tree" || itemName.includes("log")) {
       return this.chopTree({ count });
     }
 
-    let collected = 0;
-    for (let i = 0; i < count; i++) {
-      const res = await this.dig({ block_name: itemName });
+    const dropName = this.expectedDropName(itemName);
+    const startInvCount = this.countInventoryItem(dropName);
+    let dugCount = 0;
+    let gained = 0;
+
+    // Loop until we verify `count` items gained in inventory (with safety cap)
+    for (let attempt = 0; attempt < count * 2; attempt++) {
+      const res = await this.dig({ block_name: itemName, count: 1 });
       if (!res.success) break;
-      collected++;
+      dugCount++;
+
+      // Brief pause to allow item pickup entity absorption
+      await new Promise((r) => setTimeout(r, 350));
+      gained = this.countInventoryItem(dropName) - startInvCount;
+      if (gained >= count || dugCount >= count + 2) break;
     }
-    return { success: collected > 0, collected };
+
+    gained = Math.max(0, this.countInventoryItem(dropName) - startInvCount);
+    return {
+      success: dugCount > 0,
+      target_count: count,
+      blocks_dug: dugCount,
+      collected_in_inventory: gained,
+      verified: gained >= count || dugCount >= count,
+    };
   }
 
   async dig(params) {
+    // Delegate multi-block dig requests to verified collect loop
+    if (params.block_name && Number(params.count) > 1 && params.x == null) {
+      return this.collect({ block_name: params.block_name, count: Number(params.count) });
+    }
+
     let targetBlock = null;
 
     if (params.x != null && params.y != null && params.z != null) {
@@ -597,9 +643,18 @@ export class ActionExecutor {
 
     if (!item) return { success: false, reason: "item_not_found" };
 
+    // Auto-resolve armor slots if caller passed "hand" or omitted destination for armor
+    let slot = destination || "hand";
+    if (slot === "hand") {
+      if (item.name.endsWith("_helmet")) slot = "head";
+      else if (item.name.endsWith("_chestplate")) slot = "torso";
+      else if (item.name.endsWith("_leggings")) slot = "legs";
+      else if (item.name.endsWith("_boots")) slot = "feet";
+    }
+
     try {
-      await this.bot.equip(item, destination);
-      return { success: true, equipped: item.name };
+      await this.bot.equip(item, slot);
+      return { success: true, equipped: item.name, slot };
     } catch (err) {
       return { success: false, error: err.message };
     }
