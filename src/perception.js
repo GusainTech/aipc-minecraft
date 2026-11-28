@@ -3,9 +3,10 @@
  * Extracts dense, grounded, hallucination-resistant state snapshots from Mineflayer.
  */
 export class Perception {
-  constructor(bot, memoryBank = null) {
+  constructor(bot, memoryBank = null, actionExecutor = null) {
     this.bot = bot;
     this.memoryBank = memoryBank;
+    this.actionExecutor = actionExecutor;
   }
 
   getSnapshot() {
@@ -57,7 +58,23 @@ export class Perception {
       };
 
       if (entity.type === "player") {
-        nearbyPlayers.push(entityData);
+        const speed = entity.velocity ? Math.hypot(entity.velocity.x, entity.velocity.z) : 0;
+        const pBlock = this.bot.blockAt(entity.position);
+        const inWater = Boolean(pBlock && pBlock.name === "water");
+        const isRiding = Boolean(entity.vehicle);
+        let activity = "standing";
+        if (isRiding) activity = `riding_${entity.vehicle.name || "vehicle"}`;
+        else if (inWater) activity = "swimming";
+        else if (speed > 0.18) activity = "running";
+        else if (speed > 0.03) activity = "walking";
+
+        nearbyPlayers.push({
+          ...entityData,
+          holding: entity.heldItem?.name || null,
+          activity,
+          is_in_water: inWater,
+          is_riding_vehicle: isRiding,
+        });
       } else if (entityName.includes("boat") || entityName.includes("raft")) {
         nearbyBoats.push(entityData);
       } else if (entity.type === "hostile" || HOSTILE_NAMES.has(entityName) || (entity.type === "mob" && entity.kind === "Hostile mobs")) {
@@ -110,8 +127,10 @@ export class Perception {
         vehicle_name: this.bot.vehicle?.name || null,
         vehicle_passengers: this.bot.vehicle?.passengers?.map(p => p.username || p.name).filter(Boolean) || [],
         active_navigation: activeGoal,
+        current_task: this.actionExecutor?.currentTask || "idle",
         held_item: this.bot.heldItem?.name || null,
       },
+      recent_action_results: this.actionExecutor?.recentResults || [],
       inventory,
       nearby_players: nearbyPlayers.slice(0, 6),
       nearby_hostiles: nearbyHostiles.slice(0, 6),

@@ -153,14 +153,22 @@ export class IdleAgent {
     if (this.bot.pathfinder?.isMoving() && !this.bot.targetDigBlock && !this.bot.vehicle) {
       if (this.lastPos && currentPos.distanceTo(this.lastPos) < 0.25) {
         this.stuckCount++;
-        if (this.stuckCount >= 5) {
-          console.warn("[IdleAgent] Pathfinder stuck for 10s. Resetting path and hopping free...");
+        if (this.stuckCount === 4) {
+          // Gentle nudge: jump + sideways strafe without cancelling active GoalFollow
+          console.warn("[IdleAgent] Minor obstacle detected. Jumping & strafing around...");
+          const dir = Math.random() > 0.5 ? "left" : "right";
+          this.bot.setControlState("jump", true);
+          this.bot.setControlState(dir, true);
+          setTimeout(() => {
+            if (this.bot) {
+              this.bot.setControlState("jump", false);
+              this.bot.setControlState(dir, false);
+            }
+          }, 450);
+        } else if (this.stuckCount >= 8) {
+          console.warn("[IdleAgent] Pathfinder wedged for 16s. Resetting path cleanly...");
           this.bot.pathfinder.setGoal(null);
           this.bot.clearControlStates();
-          this.bot.setControlState("jump", true);
-          setTimeout(() => {
-            if (this.bot) this.bot.setControlState("jump", false);
-          }, 500);
           this.stuckCount = 0;
           return;
         }
@@ -173,10 +181,10 @@ export class IdleAgent {
       this.lastPos = null;
     }
 
-    // Do not interrupt active AI actions or boat riding
-    if (this.busy || this.bot.vehicle) return;
+    // Do not interrupt active AI actions, existing pathfinder goals, or boat riding
+    if (this.busy || this.bot.vehicle || this.bot.pathfinder?.goal) return;
 
-    // 5. Autonomous Idle Behavior
+    // 5. Autonomous Idle Behavior (Only engages when pathfinder has NO active goal)
     if (this.idleMode === "follow_master") {
       const allowed = this.permissionGuard.getAllowedPlayers();
       if (allowed.length === 0) return;
@@ -193,12 +201,6 @@ export class IdleAgent {
       }
 
       if (!master) return;
-
-      // Prevent goal thrashing: if already following this master, do NOT overwrite GoalFollow!
-      const currentGoal = this.bot.pathfinder?.goal;
-      if (currentGoal instanceof goals.GoalFollow && currentGoal.entity?.id === master.id) {
-        return;
-      }
 
       const dist = currentPos.distanceTo(master.position);
       if (dist > 3.5) {

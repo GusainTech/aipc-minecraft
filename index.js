@@ -195,8 +195,8 @@ class AiPCController {
       this.isConnected = true;
       console.log(`\n[Bot] ✨ Successfully spawned in Minecraft as "${bot.username}"!`);
 
-      this.perception = new Perception(bot, this.memoryBank);
       this.actionExecutor = new ActionExecutor(bot, this.schematicManager, this.memoryBank);
+      this.perception = new Perception(bot, this.memoryBank, this.actionExecutor);
       this.actionExecutor.onPlaceSaved = (place) => {
         console.log(`[Memory] AI autonomously saved place: "${place.name}" (${place.x}, ${place.y}, ${place.z})`);
         if (this.webServer) {
@@ -361,6 +361,7 @@ class AiPCController {
       const arg = parts.slice(1).join(" ");
 
       if (cmd === "stop") {
+        this.activeLoopToken = (this.activeLoopToken || 0) + 1;
         this.actionExecutor?.stop();
         if (this.bot && this.isConnected) this.bot.chat("Stopped all current actions.");
         return { success: true, command: "stop" };
@@ -383,49 +384,91 @@ class AiPCController {
       }
     }
 
-    // 3. AI Cognitive Loop with Real-Time Execution Feedback
+    // 3. AI Cognitive Loop with Continuous Re-Planning & Execution Feedback
     const allowedMasters = this.permissionGuard.getAllowedPlayers();
     const effectiveSender = (isWeb && allowedMasters.length > 0) ? allowedMasters[0] : sender;
 
+    const loopToken = (this.activeLoopToken = (this.activeLoopToken || 0) + 1);
     this.chatHistory.push({ role: "user", sender: effectiveSender, text: message });
     if (this.chatHistory.length > 12) this.chatHistory.shift();
 
     if (this.idleAgent) this.idleAgent.setBusy(true);
 
     try {
-      const observation = this.perception ? this.perception.getSnapshot() : { bot: { position: { x: 0, y: 0, z: 0 } } };
-      console.log(`[AI] Processing command "${message}" via ${this.config.ai?.provider || "gemini"}...`);
-      const decision = await this.aiProvider.decide(observation, this.chatHistory);
+      const MAX_AUTO_STEPS = 3;
+      let lastDecision = null;
+      let allActionResults = [];
 
-      if (decision.thought) {
-        console.log(`[AI Thought] 💭 ${decision.thought}`);
-      }
+      for (let step = 0; step < MAX_AUTO_STEPS; step++) {
+        if (loopToken !== this.activeLoopToken) break;
 
-      if (decision.speech) {
-        console.log(`[AI Speech] 💬 ${decision.speech}`);
-        if (this.bot && this.isConnected) {
-          this.bot.chat(decision.speech);
+        const observation = this.perception ? this.perception.getSnapshot() : { bot: { position: { x: 0, y: 0, z: 0 } } };
+        if (step === 0) {
+          console.log(`[AI] Processing command "${message}" via ${this.config.ai?.provider || "gemini"}...`);
+        } else {
+          console.log(`[AI] Re-evaluating multi-step / recovery (step ${step + 1}/${MAX_AUTO_STEPS})...`);
         }
-      }
 
-      const actionResults = [];
-      if (Array.isArray(decision.actions) && this.actionExecutor) {
-        for (const act of decision.actions) {
-          const res = await this.actionExecutor.execute(act, effectiveSender);
-          actionResults.push({ action: act.action, result: res });
-          console.log(`[ActionExecutor Result] ${act.action} ->`, JSON.stringify(res));
+        const decision = await this.aiProvider.decide(observation, this.chatHistory);
+        lastDecision = decision;
+
+        if (decision.thought) {
+          console.log(`[AI Thought] 💭 ${decision.thought}`);
         }
+
+        if (decision.speech) {
+          console.log(`[AI Speech] 💬 ${decision.speech}`);
+          if (this.bot && this.isConnected) {
+            this.bot.chat(decision.speech);
+          }
+        }
+
+        const stepResults = [];
+        let hasFailure = false;
+        if (Array.isArray(decision.actions) && this.actionExecutor) {
+          for (const act of decision.actions) {
+            if (loopToken !== this.activeLoopToken) break;
+            const res = await this.actionExecutor.execute(act, effectiveSender);
+            stepResults.push({ action: act.action, result: res });
+            allActionResults.push({ action: act.action, result: res });
+            console.log(`[ActionExecutor Result] ${act.action} ->`, JSON.stringify(res));
+            if (res && res.success === false) hasFailure = true;
+          }
+        }
+
+        this.chatHistory.push({
+          role: "assistant",
+          sender: this.bot?.username || "AiPC",
+          text: decision.speech || "",
+          results: stepResults,
+        });
+        if (this.chatHistory.length > 12) this.chatHistory.shift();
+
+        // Stop looping if no actions ran, or if user/bot stopped, or if goal is complete
+        const ranFollowOrStop = stepResults.some((r) => r.action === "follow" || r.action === "stop");
+        const shouldContinue = (decision.continue_goal || hasFailure) && stepResults.length > 0 && !ranFollowOrStop;
+
+        if (!shouldContinue || step + 1 >= MAX_AUTO_STEPS) break;
+
+        // Add synthetic continuation prompt for next step
+        this.chatHistory.push({
+          role: "user",
+          sender: "System",
+          text: hasFailure
+            ? "The previous action failed. Check the updated observation and results: either try a different approach or inform the master honestly and stop (set continue_goal: false)."
+            : "Previous step succeeded. Continue the next step of the master's request, or set actions: [] and continue_goal: false if done.",
+        });
+        if (this.chatHistory.length > 12) this.chatHistory.shift();
+
+        await new Promise((r) => setTimeout(r, 1000));
       }
 
-      this.chatHistory.push({
-        role: "assistant",
-        sender: this.bot?.username || "AiPC",
-        text: decision.speech || "",
-        results: actionResults,
-      });
-      if (this.chatHistory.length > 12) this.chatHistory.shift();
-
-      return { success: true, text: decision.speech || decision.thought || "Action executed", decision, actionResults };
+      return {
+        success: true,
+        text: lastDecision?.speech || lastDecision?.thought || "Action executed",
+        decision: lastDecision,
+        actionResults: allActionResults,
+      };
     } catch (err) {
       console.error("[AI Error]", err.message);
       if (this.bot && this.isConnected) {

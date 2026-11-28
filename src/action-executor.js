@@ -20,6 +20,8 @@ export class ActionExecutor {
     this.travelMovements = null;
     this.miningMovements = null;
     this.onPlaceSaved = null;
+    this.currentTask = "idle";
+    this.recentResults = [];
 
     if (!this.bot.pathfinder) {
       this.bot.loadPlugin(pathfinder);
@@ -93,61 +95,73 @@ export class ActionExecutor {
   async execute(actionObj, sender = null) {
     const { action, params = {} } = actionObj;
     console.log(`[ActionExecutor] Executing: ${action}`, params);
+    this.currentTask = `${action}${params.target ? ` (${params.target})` : params.name ? ` (${params.name})` : ""}`;
 
+    let result;
     switch (action) {
       case "follow":
-        return this.follow(params.target || sender, sender);
+        result = await this.follow(params.target || sender, sender); break;
       case "chop_tree":
       case "chop":
-        return this.chopTree(params);
+        result = await this.chopTree(params); break;
       case "collect":
-        return this.collect(params);
+        result = await this.collect(params); break;
       case "move_to":
-        return this.moveTo(params.x, params.y, params.z);
+        result = await this.moveTo(params.x, params.y, params.z); break;
       case "stop":
-        return this.stop();
+        result = this.stop(); break;
       case "dig":
-        return this.dig(params);
+        result = await this.dig(params); break;
       case "place":
-        return this.place(params);
+        result = await this.place(params); break;
       case "craft":
-        return this.craft(params.item_name, params.count);
+        result = await this.craft(params.item_name, params.count); break;
       case "build_schematic":
-        return this.buildSchematic(params.filename, params.origin);
+        result = await this.buildSchematic(params.filename, params.origin); break;
       case "combat":
-        return this.combat(params.target);
+        result = await this.combat(params.target); break;
       case "equip":
-        return this.equip(params.item_name, params.destination);
+        result = await this.equip(params.item_name, params.destination); break;
       case "eat":
-        return this.eat();
+        result = await this.eat(); break;
       case "mount_boat":
       case "ride_boat":
       case "sit_boat":
       case "boat":
-        return this.mountBoat();
+        result = await this.mountBoat(); break;
       case "dismount":
       case "exit_boat":
-        return this.dismount();
+        result = await this.dismount(); break;
       case "flee":
-        return this.flee(params);
+        result = await this.flee(params); break;
       case "drop":
-        return this.drop(params.item_name, params.count);
+        result = await this.drop(params.item_name, params.count); break;
       case "sleep":
-        return this.sleep();
+        result = await this.sleep(); break;
       case "wake":
-        return this.wake();
+        result = await this.wake(); break;
       case "remember_place":
-        return this.rememberPlace(params);
+        result = await this.rememberPlace(params); break;
       case "goto_place":
-        return this.gotoPlace(params.name);
+        result = await this.gotoPlace(params.name); break;
       case "list_places":
-        return this.listPlaces();
+        result = this.listPlaces(); break;
       case "delete_place":
-        return this.deletePlace(params.name);
+        result = this.deletePlace(params.name); break;
       default:
         console.warn(`[ActionExecutor] Unknown action: ${action}`);
-        return { success: false, reason: "unknown_action" };
+        result = { success: false, reason: "unknown_action" };
     }
+
+    if (action !== "follow" && action !== "flee") {
+      this.currentTask = this.bot.pathfinder?.goal ? "navigating" : "idle";
+    } else if (action === "stop" || !result?.success) {
+      this.currentTask = "idle";
+    }
+
+    this.recentResults.push({ action, ...result, at: new Date().toLocaleTimeString() });
+    if (this.recentResults.length > 5) this.recentResults.shift();
+    return result;
   }
 
   async follow(playerName, defaultSender = null) {

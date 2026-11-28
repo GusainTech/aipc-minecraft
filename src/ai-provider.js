@@ -18,6 +18,7 @@ ALWAYS respond ONLY with a valid JSON object matching this exact schema:
 {
   "thought": "Brief step-by-step reasoning grounded ONLY in the observation",
   "speech": "Short, direct reply in Minecraft chat (or null if no reply needed)",
+  "continue_goal": false,
   "actions": [
     {
       "action": "action_name",
@@ -25,6 +26,7 @@ ALWAYS respond ONLY with a valid JSON object matching this exact schema:
     }
   ]
 }
+Set "continue_goal": true ONLY if you are in the middle of a multi-step task (e.g. chop tree first, then craft planks) and need another turn after this action finishes. Always set false for "follow", "stop", or simple replies.
 
 ONLY use actions from this exact list:
 - follow: { "target": "me" } or { "target": "ExactPlayerName" }
@@ -275,12 +277,14 @@ Respond with ONE valid JSON object matching the schema.`;
       return {
         thought: parsed.thought || "",
         speech: parsed.speech || null,
+        continue_goal: Boolean(parsed.continue_goal),
         actions: Array.isArray(parsed.actions) ? parsed.actions : [],
       };
     } catch {
       return {
         thought: "JSON parse failed",
         speech: null,
+        continue_goal: false,
         actions: [],
       };
     }
