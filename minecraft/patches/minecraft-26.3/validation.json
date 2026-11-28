@@ -1,0 +1,480 @@
+{
+  "version": "26.3",
+  "protocol": 777,
+  "date": "2026-10-18",
+  "level": "vanilla_lan_smoke_tested",
+  "status": "experimental",
+  "environment": {
+    "edition": "Java",
+    "platform": "Windows",
+    "server": "User-created vanilla singleplayer world opened to LAN",
+    "uses_llm_in_native_probes": false,
+    "setup": "Dedicated QA actor; test-only commands on isolated platform. No human actor or world gamerule changed."
+  },
+  "evidence": [
+    {
+      "directory": ".work/live-26-probe-1792313892745",
+      "events_sha256": "49004df12b09543c527f3c88843293a5a31b22d4b6649649acaae895f3850f2e",
+      "source_manifest_sha256": "fbf880b319bc6321a09854891bed3bd724795eaa730d947767a522fd50df995f"
+    },
+    {
+      "directory": ".work/live-26-probe-1792314675349",
+      "events_sha256": "162f4dd537cd5ca8b2404b0e63078c064bc7381794058a258ec60921be538787",
+      "source_manifest_sha256": "00fb319656c8e1bb70a585877b5519c011b8328912ad4aab3a24721ec85fe6ba"
+    },
+    {
+      "directory": ".work/live-26-probe-1792315096123",
+      "events_sha256": "2ca7c7a744129053fce69921b077de3f3cf23444decc2a556f70dc26fc272a53",
+      "source_manifest_sha256": "39125e1204642021fd2493717b8bd6a2cff485cff544e7e7fb44502234003149"
+    },
+    {
+      "directory": ".work/live-26-bed-1792316180221",
+      "events_sha256": "dbe491639396106d01f940bb0ca4dbe82221cb7e43ff8f0e0ea16f7ecafb9fc1",
+      "source_manifest_sha256": "9ba550c6aa5319a48ed8c7f60fe6762e5a147c6a5e389defc71bf042eb20c70b",
+      "scope": "Frozen pre-fix reproduction of the bed physical-waypoint/grid-goal timeout."
+    },
+    {
+      "directory": ".work/live-26-bed-1792316480482",
+      "events_sha256": "85c315a9ca3c9abffb90b3abc37b45e63682e7f7a0bb6025037a041db5e88a99",
+      "source_manifest_sha256": "6a68dd865714920d5a7146fe543748e53cdfc1c1b14677b4d025c527a79c0671",
+      "scope": "Intermediate fixed-source bed moves; later chest probe aborted by a diagnostic logger serializing a world object. The aborted chest attempt is excluded from positive evidence."
+    },
+    {
+      "directory": ".work/live-26-bed-1792316674583",
+      "events_sha256": "1e0cb5a84dd4cc08ded38611ef1809f2b75777c9d699313cef3851ac88452820",
+      "source_manifest_sha256": "6a68dd865714920d5a7146fe543748e53cdfc1c1b14677b4d025c527a79c0671",
+      "scope": "Single chest transfer workflow and bread consumption; separate later login confirms delayed inventory decrement."
+    },
+    {
+      "directory": ".work/live-26-bed-1792316930842",
+      "events_sha256": "11f99042181c9e371ab59478fd90aa64bee378aaf5d960e4d921ad3874144059",
+      "source_manifest_sha256": "b671ba2f8a54a11372fa8c654c00454dc914f21fe88725a8d4932b60d5990b7e",
+      "scope": "Final fixed-source bed moves with explicit nominal/effective arrival receipts and policy traces."
+    },
+    {
+      "directory": ".work/live-26-dimension-1792317073614",
+      "events_sha256": "9bf57b70b91897db1a6d9e9feace7f4017823deedf0926f40818e54c9da71221",
+      "source_manifest_sha256": "85f40dca4e16c93f96ceb4ef615c0a8925b8181ddac93829f1dbc83627bcb03b",
+      "scope": "First command-driven Nether return; initial return camera frame unavailable."
+    },
+    {
+      "directory": ".work/live-26-dimension-1792317201415",
+      "events_sha256": "6101930a1edccd91553f9e66c685dc45ca01710a6d760fb187d1f8f39a66d55e",
+      "source_manifest_sha256": "a760034e1e467c81479f4e67594ddd57c61253f4dd6abf06f0dd7ad22eb23ec6",
+      "scope": "Repeated command-driven Nether return with ready camera frames and dimension-partitioned block queries."
+    }
+  ],
+  "verified": [
+    "Version discovery, reconnect/login, chunks and rendered direct observation",
+    "Bidirectional LAN chat and teleport acknowledgement",
+    "Server-confirmed existing/new block mining and placement; inventory pickup",
+    "Poplar log/planks, sticks, crafting table and wooden pickaxe crafting with a real 3x3 table",
+    "Straw-bed placement states and native inventory split into 16+1 stacks",
+    "Straw-bed foot/pillow contacts at local heights 0.25/0.3125",
+    "Shelf-mushroom south-facing age0/age1 collision and bounce; sneak suppression",
+    "Colored-bed collision/bounce",
+    "Actual inventory packets for block_transformer, provides_pottery_pattern, compostable, cooking_fuel and brewing_fuel; constant and reference number branches",
+    "Death notice, automatic respawn and later restored camera view",
+    "Bounded collect fallback after missing harvest tool and after blocked-path NoPath; alternate log broken and picked up, skipped log/stone untouched",
+    "Owned point-route handoff corrects the reproduced colored-bed grid/physical waypoint stall; final receipts distinguish nominal radius from the unchanged +0.05 arrival tolerance",
+    "Single chest open/deposit/withdraw/reopen with matching window changes and remaining counts",
+    "Bread consumption food18 to20; later reconnect confirms stack2 to1",
+    "Command-driven Overworld/Nether return with ready camera frames, current action scope and BlockKnowledge dimension partition"
+  ],
+  "collect_cases": [
+    {
+      "at": "2026-10-18T09:19:13.544Z",
+      "status": "completed",
+      "blocks_broken": 1,
+      "inventory_changes": {
+        "oak_log": 1
+      },
+      "skipped": [
+        {
+          "position": {
+            "x": 259,
+            "y": 101,
+            "z": 262
+          },
+          "name": "stone",
+          "status": "failed",
+          "reason": "harvest_tool_unavailable"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-18T09:21:12.334Z",
+      "status": "completed",
+      "blocks_broken": 1,
+      "inventory_changes": {
+        "oak_log": 1
+      },
+      "skipped": [
+        {
+          "position": {
+            "x": 263,
+            "y": 101,
+            "z": 258
+          },
+          "name": "oak_log",
+          "status": "partial",
+          "reason": "noPath"
+        }
+      ]
+    }
+  ],
+  "physics_scope": "Client trajectories sampled on a vanilla server with no additional position correction during each sampled drop. This is not an independent native Java client numerical trajectory comparison. Initial shelf trials overlapping adjacent support stone are excluded.",
+  "negative_results": [
+    "An initial straw-bed place omitted mandatory facing and correctly failed.",
+    "A nonexistent minecraft:brick pottery-pattern key was rejected; minecraft:angler was accepted.",
+    "Collection probes without configured world identity or before a ready camera frame had no known candidates; excluded from positive evidence.",
+    "Direct vision was temporarily unavailable immediately after respawn, then recovered.",
+    "The original south-side colored-bed timeout was reproduced before the fix. Its recorded cause and bounded corrected results are in bed_arrival; both final accepted samples remain outside the nominal radius.",
+    "One cold post-fix route search returned NoPath before reaching the terminal waypoint; the arrival fix does not address general route-search failures.",
+    "An intermediate diagnostic logger serialized an entire goal world object during chest inspection and was stopped. That unfinished chest attempt is excluded; the corrected logger was used for a separate completed probe.",
+    "Bread consumption while food was full failed as expected; a later hungry attempt is the positive evidence.",
+    "The first dimension return had an unavailable camera frame; a later repeated transition obtained ready frames in both dimensions.",
+    "A first bed-query attempt included an unsupported timeout_ms field and failed argument validation. Only the later valid dimension queries are positive evidence."
+  ],
+  "unverified": [
+    "Every new block/material property and collision state",
+    "Slime and all new movement mechanics; independent native-client numerical parity",
+    "Special recipes, component-bearing recipe results and all mixed-material variants",
+    "Gameplay effects of all component types; arbitrary reference keys were transport tests only",
+    "Other container/inventory workflows and food types, sleep, actual portal traversal, End, authenticated signed chat, all memory systems across dimensions, and long-duration compatibility. Separate companion runs have their own evidence; these bounded native probes do not establish it."
+  ],
+  "residual_setup": [
+    "Overworld QA stone platform spans x256..264,z256..264 at y100. Initial placement replaced air only; later temporary dirt was restored to stone. This list records known edits, not a final exhaustive block scan.",
+    "Straw bed foot258,101,261/head258,101,260; red bed foot260,101,258/head260,101,257; shelf mushroom262,101,261 age1 facing south with support stone262,101,260 remain.",
+    "Crafting table261,101,260 and poplar planks260,101,262 remain. Earlier stone mining at260,100,261 was recorded; the final individual floor cell was not rechecked after later fixture floor restoration.",
+    "Collect cage x262..264,y101..102,z257..259 and temporary candidate stone/logs were removed. Chest263,101,263 was emptied and restored to air, confirmed by a later block read.",
+    "An early QA dig removed an oak log at10,70,7 before the remote platform was prepared; that block was not restored in these probes.",
+    "QA spawnpoint remains259,101,263. Earlier death dropped QA test inventory; uncollected items may have despawned. Final QA inventory contains oak_log2 and bread1.",
+    "Nether visits used the existing bedrock roof near33.5,128,33.5 without placing structures. Nearby chunks were visited/generated and the QA Nether advancement was unlocked. No human actor, global time, weather or gamerule was changed.",
+    "Final QA state is Overworld survival at259.5,101,263.5, health20 and food20; temporary hunger effects expired. The actor left normally at2026-10-18T09:54:33.107Z."
+  ],
+  "bed_arrival": {
+    "target_position": {
+      "x": 260.5,
+      "y": 101.5625,
+      "z": 258.5
+    },
+    "cause": "The successful route final physical waypoint is shape-offset from its grid goal. Native waypoint tolerance stops walking in the adjacent feet grid cell, so the grid goal never reports arrival. The adapter now hands off only the owned, successful, stopped route with matching grounded clear footing to existing bounded refinement and final distance verification.",
+    "before": {
+      "at": "2026-10-18T09:36:48.200Z",
+      "status": "interrupted",
+      "timed_out": true,
+      "requested_range": 0.5,
+      "final_position": {
+        "x": 260.5356535651029,
+        "y": 101.5625,
+        "z": 259.036412915006
+      },
+      "distance_to_target": 0.5375964956077911,
+      "server_position_corrections": 0
+    },
+    "after": [
+      {
+        "at": "2026-10-18T09:49:13.671Z",
+        "status": "completed",
+        "distance_to_target": 0.5376645196463763,
+        "requested_range": 0.5,
+        "arrival_tolerance": 0.05,
+        "effective_arrival_threshold": 0.55,
+        "nominal_range_satisfied": false,
+        "coordinate_satisfied": true,
+        "refinement_steps": 0,
+        "server_position_corrections": 0
+      },
+      {
+        "at": "2026-10-18T09:49:16.693Z",
+        "status": "completed",
+        "distance_to_target": 0.1610266006628114,
+        "requested_range": 0.15,
+        "arrival_tolerance": 0.05,
+        "effective_arrival_threshold": 0.2,
+        "nominal_range_satisfied": false,
+        "coordinate_satisfied": true,
+        "refinement_steps": 7,
+        "server_position_corrections": 0
+      }
+    ],
+    "interpretation": "Accepted completion uses the pre-existing positive range + 0.05 threshold. Neither final sample reached its nominal requested radius. This fixes the reproduced route handoff, not general pathfinding or sub-block arrival accuracy."
+  },
+  "container_food": {
+    "chest_position": {
+      "x": 263,
+      "y": 101,
+      "z": 263
+    },
+    "transfers": [
+      {
+        "at": "2026-10-18T09:45:08.240Z",
+        "status": "completed",
+        "direction": "deposit",
+        "transferred": 2,
+        "evidence": {
+          "source_before": 2,
+          "source_after": 0,
+          "destination_before": 0,
+          "destination_after": 2,
+          "source_decrease": 2,
+          "destination_increase": 2,
+          "basis": "matching_window_changes_bounded_by_attempt"
+        }
+      },
+      {
+        "at": "2026-10-18T09:45:08.386Z",
+        "status": "completed",
+        "direction": "withdraw",
+        "transferred": 1,
+        "evidence": {
+          "source_before": 2,
+          "source_after": 1,
+          "destination_before": 0,
+          "destination_after": 1,
+          "source_decrease": 1,
+          "destination_increase": 1,
+          "basis": "matching_window_changes_bounded_by_attempt"
+        }
+      },
+      {
+        "at": "2026-10-18T09:45:08.536Z",
+        "status": "completed",
+        "direction": "withdraw",
+        "transferred": 1,
+        "evidence": {
+          "source_before": 1,
+          "source_after": 0,
+          "destination_before": 1,
+          "destination_after": 2,
+          "source_decrease": 1,
+          "destination_increase": 1,
+          "basis": "matching_window_changes_bounded_by_attempt"
+        }
+      }
+    ],
+    "reopened_chest_counts": [
+      {
+        "at": "2026-10-18T09:45:08.146Z",
+        "count": 0
+      },
+      {
+        "at": "2026-10-18T09:45:08.295Z",
+        "count": 2
+      },
+      {
+        "at": "2026-10-18T09:45:08.439Z",
+        "count": 1
+      },
+      {
+        "at": "2026-10-18T09:45:08.590Z",
+        "count": 0
+      }
+    ],
+    "bread": {
+      "at": "2026-10-18T09:45:48.862Z",
+      "status": "completed",
+      "food_before": 18,
+      "food_after": 20,
+      "immediate_inventory_changes": {},
+      "later_confirmed_at": "2026-10-18T09:49:00.749Z",
+      "later_bread_count": 1,
+      "note": "Immediate inventory acknowledgement lagged. The next connection confirmed the original two-item stack decreased to one."
+    },
+    "scope": "One single chest, oak-log transfers and one bread consumption. Other container and food behaviors remain unverified."
+  },
+  "dimension_transition": {
+    "method": "QA-only creative-mode server teleport to existing Nether roof and return; no portal traversal or new structure.",
+    "camera_frames": [
+      {
+        "at": "2026-10-18T09:53:41.151Z",
+        "dimension": "overworld",
+        "camera_ready": true
+      },
+      {
+        "at": "2026-10-18T09:53:45.113Z",
+        "dimension": "the_nether",
+        "camera_ready": true
+      },
+      {
+        "at": "2026-10-18T09:53:52.307Z",
+        "dimension": "overworld",
+        "camera_ready": true
+      }
+    ],
+    "current_knowledge": [
+      {
+        "at": "2026-10-18T09:53:41.194Z",
+        "dimension": "overworld",
+        "count": 46,
+        "record_dimensions": [
+          "overworld"
+        ],
+        "archive_dimensions": [
+          "overworld"
+        ]
+      },
+      {
+        "at": "2026-10-18T09:53:45.203Z",
+        "dimension": "the_nether",
+        "count": 24,
+        "record_dimensions": [
+          "the_nether"
+        ],
+        "archive_dimensions": [
+          "overworld",
+          "the_nether"
+        ]
+      },
+      {
+        "at": "2026-10-18T09:53:52.359Z",
+        "dimension": "overworld",
+        "count": 47,
+        "record_dimensions": [
+          "overworld"
+        ],
+        "archive_dimensions": [
+          "the_nether",
+          "overworld"
+        ]
+      }
+    ],
+    "same_bed_queries": [
+      {
+        "at": "2026-10-18T09:53:45.394Z",
+        "status": "completed",
+        "dimension": "the_nether",
+        "matching_blocks": 0
+      },
+      {
+        "at": "2026-10-18T09:53:52.421Z",
+        "status": "completed",
+        "dimension": "overworld",
+        "matching_blocks": 4
+      }
+    ],
+    "scope": "Dimension packets, rendered direct observation, action scope and BlockKnowledge current-query partition with retained per-dimension archives. Not all memory systems, actual portal traversal, End or Nether survival gameplay.",
+    "final_state": {
+      "at": "2026-10-18T09:54:33.034Z",
+      "dimension": "overworld",
+      "mode": "survival",
+      "position": {
+        "x": 259.5,
+        "y": 101,
+        "z": 263.5
+      },
+      "health": 20,
+      "food": 20,
+      "inventory": [
+        {
+          "name": "oak_log",
+          "count": 2
+        },
+        {
+          "name": "bread",
+          "count": 1
+        }
+      ]
+    },
+    "finished_at": "2026-10-18T09:54:33.107Z"
+  },
+  "external_stimuli": [
+    "QA joins/leaves were visible to the simultaneous companion run. The QA Nether advancement was announced at2026-10-18T09:51:46.455Z. These are recorded test stimuli, not spontaneous companion events."
+  ],
+  "sign_vehicle_rest_food": {
+    "date": "2026-10-20",
+    "script": "scripts/measure/live-sign-vehicle.js",
+    "evidence": [
+      {
+        "file": ".work/live-sign-vehicle/live-all-3.json",
+        "sha256": "41ee98c9817346cbd2526c61cf6741f11cbfc5fa8b3b6767e8d4fe7fd4bd74e8",
+        "result": "32 of 32 cases passed with server read-back; area removed and verified"
+      },
+      {
+        "file": ".work/live-sign-vehicle/live-sleep-1.json",
+        "sha256": "1debb3c390df40157fadf377229af5df57ab5db0116cde9ae8dd68a4600085e1",
+        "result": "daytime sleep refused twice as not_night; night sleep, wake and zombie refusal passed"
+      }
+    ],
+    "before": [
+      "write_sign: the old update_sign layout disconnected the companion (Failed to decode packet serverbound/minecraft:sign_update).",
+      "After mount, move/move_xz stalled for 8 seconds; dismount sent jump and stayed mounted; bot.vehicle never cleared.",
+      "wake reported still in bed right after the packet; sleep and full-hunger refusals surfaced only the generic interaction failure."
+    ],
+    "verified": [
+      "write_sign on a sign the companion placed, a rewrite of that sign, a /setblock standing sign and a wall sign: /data get block front_text matched every requested line, two runs each.",
+      "Boat and saddled horse mount confirmed by /execute on vehicle; move from a boat got off by holding sneak and walked to land; dismount confirmed by the server, two runs each.",
+      "Sleep at night and wake completed; daytime and a NoAI zombie 5 blocks away gave not_night and monsters_nearby, two runs each.",
+      "At 20 hunger bread was refused before any packet (food_full) while golden apple, honey bottle and suspicious stew were consumed; /clear counts confirmed, two runs each."
+    ],
+    "unverified": [
+      "Vehicle steering (not implemented: walking actions get off first).",
+      "Hanging signs, back faces, waxed signs and dyed text.",
+      "Chorus fruit and ominous bottle at full hunger (allowed by the same list; not consumed live).",
+      "Straw beds (Mineflayer does not treat them as beds)."
+    ],
+    "setup": "Dedicated QA actor KindredFixA on a forceloaded platform at x1200 z0 y200; /time set to night only when needed and restored with the same day count; all built blocks and entities removed and the forceload released."
+  },
+  "rotation_only_packets": {
+    "date": "2026-11-06",
+    "version": "26.3",
+    "protocol": 777,
+    "environment": "Fresh dedicated vanilla server on 127.0.0.1:25698, isolated test world, two synthetic offline players, no model or owner-world access.",
+    "official_wire_order": [
+      "entityId:VarInt",
+      "onGround:boolean",
+      "yaw:signed byte",
+      "pitch:signed byte"
+    ],
+    "before": "Installed staging 0.5.3 interpreted a horizontal 180-degree turn as pitch -pi with body yaw about 178.6 degrees. The obsolete trailing-onGround layout shifted all three fields.",
+    "after": {
+      "horizontal_notch_degrees": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        270
+      ],
+      "horizontal_decoded_pitch_degrees": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vertical_notch_degrees": [
+        45,
+        -45
+      ],
+      "vertical_mineflayer_pitch_degrees": [
+        -45,
+        45
+      ],
+      "cases_passed": 8,
+      "cases_total": 8,
+      "max_yaw_error_degrees": 1.4033418597069754e-14,
+      "max_pitch_error_degrees": 0
+    },
+    "offline_regression": "Independently authored wire bytes cover grounded true/false, signed yaw wraparound, positive/negative pitch and truncated payloads on 26.3 and 1.21.6. TCP fixtures run the real Mineflayer client through eight horizontal directions and both vertical 45-degree directions on both versions.",
+    "evidence": [
+      {
+        "file": "%LOCALAPPDATA%/Aro/verification/2026-11-06-followup/axis-look-probe.json",
+        "sha256": "b7234dfe1f71724c7e44361a29ba30bac8a2611cb45533d6ce3b18256b9458cb",
+        "result": "negative control with the installed staging dependency"
+      },
+      {
+        "file": "%LOCALAPPDATA%/Aro/verification/2026-11-06-followup/axis-fixed-probe.json",
+        "sha256": "5bb2c44cae8c00c00854a88e351600a7dd66a85e29c41102b5294aab1d118020",
+        "result": "8 of 8 bounded real-server rotation cases passed"
+      }
+    ],
+    "limits": [
+      "Live probes used grounded true; grounded false is covered by independent wire bytes and TCP fixtures.",
+      "This verifies received engine poses. Native rendered head appearance and human acceptance remain separate checks."
+    ],
+    "teardown": "Both synthetic players left, the dedicated server exited after stop, and the port-specific live lock was released."
+  }
+}

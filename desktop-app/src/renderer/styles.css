@@ -1,0 +1,1020 @@
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+button, textarea, input, select { font: inherit; }
+button { cursor: pointer; color: inherit; transition: background-color 160ms ease, color 160ms ease, opacity 140ms ease, transform 160ms var(--ease-out); }
+button:disabled { cursor: default; opacity: .42; }
+button:focus-visible, summary:focus-visible, input:focus-visible, #chat-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+#chat-scroll:focus-visible { outline-offset: -3px; }
+button:active:not(:disabled) { transform: translateY(1px); }
+[hidden] { display: none !important; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.app { position: relative; height: 100dvh; min-height: 480px; display: flex; background: var(--sidebar); }
+/* The window title strip: Windows takes a click here for dragging, and at the right end for its caption
+   buttons, before the page sees it (#208). Only the strip's own buttons are cut out, so every other click
+   target stays below it (checkTitleStrip, src/main/smoke-titlebar.js). */
+.window-titlebar { position: absolute; top: 0; left: env(titlebar-area-x, 0px); width: env(titlebar-area-width, 100%); height: 56px; padding: 6px 12px; z-index: 3; display: flex; align-items: center; gap: 4px; app-region: drag; user-select: none; }
+.window-titlebar button { app-region: no-drag; }
+/* Keep the update icon beside the version, with a fixed click target. */
+.titlebar-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.titlebar-actions button { flex: 0 0 32px; width: 32px; height: 32px; }
+.app-main { min-width: 0; min-height: 0; flex: 1; display: flex; flex-direction: column; background: var(--canvas); overflow: hidden; }
+.sidebar { position: relative; width: 280px; flex: 0 0 280px; padding: 64px 20px 14px; display: flex; flex-direction: column; border-right: 1px solid var(--sidebar-line); }
+/* Daily play (owner 2026-11-16): a ring beside Your account and a one-line popover, in the one blue peers use for usage. */
+.settings-button.usage-button { flex: 0 0 34px; width: 34px; height: 34px; padding: 7px; }
+.usage-button svg { width: 20px; height: 20px; }
+.usage-button[aria-expanded="true"] { background: var(--selected); }
+.usage-ring circle { fill: none; stroke-width: 2.6; }
+.usage-ring .usage-track { stroke: var(--line); }
+.usage-ring .usage-fill { stroke: #3b82f6; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.usage-pop { position: absolute; left: 20px; bottom: 66px; z-index: 5; width: 240px; display: grid; gap: 8px; padding: 12px 14px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--dialog); box-shadow: 0 6px 18px var(--shadow); }
+.usage-pop[hidden] { display: none; }
+.usage-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.usage-meta { display: flex; gap: 8px; color: var(--muted); }
+#usage-percent { color: var(--text); }
+.usage-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.usage-bar i { display: block; height: 100%; border-radius: 2px; background: #3b82f6; }
+.daily-notice { margin: 0 0 10px; padding: 10px 14px; border-radius: var(--radius-control); background: var(--surface); font-size: 14px; }
+.daily-notice[hidden] { display: none; }
+.daily-notice-detail { color: var(--muted); }
+.account-daily { display: grid; gap: 8px; padding: 2px 4px 14px; }
+.account-daily[hidden] { display: none; }
+.brand { display: flex; flex: 0 0 auto; align-items: center; align-self: flex-start; gap: 6px; margin: 0; padding: 8px 2px; height: 44px; border: 0; border-radius: var(--radius-control); background: transparent; }
+.brand:hover { background: var(--selected); }
+.wordmark { font-size: 16px; font-weight: 600; letter-spacing: -.65px; }
+/* The website's badge (owner, 2026-10-21: beta on the website and in the app). */
+.beta-badge { position: relative; top: 1px; padding: 2px 5px; border-radius: 999px; background: #fff0e6; color: #c2410c; font-size: 10px; font-weight: 600; line-height: 14px; letter-spacing: .04em; text-transform: uppercase; }
+@media (prefers-color-scheme: dark) { .beta-badge { background: #3a2417; color: #ffa36b; } }
+/* The version Aro runs, and the green download arrow that offers a downloaded update (#182, like the
+   update icon in other desktop apps' title bars); filled when the update is important. */
+.app-version { flex: 0 0 auto; white-space: nowrap; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.update-icon { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #e3f5e8; color: #1a7f37; }
+.update-icon svg { width: 16px; height: 16px; stroke-width: 2; }
+.update-icon:hover { background: #cdeed7; }
+.update-icon[data-urgent="true"] { background: #1a7f37; color: #ffffff; }
+.update-icon[data-urgent="true"]:hover { background: #156b2e; }
+.update-icon:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+    .update-icon { background: #183a23; color: #6fdc8c; }
+    .update-icon:hover { background: #1f4a2d; }
+    .update-icon[data-urgent="true"] { background: #2ea043; color: #ffffff; }
+    .update-icon[data-urgent="true"]:hover { background: #3fb950; }
+}
+/* After Restart now the whole window says Aro is updating, until the installer's own window takes over (#185). */
+#update-progress { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 24px; border: 0; border-radius: 0; box-shadow: none; background: var(--canvas); }
+#update-progress[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+#update-progress::backdrop { background: var(--canvas); backdrop-filter: none; }
+#update-progress p { margin: 0; color: var(--muted); }
+.update-spinner { width: 28px; height: 28px; margin-bottom: 4px; border: 2.5px solid var(--control-line); border-top-color: var(--text); border-radius: 50%; animation: invite-spin 900ms linear infinite; }
+/* Dark looks (navy, black) would sink into the dark sidebar and chat, so Aro gets a soft light behind it. */
+@media (prefers-color-scheme: dark) {
+    .identity .companion-avatar::before { content: ''; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(255, 255, 255, .1), rgba(255, 255, 255, .04) 60%, transparent); }
+    .chat-face { background: #3a3a3d; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+}
+.settings-button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 12px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); }
+.settings-button svg { width: 20px; height: 20px; }
+.settings-button:hover { background: var(--selected); color: var(--text); }
+.settings-button circle { fill: var(--sidebar); }
+/* The official Discord symbol (assets/README.md) as a mask in the text color: black in Light, white in Dark. */
+.discord-symbol { display: block; width: 20px; height: 15px; background: currentColor; mask: url('assets/discord-symbol.svg') center / contain no-repeat; }
+/* Join us on Discord on the waitlist: Discord's own colour with its symbol, as on the website (owner 2026-11-02). */
+button.discord-action { display: flex; align-items: center; justify-content: center; gap: 8px; border-color: transparent; background: #5865f2; color: #fff; }
+button.discord-action:hover:not(:disabled) { background: #4752c4; }
+.discord-action::before { content: ''; width: 20px; height: 15px; background: currentColor; mask: url('assets/discord-symbol.svg') center / contain no-repeat; }
+.sidebar-footer { display: flex; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid var(--sidebar-line); }
+/* With the Daily play ring the footer holds four controls: tighter, so the plan ("Free beta") still fits beside the name. */
+@media (min-width: 851px) {
+    .sidebar-footer:has(#usage-open:not([hidden])) { gap: 2px; }
+    .sidebar-footer:has(#usage-open:not([hidden])) .settings-button:not(.usage-button) { flex-basis: 38px; width: 38px; height: 38px; padding: 9px; }
+}
+.account-button { display: flex; flex: 1; min-width: 0; gap: 10px; align-items: center; padding: 8px; border: 0; border-radius: 12px; background: transparent; text-align: left; }
+.account-button:hover { background: var(--selected); }
+.account-avatar { position: relative; width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border: 1px solid var(--control-line); border-radius: 50%; }
+.account-avatar svg { width: 18px; height: 18px; }
+.account-label { display: flex; flex-direction: column; min-width: 0; gap: 4px; font-size: 12px; }
+.account-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#account-plan { min-height: 1lh; font-size: 11px; color: var(--muted); }
+/* The account window (owner 2026-11-04): who is signed in, then rows like Settings. */
+.account-actions { display: flex; flex-wrap: wrap; }
+.account-actions .settings-row, #account-panel > .settings-disclosure > summary { min-height: 48px; padding: 12px 4px; }
+.account-actions .settings-row { border-top: 1px solid var(--line); border-radius: 0; }
+.account-actions .settings-row:focus-visible, #account-panel > .settings-disclosure > summary:focus-visible { outline-offset: -2px; border-radius: 8px; }
+.account-identity { display: flex; flex: 1; min-width: 0; gap: 12px; align-items: center; }
+.account-identity-text { min-width: 0; }
+/* The account is a plain person icon, never the name's initial (owner 2026-11-16). */
+.account-dialog-avatar { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border: 1px solid var(--control-line); border-radius: 50%; }
+.account-dialog-avatar svg { width: 24px; height: 24px; }
+#account-heading { overflow-wrap: anywhere; }
+.account-actions:not(:has(button:not([hidden]))) { display: none; }
+.account-actions .wide { width: 100%; margin-top: 0; }
+#account-dialog { width: min(380px, calc(100vw - 48px)); }
+#account-dialog h2 { font-size: 20px; letter-spacing: -.5px; }
+#account-dialog .dialog-heading { margin-bottom: 18px; }
+#account-summary { overflow-wrap: anywhere; margin: 0; color: var(--muted); }
+#account-membership { border-top: 1px solid var(--line); }
+.account-plan-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 48px; padding: 12px 4px; font-size: 13px; font-weight: 500; }
+.account-plan-value { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; text-align: right; }
+.account-plan-value strong { font-weight: 400; }
+.account-plan-value span, .account-detail { color: var(--muted); font-size: 12px; line-height: 1.6; }
+#account-usage { font-size: 14px; margin: 0 4px 10px; }
+#account-meter { display: block; width: calc(100% - 8px); margin: 0 4px 14px; }
+#account-period { margin: -6px 4px 12px; }
+#account-invite-done { margin: -4px 4px 12px; }
+#account-notice { margin: 10px 4px 0; }
+#account-dialog .waitlist-card { margin-top: 0; }
+#account-dialog .waitlist-card:not([hidden]) ~ .account-actions .settings-row { margin-top: 12px; border-top: 0; }
+#account-meter { height: 5px; border: 0; appearance: none; }
+#account-meter::-webkit-progress-bar { background: var(--surface); border-radius: 5px; }
+#account-meter::-webkit-progress-value { background: #7ba9d9; border-radius: 5px; }
+.waitlist-card { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-control); }
+.waitlist-card strong { display: block; font-size: 14px; font-weight: 600; }
+.waitlist-card p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.waitlist-card .wide { margin-top: 14px; }
+.waitlist-card .text-button.wide, #play-guide-alt { margin-top: 8px; }
+.companion-space { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; align-items: center; padding: 12px 0 24px; gap: 20px; }
+/* Nothing in the sidebar overlaps (2026-11-24: at 1095x742 with Friends, Customize, the Watch card and Invite, the stack
+   was taller than its space and spilled over the lines above and below it). Only Aro's figure gives way: Play together,
+   the Watch card and Invite keep their size, and the figure (companion-avatar.css) shrinks into what is left. */
+.companion-space > :not(.app-header) { flex-shrink: 0; }
+.app-header { width: 100%; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.identity { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; width: 100%; gap: 0; }
+.identity-name { flex: none; }
+.identity > div { position: relative; max-width: 100%; text-align: center; }
+h1 { font-size: 24px; line-height: 1.2; font-weight: 550; letter-spacing: -.7px; margin: 0; overflow-wrap: anywhere; }
+.identity-name { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 6px; }
+/* Rename Aro (owner 2026-11-16: the name field in Customize was too hidden): a pencil right of the name opens Customize
+   with the name ready to type. The name stays centered; the pencil hangs outside it. */
+.identity-title { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
+.aro-rename { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 4px; display: grid; place-items: center; width: 28px; height: 28px;
+    padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; opacity: .55; }
+.aro-rename[hidden] { display: none; }
+.aro-rename:hover, .aro-rename:focus-visible { opacity: 1; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.aro-rename svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#status { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 220px; }
+.play-button, .primary { border: 0; background: var(--primary); color: var(--on-primary); border-radius: 999px; padding: 13px 16px; font-weight: 550; font-size: 14px; }
+.play-button { display: flex; gap: 9px; align-items: center; justify-content: center; white-space: nowrap; padding: 13px 18px; width: 192px; min-height: 44px; font-size: 13px; }
+.play-button:hover:not(:disabled), .primary:hover:not(:disabled) { background: var(--primary-hover); }
+.play-button svg { width: 18px; height: 18px; }
+/* Aro's view under Play together (owner 2026-11-12): an outlined pill the size of Play together (#530: the same height, icon and padding). It keeps its
+   place while Aro is out of the world, muted and disabled, so the sidebar does not move when Aro joins or leaves. */
+/* Aro's view card (owner 2026-11-20, view-card.js): as wide as Play together, a 16:9 screen with what Aro sees
+   and "Watch <name>" under it, all one button (#aro-view-open); the hide button (#aro-view-hide) shows over the
+   screen's corner on hover or focus. Before Aro is in the world the screen is a sky over grass with a camera that says
+   when the card works; the camera and the label fade like other off buttons, the words stay readable. With the live
+   preview off (Settings), and in a window shorter than 676px, which has no room for the screen beside the sidebar Aro
+   (companion-avatar.css), the card is a pill: the camera and the words. */
+.aro-view-card { --view-sky: #cfe2f3; --view-haze: #e9f1f7; --view-ground: #c8dbb9; --view-ink: #56606b;
+    position: relative; width: 192px; flex-shrink: 0; margin-top: -8px; border: 1px solid var(--control-line); border-radius: 18px; }
+@media (prefers-color-scheme: dark) { .aro-view-card { --view-sky: #22303d; --view-haze: #2a3540; --view-ground: #2b3a2c; --view-ink: #9aa6b2; } }
+.view-card-open { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; padding: 5px 5px 9px; border: 0; border-radius: 17px;
+    background: transparent; color: var(--text); font-size: 13px; font-weight: 550; text-align: center; }
+.view-card-open:hover:not(:disabled) { background: var(--selected); }
+.view-card-open:disabled { opacity: 1; }
+.view-card-open:disabled .view-card-placeholder svg, .view-card-open:disabled .view-card-label { opacity: .42; }
+.view-card-screen { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 13px;
+    background: linear-gradient(180deg, var(--view-sky) 0%, var(--view-haze) 64%, var(--view-ground) 64%); }
+.view-card-screen > * { position: absolute; }
+.view-card-screen canvas { inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+.aro-view-card[data-state="live"] canvas, .aro-view-card[data-state="loading"] canvas { visibility: visible; }
+.view-card-placeholder { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; color: var(--view-ink); }
+.view-card-placeholder svg { flex: none; width: 30px; height: 30px; stroke-width: 1.5; }
+.aro-view-card[data-state="live"] .view-card-placeholder { display: none; }
+.view-card-loading { inset: 0; display: none; place-items: center; background: #0000002e; }
+.view-card-loading .spinner { width: 18px; height: 18px; border: 2px solid #ffffff59; border-top-color: #fff; border-radius: 50%; animation: invite-spin 900ms linear infinite; }
+.aro-view-card[data-state="loading"] .view-card-loading { display: grid; }
+.view-card-live { left: 7px; top: 7px; display: none; align-items: center; gap: 5px; padding: 2px 7px 2px 6px; border-radius: 999px; background: #000000a0;
+    color: #fff; font-size: 10px; font-weight: 650; letter-spacing: .4px; text-transform: uppercase; line-height: 14px; }
+.view-card-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #ff4d4d; animation: live-dot 1.6s ease-in-out infinite; }
+@keyframes live-dot { 50% { opacity: .35; } }
+.aro-view-card[data-state="live"] .view-card-live { display: flex; }
+.view-card-expand { right: 6px; bottom: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #000000a0; color: #fff; opacity: 0; transition: opacity 160ms var(--ease-out); }
+.view-card-expand svg { width: 14px; height: 14px; }
+.view-card-open:hover:not(:disabled) .view-card-expand, .view-card-open:focus-visible .view-card-expand { opacity: 1; }
+.view-card-hide { position: absolute; top: 11px; right: 11px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+    background: #000000a0; color: #fff; opacity: 0; transition: opacity 160ms var(--ease-out); }
+.view-card-hide svg { width: 15px; height: 15px; stroke-width: 1.8; }
+.view-card-hide:hover { background: #000000d0; }
+.aro-view-card:hover .view-card-hide, .view-card-hide:focus-visible { opacity: 1; }
+.view-card-label { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; padding: 0 8px; white-space: nowrap; }
+.view-card-label svg { flex: none; width: 18px; height: 18px; stroke-width: 1.6; }
+#aro-view-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.view-card-note { font-size: 12px; font-weight: 500; line-height: 1.3; }
+.view-card-note[hidden] { display: none; }
+.aro-view-card[data-preview="off"] { border-radius: 999px; }
+.aro-view-card[data-preview="off"] .view-card-open { flex-direction: row; justify-content: center; min-height: 42px; padding: 0 18px; border-radius: 999px; }
+.aro-view-card[data-preview="off"] .view-card-screen, .aro-view-card[data-preview="off"] .view-card-hide { display: none; }
+.aro-view-card[data-preview="off"] .view-card-label { padding: 0; }
+@media (min-width: 851px) and (max-height: 675px) {
+    .aro-view-card { border-radius: 999px; }
+    .view-card-open { flex-direction: row; justify-content: center; min-height: 42px; padding: 0 18px; border-radius: 999px; }
+    .view-card-screen, .view-card-hide { display: none; }
+    .view-card-label { padding: 0; }
+}
+.conversation { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+.drop-hint { position: absolute; inset: 12px; z-index: 5; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--line); border-radius: var(--radius-panel); background: var(--surface); color: var(--text); font-size: 15px; pointer-events: none; }
+.drop-hint[hidden] { display: none; }
+/* Chat (owner pick 2026-10-21): the Wabi chat reference rebuilt with Aro's face, name and copy. One
+   640px column on a white canvas; a pill title; light gray tailless bubbles for Aro, stacked 6px
+   apart with the name once above and the face beside the last one; the player's bubbles on the
+   right in the charcoal of the send button; centered times and world lines; a 68px pill composer.
+   Sizes were measured on the reference (1.42 screenshot px per CSS px). */
+.chat-title-bar { flex: 0 0 84px; display: flex; align-items: center; justify-content: center; padding: 0 32px; user-select: none; }
+.chat-title { display: flex; align-items: center; gap: 12px; min-width: 0; height: 46px; padding: 0 22px 0 6px; border: 1px solid var(--composer-line); border-radius: 999px;
+    background: var(--composer); box-shadow: 0 2px 8px var(--composer-shadow); font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
+.chat-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Aro's face: the head of the look chosen in the creator (companion-avatar.js), empty until painted. */
+.chat-face { display: block; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; background: var(--sidebar); object-fit: cover; }
+.chat-face:not([src]) { visibility: hidden; }
+.chat-title .chat-face { flex-basis: 34px; width: 34px; height: 34px; }
+.chat-scroll { position: relative; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+.chat-column { max-width: 704px; min-height: 100%; margin: 0 auto; padding: 40px 32px 18px; display: flex; flex-direction: column; }
+.welcome { text-align: left; padding: 0 2px; }
+.welcome h2 { font-size: 30px; line-height: 1.3; font-weight: 500; letter-spacing: -1px; margin: 0; }
+.conversation:has(.welcome:not([hidden])):not(:has(.start-guide:not([hidden]))) { justify-content: center; padding-bottom: 40px; }
+.conversation:has(.welcome:not([hidden])):not(:has(.start-guide:not([hidden]))) .chat-scroll { flex: 0 1 auto; }
+.conversation:has(.welcome:not([hidden])):not(:has(.start-guide:not([hidden]))) .chat-column { min-height: 0; padding-top: 0; padding-bottom: 26px; }
+.conversation:has(.welcome:not([hidden])):not(:has(.start-guide:not([hidden]))) .composer-area { padding-top: 0; padding-bottom: 0; }
+.messages { display: flex; flex-direction: column; padding: 0 6px; }
+/* One row per message (renderer.js); a group is a run of one speaker's rows. */
+.chat-row { display: flex; flex-direction: column; min-width: 0; }
+.chat-row + .chat-row { margin-top: 6px; }
+.chat-row.group-start:not(:first-child) { margin-top: 16px; }
+.chat-row.user.group-start:not(:first-child) { margin-top: 20px; }
+.chat-row.has-time:not(:first-child) { margin-top: 28px; }
+.chat-event + .chat-row { margin-top: 0; }
+.chat-time { align-self: center; margin: 0 0 24px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.message-body { display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
+.chat-row:not(.group-end) .message-body > .chat-face { visibility: hidden; }
+.message-content { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 548px; }
+.bubbles { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 100%; }
+.bubble { margin: 0; max-width: 100%; padding: 13px 19px; border-radius: 18px; background: var(--bubble); white-space: pre-wrap; overflow-wrap: anywhere;
+    font-size: 15px; line-height: 24px; font-weight: 400; letter-spacing: -.1px; }
+.user .message-body { justify-content: flex-end; }
+.user .message-content, .user .bubbles { align-items: flex-end; }
+.user .bubble { background: var(--primary); color: var(--on-primary); }
+.message-state { font-size: 11px; color: var(--muted); margin: 6px 4px 0; }
+.message-state[data-state="failed"] { color: var(--error); }
+/* A failed reply's own Try again (renderer.js), in the same tone as its note. */
+.message-retry { padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.message-retry:hover { text-decoration-thickness: 2px; }
+/* Copy on Aro's replies: beside the last bubble, shown on hover or keyboard focus (renderer.js). */
+.message-content { position: relative; }
+.message-copy { position: absolute; right: -36px; bottom: 0; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px;
+    background: transparent; color: var(--muted); opacity: 0; transition: opacity 120ms ease; }
+.message-copy::before { content: ''; width: 16px; height: 16px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.message-copy[data-copied="true"]::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E"); }
+.chat-row:hover .message-copy, .message-copy:focus-visible, .message-copy[data-copied="true"] { opacity: 1; }
+.message-copy:hover { background: var(--hover); color: var(--text); }
+.chat-row:has(.message-rate:not([hidden])) .message-copy { bottom: 32px; }
+.chat-row[data-revealing="true"] .message-copy { visibility: hidden; }
+/* Aro in the game: a quiet line above the composer while it plays (renderer.js). */
+.game-strip { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 14px; border-radius: var(--radius-control); background: var(--surface);
+    color: var(--text); font-size: 13px; line-height: 18px; }
+.game-strip[hidden] { display: none; }
+.game-strip svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* A world line: Aro's small face and a centered note (live only, never saved). */
+.chat-event { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 23px 0 20px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.chat-event:first-child, .chat-event + .chat-event { margin-top: 0; }
+.chat-event .chat-face { flex-basis: 24px; width: 24px; height: 24px; box-shadow: 0 0 0 2px var(--canvas); }
+/* 👍/👎 under Aro's newest reply (renderer.js); the one not chosen goes away. */
+.message-rate { display: flex; gap: 2px; margin: 4px 0 0 -4px; }
+.chat-row[data-revealing="true"] .message-rate { visibility: hidden; }
+/* The face stays beside the last bubble, above the buttons (28px and their 4px margin). */
+.chat-row:has(.message-rate:not([hidden])) .message-body > .chat-face { margin-bottom: 32px; }
+.rate-button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+.rate-button::before { content: ''; width: 16px; height: 16px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v10H4V10h3Zm0 0 4-7c1.4 0 2.3 1.2 2 2.6L12.4 9H18a2 2 0 0 1 2 2.3l-1.2 6.9A2 2 0 0 1 16.8 20H7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.rate-button[data-value="down"]::before { transform: rotate(180deg); }
+.rate-button:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+.rate-button[aria-pressed="true"] { color: var(--text); }
+.rate-button[aria-pressed="true"]::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' fill-opacity='.25' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10v10H4V10h3Zm0 0 4-7c1.4 0 2.3 1.2 2 2.6L12.4 9H18a2 2 0 0 1 2 2.3l-1.2 6.9A2 2 0 0 1 16.8 20H7'/%3E%3C/svg%3E"); }
+.rate-button:disabled:not([aria-pressed="true"]) { display: none; }
+#typing { margin-top: 16px; }
+.typing-dots { display: flex; align-items: center; gap: 5px; height: 50px; }
+.typing-dots > span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: typing-dot 1.2s ease-in-out infinite; }
+.typing-dots > span:nth-child(2) { animation-delay: .14s; }
+.typing-dots > span:nth-child(3) { animation-delay: .28s; }
+.composer-area { width: 100%; max-width: 704px; margin: 0 auto; padding: 12px 32px 22px; }
+/* Wide windows: a 720px chat column and wider replies, still centered (owner choice 2026-10-24). */
+@media (min-width: 1400px) {
+    .chat-column, .composer-area { max-width: 784px; }
+    .message-content { max-width: 608px; }
+}
+.composer { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px 18px; padding: 11px; background: var(--composer); border: 1px solid var(--composer-line); border-radius: 34px; box-shadow: 0 3px 12px var(--composer-shadow); }
+.composer textarea { grid-column: 2; grid-row: 1; width: 100%; padding: 6px 0; font-size: 16px; }
+.attach-button { grid-column: 1; grid-row: 1; align-self: end; border: 0; border-radius: 50%; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: var(--plus); color: var(--plus-ink); }
+.attach-button svg { width: 18px; height: 18px; stroke-width: 1.8; }
+.attach-button:hover:not(:disabled) { color: var(--text); }
+.composer .send-button { grid-column: 3; grid-row: 1; align-self: end; width: 44px; height: 44px; }
+.attachment-tray { grid-column: 1 / -1; grid-row: 1; display: flex; flex-wrap: wrap; gap: 8px; max-height: 128px; overflow-y: auto; padding: 0 0 4px; }
+.attachment-card { display: flex; align-items: center; gap: 9px; max-width: 220px; min-width: 152px; padding: 6px; border: 1px solid var(--line); border-radius: 15px; }
+.attachment-card img { flex: 0 0 34px; object-fit: cover; border-radius: 8px; }
+.attachment-label { font-size: 12px; line-height: 17px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachment-label small { display: block; color: var(--muted); font-size: 11px; }
+.attachment-remove { border: 0; background: transparent; color: var(--muted); font-size: 18px; border-radius: 50%; width: 24px; height: 24px; padding: 0; margin-left: auto; flex: 0 0 24px; }
+.attachment-remove:hover { color: var(--text); background: var(--selected); }
+.composer.has-attachments { border-radius: 28px; }
+.composer.has-attachments textarea { grid-column: 1 / -1; grid-row: 2; min-height: 30px; padding: 4px 3px; }
+.composer.has-attachments .attach-button, .composer.has-attachments .send-button { grid-row: 3; }
+.attachment-feedback { margin: 8px 4px 0; font-size: 12px; color: var(--muted); }
+#attachment-error { color: var(--error); }
+.message-images { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-bottom: 6px; }
+.message-images img { display: block; width: auto; max-width: min(240px, 100%); height: 160px; object-fit: contain; border-radius: 18px; background: var(--surface); }
+textarea { resize: none; outline: none; border: 0; flex: 1; min-width: 0; background: transparent; color: var(--text); padding: 7px 0; font-size: 16px; line-height: 22px; max-height: 154px; }
+textarea::placeholder { color: var(--placeholder); opacity: 1; }
+.send-button { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); }
+/* Charcoal even before there is anything to send, as in the reference; it does nothing until then. */
+.send-button:disabled { background: var(--primary); color: var(--on-primary); opacity: 1; }
+.send-button svg { width: 18px; height: 18px; stroke-width: 2; transition: transform 160ms var(--ease-out); }
+.send-button:hover:not(:disabled) svg { transform: translateY(-2px); }
+.send-button:active:not(:disabled) { transform: scale(.92); }
+.notice, .chat-error { font-size: 12px; line-height: 1.5; padding: 11px 2px; }
+.chat-error { color: var(--error); display: flex; gap: 14px; justify-content: space-between; align-items: center; }
+.chat-error.waiting { color: var(--muted); }
+.text-button { border: 0; border-radius: 8px; background: transparent; font-size: 12px; padding: 6px 8px; text-underline-offset: 3px; white-space: nowrap; }
+.text-button:hover:not(:disabled) { background: var(--hover); text-decoration: underline; }
+.earlier { align-self: center; margin: 0 0 26px; color: var(--muted); }
+/* A tall dialog keeps 56px clear above and below, so it never rises into the title strip (#208). No
+   app-region here: Chromium inherits it into the ::backdrop and every child, and does not clip a child's
+   box to its scroller, so the strip would stop dragging. */
+dialog { width: min(460px, calc(100vw - 48px)); max-height: calc(100vh - 112px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 28px; background: var(--dialog); color: var(--text); box-shadow: 0 16px 64px var(--shadow); opacity: 0; transform: translateY(8px) scale(.985); transition: opacity 160ms ease, transform 220ms var(--ease-out), display 220ms allow-discrete, overlay 220ms allow-discrete; }
+dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
+dialog[open] { opacity: 1; transform: none; }
+dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(4px); opacity: 0; transition: opacity 180ms ease, display 220ms allow-discrete, overlay 220ms allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(8px) scale(.985); } dialog[open]::backdrop { opacity: 0; } }
+dialog h2 { font-size: 20px; font-weight: 600; letter-spacing: -.65px; margin: 0; }
+dialog h3 { font-size: 14px; font-weight: 600; }
+dialog p { font-size: 13px; line-height: 1.6; }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+#settings-dialog .dialog-heading { position: sticky; top: -28px; z-index: 2; margin-top: -28px; margin-bottom: 4px; padding: 28px 0 16px; background: var(--dialog); }
+.close-button { border: 0; background: transparent; color: var(--muted); border-radius: 50%; font-size: 22px; font-weight: 400; line-height: 32px; width: 32px; height: 32px; flex: 0 0 32px; padding: 0; }
+.close-button:hover { background: var(--selected-hover); color: var(--text); }
+.wide { width: 100%; margin-top: 18px; padding: 13px; }
+.check-row { display: flex; gap: 11px; align-items: center; font-size: 13px; padding: 12px 0; }
+input[type=checkbox], input[type=radio] { accent-color: var(--primary); width: 17px; height: 17px; }
+.consent-copy { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 22px; }
+.worlds { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.world-row { display: flex; gap: 11px; align-items: center; border: 1px solid var(--line); background: var(--dialog); padding: 15px; border-radius: var(--radius-control); transition: border-color 160ms ease, background-color 160ms ease; }
+.world-row:has(:checked) { border-color: var(--control-focus); background: var(--selected); }
+.world-row span { overflow-wrap: anywhere; min-width: 0; font-size: 14px; }
+.world-row small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+#backup-confirm .text-button.wide { margin-top: 8px; }
+#backup-confirm .notice { margin-top: 12px; }
+.empty { text-align: center; padding: 26px 0; }
+.empty svg { width: 34px; height: 34px; }
+.empty p { font-size: 12px; }
+.play-guide h3 { font-size: 16px; line-height: 1.35; margin: 0 0 8px; }
+.play-guide p { margin: 0; color: var(--muted); }
+.play-guide #play-error { color: var(--error); margin-top: 12px; }
+.play-guide .wide { margin-top: 16px; }
+#game-dialog { width: min(380px, calc(100vw - 48px)); padding: 28px; border-radius: 24px; }
+#game-close { position: absolute; z-index: 1; top: 18px; right: 18px; width: 28px; height: 28px; line-height: 28px; font-size: 20px; background: transparent; }
+#game-close:hover { background: var(--hover); }
+#game-dialog:not([open]) * { animation-play-state: paused !important; }
+#game-dialog .play-guide h3 { position: relative; padding-right: 22px; font-size: 20px; letter-spacing: -.4px; margin: 0; }
+#game-dialog .play-guide h3 + p:not([hidden]) { margin-top: 12px; }
+#game-dialog[data-phase="connecting"] .play-guide h3 { padding-left: 24px; }
+#game-dialog[data-phase="connecting"] .play-guide h3::before { content: ''; position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border: 1.5px solid var(--control-line); border-top-color: var(--text); border-radius: 50%; animation: invite-spin 900ms linear infinite; }
+@keyframes invite-spin { to { transform: rotate(360deg); } }
+#game-dialog .play-guide h3 { overflow-wrap: anywhere; }
+/* The invite's progress bar (renderer.js renderProgress sets the fill's scale and transition): scaling never changes layout. */
+.play-progress { height: 4px; margin-top: 16px; border-radius: 2px; background: var(--control-line); overflow: hidden; }
+.play-progress[hidden] { display: none; }
+.play-progress span { display: block; width: 100%; height: 100%; background: var(--text); transform: scaleX(0); transform-origin: left center; }
+/* Play with friends (F-discovery-friend-share): the share card under the guide. The address row is the invite link's. */
+#game-dialog .play-share:not([hidden]) { margin-top: 20px; }
+#game-dialog .play-share h3 { font-size: 16px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+#game-dialog .play-share[data-alone="true"] { margin-top: 0; }
+#game-dialog .play-share[data-alone="true"] h3 { padding-right: 22px; font-size: 20px; letter-spacing: -.4px; }
+/* The full address stays visible: it wraps at its hyphens or dots instead of being cut. A radius of half the
+   one-line height keeps the invite link's pill on one line and turns into a rounded box on two (owner 2026-11-11). */
+#game-dialog .play-share-link { margin-top: 12px; border-radius: 21px; }
+#game-dialog .play-share-link[hidden] { display: none; }
+.play-share-address { flex: 1; min-width: 0; padding: 6px 0; white-space: normal; overflow-wrap: anywhere; color: var(--text); font: 13px/1.35 ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+#game-dialog .play-share .wide { margin-top: 12px; }
+/* Play with friends through the friend relay (F-discovery-friend-relay): the secondary button right under Invite. */
+#game-dialog #play-relay { margin-top: 10px; }
+#game-dialog .play-share #play-share-stop { margin-top: 8px; }
+/* World not showing? (renderer.js #play-missing): two numbered steps, Open to LAN and the port, then the quieter ways. */
+.play-missing { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+#game-dialog .play-missing h3 { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+.play-missing-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.play-missing-steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.play-missing-num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 650; }
+.play-missing-step { min-width: 0; }
+.play-missing-step p, .play-port label { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text); }
+.play-missing-step b { font-weight: 600; }
+.play-missing-step .setting-note { margin-top: 4px; color: var(--muted); }
+.play-missing-quiet { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.play-missing .text-button { margin: 8px 0 0 -8px; color: var(--muted); }
+.play-port { display: grid; gap: 8px; }
+.play-port-row { display: flex; gap: 8px; }
+.play-port-row input { width: 9em; min-width: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+    color: var(--text); font: inherit; font-size: 13px; }
+.play-port-row input::placeholder { color: var(--placeholder); opacity: 1; }
+.play-port-row input:focus { outline: none; border-color: var(--control-focus); }
+.play-port-row input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.play-port-row .secondary { flex: none; padding: 5px 12px; color: var(--text); }
+.play-missing .play-port .setting-note { margin: 0; color: var(--muted); }
+#game-dialog .worlds:not([hidden]) { margin-top: 18px; }
+.secondary { border: 1px solid var(--control-line); border-radius: var(--radius-control); background: transparent; font-size: 13px; }
+.secondary:hover:not(:disabled) { background: var(--hover); }
+.settings-group { border-top: 1px solid var(--line); }
+.settings-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 16px 4px; border: 0; border-radius: 10px; background: transparent; text-align: left; font-size: 13px; font-weight: 500; cursor: pointer; list-style: none; }
+.settings-row::-webkit-details-marker { display: none; }
+.settings-row:hover { background: var(--hover); }
+.settings-row > svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--muted); }
+.settings-row .row-chevron { width: 14px; height: 14px; flex-basis: 14px; margin-left: auto; transition: transform 160ms var(--ease-out); }
+.settings-disclosure { border-top: 1px solid var(--line); }
+.settings-disclosure[open] > summary .row-chevron { transform: rotate(90deg); }
+.settings-content { padding: 0 4px 18px; }
+.lan-setting, .switch-row { justify-content: space-between; padding: 14px 0 6px; }
+.data-controls { border-top: 1px solid var(--line); padding: 18px 0 14px; }
+.data-controls h3 { margin: 0; }
+/* The one-time data notice: a frosted card at the top of the chat, above the Aro title, 14px below the
+   56px title strip (#208; compact windows pad .app-main by the strip already). */
+.data-banner { flex: 0 0 auto; margin: 70px auto 0; width: min(640px, calc(100% - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 16px; font-size: 12px; line-height: 1.5; color: var(--text); background: color-mix(in srgb, var(--dialog) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px var(--shadow); }
+.data-banner[hidden] { display: none; }
+.data-banner span { margin-right: auto; }
+.data-banner:not([hidden]) + .joined-banner { margin-top: 10px; }
+#lan-toggle, input.switch { appearance: none; position: relative; width: 34px; height: 20px; flex: 0 0 34px; margin: 0; border: 0; border-radius: 999px; background: var(--control-line); cursor: pointer; }
+#lan-toggle::after, input.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); transition: transform 160ms var(--ease-out); }
+#lan-toggle:checked, input.switch:checked { background: var(--primary); }
+#lan-toggle:checked::after, input.switch:checked::after { background: var(--on-primary); transform: translateX(14px); }
+.setting-note { font-size: 11px; margin: 0; color: var(--muted); }
+.connection-state { margin: 0 0 14px; font-size: 13px; color: var(--text); }
+.report-send { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.report-status { margin: 0; font-size: 12px; color: var(--text); }
+.report-status:empty { display: none; }
+.log-details { margin-top: 14px; }
+.log-details summary { cursor: pointer; font-size: 12px; color: var(--text); width: max-content; }
+.log-details .log { margin-top: 8px; }
+.report-send .secondary { flex: none; padding: 7px 12px; }
+.diagnostics { font-size: 13px; }
+.log { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; max-height: 150px; overflow-y: auto; }
+.app-footer { font-size: 10px; line-height: 1.6; color: var(--muted); margin-top: 22px; }
+.visually-hidden { position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* Motion marks arrivals and explicit state changes; saved history stays still. */
+.message-enter { animation: message-arrive 260ms var(--ease-out) both; transform-origin: left bottom; }
+.message-enter.user { animation-duration: 200ms; transform-origin: right bottom; }
+@keyframes message-arrive { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: none; } }
+#typing:not([hidden]) { animation: typing-arrive 180ms var(--ease-out) both; }
+@keyframes typing-arrive { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes typing-dot { 0%, 60%, 100% { opacity: .4; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.welcome:not([hidden]) { animation: welcome-arrive 380ms var(--ease-out) both; }
+@keyframes welcome-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.play-button[data-phase="connecting"] svg, .play-button[data-phase="stopping"] svg { animation: connection-pulse 1.2s ease-in-out infinite; }
+@keyframes connection-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.94); } }
+.settings-button svg { transition: transform 180ms var(--ease-out); }
+.settings-button:hover svg { transform: rotate(-8deg); }
+:root[data-motion-paused="true"] *, :root[data-motion-paused="true"] *::before, :root[data-motion-paused="true"] *::after { animation-play-state: paused !important; transition: none !important; }
+@media (min-width: 851px) and (max-height: 650px) {
+    .companion-space { padding-bottom: 12px; gap: 16px; }
+}
+@media (max-width: 850px) {
+    .sidebar { width: 68px; flex-basis: 68px; padding: 64px 12px 12px; }
+    .brand { flex-direction: column; justify-content: center; gap: 2px; height: auto; padding: 6px 4px; }
+    .beta-badge { top: 0; padding: 0 5px; font-size: 10px; line-height: 13px; }
+    .app-version { margin-left: 10px; }
+    .sidebar .account-label, .sidebar #play-label, .sidebar #aro-view-label, .sidebar .view-card-screen, .sidebar .view-card-hide { display: none; }
+    .sidebar button { justify-content: center; padding: 12px; width: 44px; }
+    .sidebar button svg { flex: 0 0 20px; width: 20px; height: 20px; }
+    .sidebar .aro-view-card { width: 44px; height: 44px; border-radius: 999px; }
+    .sidebar .view-card-open { width: 42px; height: 42px; padding: 0; flex-direction: row; align-items: center; border-radius: 999px; }
+    .sidebar .view-card-label { padding: 0; }
+    .sidebar-footer { margin-top: auto; flex-direction: column; }
+    .sidebar .account-button { padding: 7px; }
+    .companion-space { flex: 0 0 auto; padding: 12px 0; }
+    /* No Aro header in the icon sidebar, and none floating over the main area (owner 2026-11-15): the game state is the
+       chat's game strip. */
+    .app-header { display: none; }
+    .app-main { padding-top: 56px; }
+    .data-banner { margin-top: 14px; }
+    .chat-title-bar { display: none; }
+    .conversation { padding-top: 28px; }
+    .chat-column { padding: 24px 24px 20px; }
+    .composer-area { padding: 12px 24px 20px; }
+    .conversation:has(.welcome:not([hidden])):not(:has(.start-guide:not([hidden]))) { padding-bottom: 122px; }
+    .welcome h2 { font-size: 28px; letter-spacing: -.8px; }
+    /* Narrow (owner 2026-11-16): no Aro over the chat, and Daily play is a thin ring around the account avatar instead of an
+       icon of its own; the account window shows its line. */
+    .app-header { display: none; }
+    .conversation { padding-top: 24px; }
+    #usage-open, #usage-pop { display: none; }
+    .account-avatar[data-daily]::after { content: ''; position: absolute; inset: -5px; border-radius: 50%;
+        background: conic-gradient(#3b82f6 calc(var(--daily, 0) * 1%), var(--line) 0);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+
+.theme-picker { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+.theme-options { display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 16px; }
+.theme-picker legend { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.theme-picker label { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 8px; border: 1px solid transparent; border-radius: 12px; font-size: 13px; color: var(--muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.theme-picker label:hover { background: var(--hover); }
+.theme-picker label:has(:checked) { background: var(--dialog); color: var(--text); border-color: var(--control-line); box-shadow: 0 1px 3px var(--shadow); }
+.theme-picker label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.theme-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.theme-picker svg { width: 17px; height: 17px; }
+.theme-picker[aria-busy="true"] label { cursor: progress; }
+.theme-error { color: var(--error); margin: -10px 0 20px; }
+/* What Aro calls the player, in the account window's name row. */
+.call-name-setting { display: grid; gap: 10px; }
+.call-name-setting label { font-size: 14px; font-weight: 600; }
+.call-name-row { display: flex; gap: 8px; }
+.call-name-row input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+    color: var(--text); font: inherit; font-size: 14px; }
+.call-name-row input::placeholder { color: var(--placeholder); opacity: 1; }
+.call-name-row input:focus { outline: none; border-color: var(--control-focus); }
+.call-name-row input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.call-name-row .secondary { flex: none; padding: 8px 16px; }
+.invite-row { margin-top: 14px; }
+.invite-row .primary { flex: none; padding: 8px 16px; }
+/* Invite, its own window: a thin bar of seats, the seats left, the link and Copy in one pill (like the website's join form). */
+.friends-dialog { width: min(400px, calc(100vw - 48px)); }
+.friends-dialog .dialog-heading { margin-bottom: 14px; }
+.friends-bar { display: flex; gap: 6px; }
+.friends-bar:empty { display: none; }
+.friends-bar span { flex: 1; height: 3px; border-radius: 3px; background: var(--control-line); }
+.friends-bar .taken { background: var(--text); }
+.friends-seats { margin: 10px 0 0; font-size: 13px; }
+.friends-bar:empty + .friends-seats { margin-top: 0; }
+.friends-link { display: flex; gap: 8px; align-items: center; margin-top: 18px; padding: 4px 4px 4px 16px; border: 1px solid var(--control-line); border-radius: 999px; }
+.friends-url { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; text-overflow: ellipsis; }
+.friends-link .primary { flex: none; min-width: 78px; padding: 9px 16px; font-size: 13px; }
+#friends-status { margin: 10px 0 0; }
+/* Refer a friend under Play together (owner 2026-11-02: no count; 2026-11-04: words only, so Play together stands alone;
+   2026-11-24: "Refer a friend", one phrase for the player's own sign-up link). The icon shows only in the icon sidebar. */
+.invite-friends-button { min-height: 32px; margin-top: -10px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.invite-friends-button:hover { background: var(--selected); }
+.invite-friends-button svg { display: none; }
+/* Aro in the world (owner 2026-11-24: 19 of 32 leaves were followed by a new invite within two minutes, so leaving is no
+   longer the big button): Play together's place shows where Aro is, a calm pill that is not a button (#play-state), and
+   Leave game is a small quiet button under the Watch card (#leave-game). */
+.play-state { display: flex; align-items: center; justify-content: center; gap: 8px; width: 192px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    background: var(--place-mc-soft); color: var(--place-mc-ink); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: default; }
+.play-state[hidden], .leave-game-button[hidden] { display: none; }
+#play-state-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.play-state-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--place-mc); }
+.play-state[data-phase="stopping"] { background: var(--surface); color: var(--muted); }
+.play-state[data-phase="stopping"] .play-state-dot { background: var(--muted); }
+.leave-game-button { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 192px; min-height: 30px; margin-top: -10px; padding: 5px 12px;
+    border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.leave-game-button:hover:not(:disabled) { background: var(--selected); color: var(--text); }
+.leave-game-button:disabled { opacity: .55; cursor: default; }
+.leave-game-button svg { flex: none; width: 16px; height: 16px; stroke-width: 1.8; }
+#leave-game-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* The icon sidebar has no status line and no Aro header: the chat's game strip says Aro is in the world (owner
+   2026-11-15), so the pill steps aside there and Leave game is an icon with its title, right under the Watch icon. The
+   rail keeps a tighter rhythm so every icon fits down to the 580px minimum height. */
+@media (max-width: 850px) {
+    .sidebar .play-state { display: none; }
+    .sidebar #leave-game-label, .sidebar .invite-friends-label { display: none; }
+    .sidebar .companion-space { gap: 12px; padding: 8px 0; }
+    .sidebar .aro-view-card, .sidebar .leave-game-button, .sidebar .invite-friends-button { margin-top: 0; }
+    .sidebar .leave-game-button, .sidebar .invite-friends-button { color: var(--muted); }
+    .sidebar .invite-friends-button svg { display: block; }
+}
+@media (max-width: 850px) and (max-height: 700px) {
+    .sidebar { padding-bottom: 8px; }
+    .sidebar .app-nav { gap: 0; padding: 4px 0; }
+    .sidebar .companion-space { gap: 10px; padding: 6px 0; }
+    .sidebar-footer { gap: 2px; padding-top: 8px; }
+}
+/* Ordinary laptop heights (1095x742 reported): a tighter rhythm, so Aro keeps a size beside the Watch card and the row
+   under it (Refer a friend, or Leave game while Aro is in the world) before it has to give way. */
+@media (min-width: 851px) and (max-height: 760px) {
+    .companion-space { gap: 14px; padding: 8px 0 12px; }
+    .aro-view-card { margin-top: -4px; }
+    .leave-game-button, .invite-friends-button { margin-top: -8px; }
+}
+@media (forced-colors: active) { .play-state { border: 1px solid CanvasText; } .play-state-dot { forced-color-adjust: none; background: CanvasText; } }
+/* Its place stays while the account is read, so Aro and Play together do not move when it appears. */
+.invite-friends-button[hidden] { display: block !important; visibility: hidden; }
+/* While Aro is in the world, Leave game takes this row and Refer a friend steps aside (2026-11-24): Leave game leaves at
+   once with no question, so no other button sits against it, and everything left in the stack is about the game. */
+#leave-game:not([hidden]) ~ #invite-friends-open { display: none !important; }
+#account-invite-status { padding-bottom: 0; }
+@media (forced-colors: active) {
+    #lan-toggle, .switch { appearance: auto; width: 17px; height: 17px; flex-basis: 17px; background: initial; }
+    #lan-toggle::after, .switch::after { display: none; }
+    .rate-button::before { forced-color-adjust: none; background: ButtonText; }
+    .theme-picker input { position: static; width: 16px; height: 16px; flex: 0 0 16px; margin: 0; opacity: 1; }
+    .primary, .play-button, .send-button { border: 1px solid ButtonText; }
+    .bubble, .chat-title { border: 1px solid CanvasText; }
+}
+
+/* First run (owner pick 2026-10-20): Replika's web welcome and sign-up screens (my.replika.com,
+   measured at 1024 x 768), rebuilt with Aro's copy. Inter only (owner choice): Pangram Sans Rounded
+   Bold becomes Inter 700 and Moderat becomes Inter 400. The same screens in both themes, like the
+   reference. Since 2026-10-21 (owner: no blue; a video of Aro going into Minecraft over the whole
+   window) a video takes the place of Replika's room video, the gradient and the standing figure:
+   see "Welcome scene". */
+#age-confirm.first-run { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0;
+    border: 0; border-radius: 0; box-shadow: none; transform: none; color: #ffffff; overflow: hidden auto; scrollbar-color: #ffffff40 transparent;
+    background: #0b0c10; }
+#age-confirm.first-run::backdrop { background: transparent; backdrop-filter: none; }
+@starting-style { #age-confirm.first-run[open] { transform: none; } }
+/* The form's negative margins (as in the reference) reach past the screen's foot; only that padding is clipped. */
+#age-confirm .first-run-screen { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 100%; overflow: clip; }
+#age-confirm .first-run-screen[hidden] { display: none; }
+/* Welcome scene: a 10 s looping video (assets/first-run/welcome.webm, made by
+   scripts/aro/welcome-video; see the assets README) over the whole window, under a dark wash: Aro
+   plays on a game screen, jumps into it, and in a real Minecraft world turns into the player
+   character, on the right, clear of the text and buttons. renderer.js plays it on the
+   welcome screen only (not with reduced motion); the sign-up steps keep it paused and soft. */
+#age-confirm .first-run-scene { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#age-confirm .first-run-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transition: filter 300ms ease; }
+#age-confirm:not([data-screen="welcome"]) .first-run-video { filter: blur(18px) brightness(.8); transform: scale(1.06); }
+/* Narrow windows have no room beside the text, so the scene stays soft behind it there too. */
+@media (max-width: 820px) { #age-confirm .first-run-video { filter: blur(18px) brightness(.8); transform: scale(1.06); } }
+/* Shades behind the title and the buttons, a little more in the middle column. */
+#age-confirm .first-run-wash { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7, 8, 11, .6) 0%, rgba(7, 8, 11, .12) 40%, rgba(7, 8, 11, .12) 55%, rgba(7, 8, 11, .82) 100%),
+        radial-gradient(32% 58% at 50% 50%, rgba(7, 8, 11, .55), transparent); }
+#age-confirm:not([data-screen="welcome"]) .first-run-wash { background: rgba(7, 8, 11, .55); }
+#age-confirm .first-run-header { position: relative; z-index: 2; width: 100%; padding: 32px 0 0; text-align: center; app-region: drag; user-select: none; }
+/* The wordmark in place of Replika's 110 x 56 logo, with its soft glow. */
+#age-confirm .first-run-wordmark { display: inline-block; height: 56px; font-size: 44px; line-height: 56px; font-weight: 600; letter-spacing: -1.7px;
+    text-shadow: 0 0 4.8px #ffffff80; }
+#age-confirm .first-run-back { position: absolute; left: 30px; top: 30px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    padding: 0; border: 0; border-radius: 24px; background: rgba(0, 0, 0, .1); color: #ffffff; app-region: no-drag; }
+#age-confirm .first-run-back svg { width: 32px; height: 40px; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#age-confirm .first-run-main { position: relative; z-index: 1; flex: 1 0 auto; min-height: 50%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 0 16px; }
+#age-confirm .first-run-title { margin: -5vh 0 10vh; font-size: 52px; line-height: 56px; font-weight: 700; letter-spacing: normal; text-align: center; white-space: pre-wrap; }
+#age-confirm .first-run-content { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 16px; width: 350px; max-width: 100%; }
+#age-confirm .first-run-accent { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; padding: 0 30px;
+    border: 0; border-radius: 24px; font-size: 16px; line-height: 18.4px; font-weight: 700; }
+#age-confirm .first-run-accent { background: linear-gradient(rgb(255, 255, 255) 0%, rgb(217, 217, 217) 100%); color: #1b1c1f; transition: box-shadow 150ms ease-out, opacity 150ms ease-out; }
+#age-confirm .first-run-accent:hover:not(:disabled) { box-shadow: 0 4px 16px rgba(0, 0, 0, .16); }
+/* The waitlist screen's Join us on Discord: Discord's own colour and symbol, as in the account window. */
+#age-confirm .first-run-discord { gap: 8px; background: #5865f2; color: #ffffff; }
+#age-confirm #first-run-waitlist-text { text-align: center; }
+#age-confirm .first-run-discord::before { content: ''; width: 20px; height: 15px; background: currentColor; mask: url('assets/discord-symbol.svg') center / contain no-repeat; }
+#age-confirm .first-run-accent:disabled { opacity: .7; }
+#age-confirm button:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+#age-confirm .first-run-disclaimer { margin: 16px 0; font-size: 14px; line-height: 18px; color: rgba(255, 255, 255, .8); text-align: center; }
+#age-confirm .first-run-footer { position: relative; z-index: 2; display: flex; justify-content: center; width: 100%; padding: 0 24px 16px; }
+#age-confirm .first-run-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; max-width: 448px;
+    font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, .56); text-align: center; }
+#age-confirm .first-run-legal > span { display: flex; align-items: center; gap: 8px; }
+#age-confirm .first-run-footer-link { margin: -8px 0; padding: 8px 0; border: 0; background: none; font: inherit; color: inherit; }
+#age-confirm .first-run-footer-link:hover { text-decoration: underline; }
+/* The sign-up screen's form: a 350px column centered between the header and the footer. */
+#age-confirm .first-run-form { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    width: 350px; max-width: calc(100% - 32px); margin: -40px 0; padding: 40px 0 75px; }
+#age-confirm .first-run-form-title { margin: 18.76px 0 30px; padding: 0 20px; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: normal; text-align: center; text-wrap: balance; }
+/* The name step: its question breaks into even lines, never one word alone. */
+#age-confirm #call-name-heading { text-wrap: balance; }
+/* The name step's field: Replika's sign-up field (the age step used it before the birthday wheels). */
+#age-confirm .first-run-field { position: relative; min-height: 55px; }
+#age-confirm .first-run-field label { position: absolute; z-index: 1; top: 19px; left: 16px; color: rgba(255, 255, 255, .8); font-size: 16px; line-height: 15px;
+    user-select: none; pointer-events: none; transition: top 200ms ease-out, color 200ms ease-out, font-size 200ms ease-out; }
+#age-confirm .first-run-field:has(input:not(:placeholder-shown)) label { top: 8px; font-size: 12px; }
+#age-confirm .first-run-field input { display: block; width: 100%; height: 54px; padding: 27px 16px 12px; border: 0; border-radius: 24px;
+    background: rgba(0, 0, 0, .15); backdrop-filter: blur(50px); color: #ffffff; caret-color: #ffffff; font: inherit; font-size: 16px; line-height: 18.4px; }
+#age-confirm .first-run-field input:focus { outline: none; }
+#age-confirm .first-run-field input:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+/* The birthday wheels (birthday-picker.js): Month, Day and Year on one glass card, five rows with
+   the chosen one in the middle band (three rows on short windows). The script places each row. */
+#age-confirm .birthday-picker { position: relative; display: grid; grid-template-columns: 1.55fr .8fr 1.05fr; height: 200px; padding: 0 6px;
+    border-radius: 24px; background: rgba(0, 0, 0, .28); backdrop-filter: blur(50px); }
+#age-confirm .birthday-picker::before { content: ''; position: absolute; left: 6px; right: 6px; top: calc(50% - 20px); height: 40px; border-radius: 14px;
+    background: rgba(255, 255, 255, .14); pointer-events: none; }
+#age-confirm .birthday-wheel { position: relative; overflow: hidden; perspective: 500px; border-radius: 14px; cursor: grab; touch-action: none; user-select: none; }
+#age-confirm .birthday-wheel:active { cursor: grabbing; }
+#age-confirm .birthday-wheel:focus { outline: none; }
+#age-confirm .birthday-wheel:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; }
+#age-confirm .birthday-option { position: absolute; left: 0; right: 0; top: calc(50% - 20px); height: 40px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; line-height: 40px; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .92); white-space: nowrap; backface-visibility: hidden; }
+#age-confirm .birthday-option[aria-selected="true"] { color: #ffffff; font-weight: 600; }
+#age-confirm .first-run-info { margin: 0; padding: 5px 15px; font-size: 14px; line-height: 16px; color: #ffffff; }
+#age-confirm #first-run-signin-info { text-align: center; }
+/* The sign-in waiting screen (owner 2026-11-24: 18 of 35 players pressed Open the browser again, 2.4 times each): one line
+   says what to do in the browser and that this screen goes on by itself, a quiet spinner shows it is waiting, and Open the
+   browser again is a quiet link. A failed sign-in has no spinner and keeps Try again as the accent button. */
+#age-confirm .first-run-wait { margin: -18px 0 0; text-align: center; color: rgba(255, 255, 255, .8); line-height: 20px; text-wrap: balance; }
+#age-confirm .first-run-spinner { align-self: center; width: 22px; height: 22px; margin: 14px 0 4px; border: 2px solid rgba(255, 255, 255, .25); border-top-color: #ffffff;
+    border-radius: 50%; animation: invite-spin 900ms linear infinite; }
+#age-confirm .first-run-spinner[hidden], #age-confirm .first-run-wait[hidden] { display: none; }
+#age-confirm #first-run-reopen-row[data-failed="true"] { margin: 0; }
+#age-confirm #first-run-signin-heading:focus { outline: none; }
+#age-confirm #age-confirm-info { text-align: center; }
+#age-confirm .first-run-terms { margin: 14px 0; font-size: 14px; line-height: 18px; color: rgba(255, 255, 255, .5); text-align: center; }
+#age-confirm .first-run-blocked-copy { color: rgba(255, 255, 255, .8); }
+#age-confirm .first-run-submit { margin-top: 10px; }
+#age-confirm .first-run-switch { margin: 16px 0; font-size: 16px; line-height: 18.4px; font-weight: 700; color: rgba(255, 255, 255, .7); text-align: center; }
+#age-confirm .first-run-switch-link { padding: 0; border: 0; border-radius: 2px; background: none; font: inherit; color: #ffffff; }
+#age-confirm .first-run-switch-link:hover { text-decoration: underline; }
+/* Short windows: three rows and tighter spacing, so the step never scrolls at the 580px minimum. */
+@media (max-height: 680px) {
+    #age-confirm .birthday-picker { height: 120px; }
+    #age-confirm .first-run-form-title { margin: 8px 0 18px; }
+    #age-confirm .first-run-terms, #age-confirm .first-run-switch { margin: 8px 0; }
+}
+@media (forced-colors: active) {
+    #age-confirm .first-run-accent, #age-confirm .birthday-picker, #age-confirm .first-run-field input, #age-confirm .first-run-back { border: 1px solid ButtonText; }
+}
+
+/* How to play (owner pick 2026-10-21): "Let’s get you playing", a checklist at the top of the
+   conversation. Steps are grouped by place, green for Minecraft and Aro blue for this app; the step
+   to do now is a raised card, done steps get a check, later ones are faded. While it shows, the
+   empty-conversation welcome steps aside and the composer stays at the bottom. */
+:root { --place-mc: #3d8b2f; --place-mc-soft: #e8f3e4; --place-mc-ink: #2b6b21; --place-aro: #5c74cc; --place-aro-soft: #eceffb; --place-aro-ink: #3f55a8; }
+@media (prefers-color-scheme: dark) {
+    :root { --place-mc: #5aa84a; --place-mc-soft: #1f3320; --place-mc-ink: #93d483; --place-aro: #7d92e0; --place-aro-soft: #252c47; --place-aro-ink: #aebcf2; }
+}
+.start-guide:not([hidden]) ~ .welcome { display: none; }
+.start-guide { padding: 0 2px 12px; }
+.start-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.start-head h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.6px; }
+.start-head h2:focus { outline: none; }
+.start-head .text-button { flex: none; }
+.start-group { --place: var(--place-mc); --place-soft: var(--place-mc-soft); --place-ink: var(--place-mc-ink); margin-top: 14px; }
+.start-group[data-place="aro"] { --place: var(--place-aro); --place-soft: var(--place-aro-soft); --place-ink: var(--place-aro-ink); }
+.start-place { display: inline-flex; align-items: center; gap: 7px; height: 28px; margin: 0; padding: 0 12px 0 9px; border-radius: 999px;
+    background: var(--place-soft); color: var(--place-ink); font-size: 13px; font-weight: 700; letter-spacing: .2px; }
+.start-place svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.start-steps { margin: 0; padding: 0; list-style: none; }
+.start-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; margin-top: 8px; padding: 10px 16px; border: 1px solid transparent; border-radius: 16px;
+    transition: background-color 200ms ease, border-color 200ms ease, opacity 200ms ease; }
+.start-step[data-state="now"] { background: var(--composer); border-color: var(--composer-line); box-shadow: 0 6px 18px var(--composer-shadow); }
+.start-step[data-state="later"] { opacity: .5; }
+.start-num { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--place); color: #fff; font-size: 13px; font-weight: 700; }
+.start-step[data-state="done"] .start-num { background: transparent; box-shadow: inset 0 0 0 2px var(--place); color: transparent; }
+.start-step[data-state="done"] .start-num::after { content: ''; position: absolute; top: 9px; left: 9px; width: 10px; height: 5px; border: solid var(--place); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.start-text { margin: 0; padding-top: 3px; font-size: 15px; line-height: 22px; }
+.start-step[data-state="done"] .start-text { color: var(--muted); }
+.start-versions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.start-versions[hidden] { display: none; }
+.start-versions span { padding: 4px 10px; border: 1px solid var(--place-soft); border-radius: 8px; background: var(--composer); color: var(--place-ink); font-size: 13px; line-height: 18px; font-weight: 650; }
+.start-status { display: flex; align-items: center; gap: 9px; margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 18px; }
+.start-status[hidden] { display: none; }
+#start-world[data-blocked="true"] { color: var(--text); font-weight: 650; }
+#start-world[data-blocked="true"]::before { display: none; }
+.start-block-detail { margin: 4px 0 0; font-size: 13px; line-height: 18px; }
+.start-block-detail[hidden], .start-block-help[hidden] { display: none; }
+.start-block-help, .start-world-help { margin-top: 6px; }
+.start-world-help[hidden] { display: none; }
+#start-world:not([data-found="true"])::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--place-mc);
+    box-shadow: 0 0 0 5px var(--place-mc-soft); animation: start-wait 1.6s ease-in-out infinite; }
+#start-world[data-found="true"] { color: var(--place-mc-ink); font-weight: 650; }
+@keyframes start-wait { 50% { opacity: .35; } }
+/* The way through the game: thumbnails in order, the last one (in the world) marked as the stop. */
+.start-path { display: grid; grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr); align-items: start; gap: 6px; max-width: 460px; margin-top: 10px; }
+.start-path-one { grid-template-columns: minmax(0, 176px); }
+.start-shot { min-width: 0; margin: 0; }
+.start-shot button { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #000; cursor: zoom-in; }
+.start-shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.start-shot figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 16px; }
+.start-goal button { box-shadow: 0 0 0 2px var(--place-mc); border-color: transparent; }
+.start-goal figcaption { color: var(--place-mc-ink); font-weight: 650; }
+.start-arrow { align-self: center; margin-top: -18px; color: var(--muted); font-size: 18px; text-align: center; }
+/* Pictures and versions only on the step to do now, so the steps fit one screen (owner 2026-11-05). */
+.start-step:not([data-state="now"]) .start-path, .start-step:not([data-state="now"]) .start-versions { display: none; }
+.start-play { margin-top: 10px; }
+.start-play[hidden] { display: none; }
+.start-play svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.start-guide kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; margin: 0 2px; padding: 0 7px; border: 1px solid var(--control-line);
+    border-bottom-width: 3px; border-radius: 6px; background: var(--composer); color: var(--text); font: 700 12px/1 'Inter', Arial, sans-serif; vertical-align: 1px; }
+/* A game screen, larger. */
+.shot-dialog { width: min(980px, calc(100vw - 48px)); padding: 14px; }
+.shot-dialog img { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
+.shot-dialog p { margin: 10px 4px 2px; color: var(--muted); font-size: 14px; line-height: 20px; }
+#shot-close { position: absolute; top: 22px; right: 22px; z-index: 1; background: #00000073; color: #fff; }
+#shot-close:hover { background: #000000a6; }
+/* Sections in the sidebar and the Blueprints tab (F-blueprint-browser, blueprints.js). */
+.app-nav { display: flex; flex-direction: column; gap: 2px; padding: 0 0 12px; border-bottom: 1px solid var(--sidebar-line); }
+.nav-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 9px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; text-align: left; }
+.nav-button svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.nav-button:hover { background: var(--hover); color: var(--text); }
+.nav-button[aria-current="page"] { background: var(--selected); color: var(--text); }
+.nav-button[aria-current="page"]:hover { background: var(--selected-hover); }
+.app-main[data-view="blueprints"] > #conversation, .app-main[data-view="blueprints"] > #chat-title,
+.app-main[data-view="aro"] > #conversation, .app-main[data-view="aro"] > #chat-title { display: none; }
+.blueprints { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; padding-top: 56px; }
+.bp-scroll { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+.bp-column { max-width: 1040px; margin: 0 auto; padding: 8px 32px 40px; }
+/* One title, one action, one search. */
+.bp-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bp-head h2 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -1.2px; outline: none; }
+.bp-browse { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.bp-browse:hover { background: var(--primary-hover); }
+.bp-browse svg { width: 17px; height: 17px; }
+.bp-search { display: flex; align-items: center; gap: 10px; margin-top: 22px; height: 52px; padding: 0 20px; border-radius: 999px; background: var(--surface); }
+.bp-search svg { width: 19px; height: 19px; flex: 0 0 19px; color: var(--text); }
+.bp-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text); font-size: 15px; font-weight: 500; }
+.bp-search input::placeholder { color: var(--placeholder); font-weight: 400; }
+.bp-search input::-webkit-search-cancel-button { filter: grayscale(1); }
+.bp-search:focus-within { box-shadow: 0 0 0 2px var(--text) inset; }
+.bp-count { font-size: 12px; font-weight: 600; white-space: nowrap; }
+/* Cards are their pictures, with the words over the bottom. */
+.bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 14px; margin-top: 24px; }
+.bp-card { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: var(--surface); isolation: isolate; }
+.bp-thumb { position: absolute; inset: 0; display: grid; place-items: center; }
+.bp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.001); transition: transform 380ms var(--ease-out); }
+.bp-card:hover .bp-thumb img { transform: scale(1.045); }
+.bp-thumb.empty { background: linear-gradient(160deg, #2a2b30, #111214); }
+.bp-thumb.empty svg { width: 36px; height: 36px; color: #ffffff; opacity: .35; }
+.bp-shade { position: absolute; inset: auto 0 0 0; padding: 40px 12px 12px; background: linear-gradient(to top, rgb(0 0 0 / .86) 0%, rgb(0 0 0 / .55) 52%, rgb(0 0 0 / 0) 100%); color: #ffffff; display: flex; flex-direction: column; }
+.bp-title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.25; letter-spacing: -.2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-by { margin: 2px 0 0; font-size: 11px; font-weight: 500; color: rgb(255 255 255 / .78); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-give { align-self: flex-start; white-space: nowrap; max-width: 100%; margin-top: 9px; height: 30px; padding: 0 13px; border: 0; border-radius: 999px; background: #ffffff; color: #111214; font-size: 12px; font-weight: 700; }
+.bp-give:hover:not(:disabled) { background: #e9e9ea; }
+.bp-give:disabled { opacity: 1; cursor: default; }
+.bp-give.done { background: rgb(255 255 255 / .2); color: #ffffff; backdrop-filter: blur(8px); }
+.bp-give.done::before { content: '✓  '; }
+.bp-reason { margin: 9px 0 0; min-height: 30px; display: flex; align-items: center; font-size: 12px; font-weight: 600; line-height: 1.3; color: #ffd27a; }
+.bp-open { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / .45); color: #ffffff; backdrop-filter: blur(8px); opacity: 0; transition: opacity 160ms ease, background-color 160ms ease; }
+.bp-open svg { width: 17px; height: 17px; }
+.bp-card:hover .bp-open, .bp-open:focus-visible { opacity: 1; }
+.bp-open:hover { background: rgb(0 0 0 / .7); }
+.bp-skeleton { background: linear-gradient(90deg, var(--surface) 0%, var(--hover) 50%, var(--surface) 100%); background-size: 200% 100%; animation: bp-shimmer 1.4s ease-in-out infinite; }
+@keyframes bp-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+:root[data-motion-paused="true"] .bp-skeleton { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .bp-skeleton { animation: none; } .bp-thumb img { transition: none; } }
+.bp-state { margin-top: 40px; text-align: center; font-size: 15px; font-weight: 500; }
+.bp-state p { margin: 0 0 14px; }
+.bp-state p:last-child { margin: 0; }
+.bp-pill { height: 40px; padding: 0 20px; border: 1.5px solid var(--text); border-radius: 999px; background: transparent; color: var(--text); font-size: 13px; font-weight: 600; }
+.bp-pill:hover { background: var(--text); color: var(--canvas); }
+.bp-pager { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 30px; }
+.bp-page { min-width: 38px; height: 38px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: var(--text); font-size: 14px; font-weight: 700; }
+.bp-page:hover:not(:disabled) { background: var(--hover); }
+.bp-page[aria-current="page"] { background: var(--primary); color: var(--on-primary); opacity: 1; }
+.bp-step:disabled { opacity: .3; }
+.bp-gap { min-width: 24px; text-align: center; font-weight: 700; }
+.bp-credit { margin: 36px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+.bp-link { padding: 0; border: 0; background: transparent; color: var(--text); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* What just happened, for a few seconds. */
+.bp-toast { position: absolute; left: 50%; bottom: 24px; z-index: 5; max-width: min(560px, calc(100% - 48px)); margin: 0; padding: 12px 18px; border-radius: 16px; background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 600; line-height: 1.45; text-align: center; box-shadow: 0 12px 32px var(--shadow); transform: translateX(-50%); }
+/* The Friends tab (F-friends-tab, friends.js): my worlds in the middle, friends on the right, the right panel folds
+   away. Few words and light weights (owner 2026-11-14): names at 500, buttons at 500, a world's version on hover. */
+.app-main[data-view="friends"] > #conversation, .app-main[data-view="friends"] > #chat-title { display: none; }
+/* Left-aligned like a list page in peer apps, the page title on the Builds scale, and the friends panel's line running the
+   full height (owner 2026-11-15). The top room under the title bar sits inside each column, not above the grid. */
+.friends { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.fr-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 288px; }
+.fr-scroll { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+.fr-column { max-width: 760px; margin: 0; padding: 64px 32px 40px; }
+.fr-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.fr-head h2 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -1.2px; outline: none; }
+/* Rows reach out by their own padding so the pictures line up under the title, like list pages in peer apps (owner
+   2026-11-16). */
+.fr-worlds { display: flex; flex-direction: column; gap: 2px; margin: 0 -12px; }
+.fr-world { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border-radius: 12px; }
+.fr-world:hover, .fr-world:focus-within { background: var(--hover); }
+.fr-open { background: var(--surface); }
+.fr-open:hover { background: var(--surface); }
+.fr-open { margin-bottom: 6px; }
+/* The world this player is in, large on top (owner 2026-11-16): the world's picture blurred behind a dark wash, a big
+   name and white controls, the way Builds draws its cards. */
+.fr-now { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; min-height: 0; margin: 0 0 14px; padding: 22px; border-radius: 20px; background: #16171a; color: #ffffff; }
+.fr-now.fr-open, .fr-now.fr-open:hover { background: #16171a; }
+.fr-now-back { position: absolute; inset: -40px; z-index: -1; background-size: cover; background-position: center; filter: blur(28px) saturate(1.3); opacity: .75; image-rendering: auto; }
+/* No picture (a friend's world, or a world without icon.png): soft light on charcoal, the same for everyone. */
+.fr-now-back.empty { inset: 0; filter: none; opacity: 1; background: radial-gradient(120% 140% at 85% 0%, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / 0) 55%), radial-gradient(90% 120% at 0% 100%, rgb(255 255 255 / .07) 0%, rgb(255 255 255 / 0) 60%), linear-gradient(135deg, #4a4d55 0%, #2a2c31 50%, #18191c 100%); }
+.fr-now:has(.fr-now-back.empty)::after { display: none; }
+.fr-now::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .38) 100%); }
+.fr-now .fr-now-art { flex: none; width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.fr-now-art.none { background: rgb(255 255 255 / .12); }
+.fr-now-face { display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .14); }
+.fr-now-face .fr-face { width: 60px; height: 60px; background: transparent; }
+.fr-now-words { flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.fr-now-kicker { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: rgb(255 255 255 / .82); }
+.fr-now-name { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.6px; }
+.fr-now-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; }
+.fr-now-meta .fr-status, .fr-now-meta .fr-link { color: #ffffff; }
+.fr-now-version { color: rgb(255 255 255 / .82); }
+.fr-now-actions { flex: none; display: flex; gap: 8px; margin-left: auto; }
+.fr-now .fr-now-primary { height: 38px; padding: 0 18px; background: #ffffff; color: #111214; font-weight: 600; }
+.fr-now .fr-now-primary:hover:not(:disabled) { background: #e9e9ea; }
+.fr-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fr-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.fr-title-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 500; }
+/* A world's version only while the pointer or the keyboard is on its row. */
+.fr-version { flex: none; font-size: 12px; color: var(--muted); opacity: 0; transition: opacity 150ms ease; }
+.fr-world:hover .fr-version, .fr-world:focus-within .fr-version { opacity: 1; }
+.fr-status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; font-size: 13px; color: var(--text); }
+.fr-status-text { white-space: nowrap; }
+.fr-dot { flex: none; display: inline-block; width: 7px; height: 7px; margin-right: -4px; border-radius: 50%; }
+.fr-dot.warn { background: #e5a50a; }
+.fr-thumb { width: 40px; height: 40px; flex: none; border-radius: 9px; object-fit: cover; image-rendering: pixelated; }
+.fr-thumb.none { background: var(--surface); }
+.fr-open .fr-thumb.none { background: var(--canvas); }
+.fr-button { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.fr-button:hover:not(:disabled) { background: var(--primary-hover); }
+.fr-button.ghost, .fr-button.done { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.fr-button.ghost:hover:not(:disabled), .fr-button.done:hover:not(:disabled) { background: var(--canvas); }
+.fr-button:disabled { opacity: .45; cursor: default; }
+.fr-button.done:disabled { opacity: 1; }
+/* Row buttons show on hover or keyboard focus, so a list reads as names first. */
+.fr-row-action { opacity: 0; transition: opacity 150ms ease; }
+.fr-world:hover .fr-row-action, .fr-world:focus-within .fr-row-action, .fr-friend:hover .fr-row-action, .fr-friend:focus-within .fr-row-action { opacity: 1; }
+.fr-link { padding: 0; border: 0; background: none; color: var(--text); font-size: 13px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.fr-inline { flex: none; }
+.fr-more { align-self: flex-start; margin: 8px 0; font-size: 13px; color: var(--muted); }
+.fr-face { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--surface); object-fit: cover; }
+/* The friends panel. */
+.fr-panel { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 70px 16px 16px; border-left: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+.fr-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.fr-panel-head h2 { margin: 0 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.fr-plus { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text); font-size: 18px; font-weight: 300; line-height: 1; }
+.fr-plus:hover { background: var(--hover); }
+.fr-friend { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 6px; border-radius: 10px; }
+.fr-friend:hover { background: var(--hover); }
+.fr-friend.off .fr-face, .fr-friend.off .fr-name { opacity: .5; }
+.fr-avatar { position: relative; flex: none; display: grid; }
+.fr-avatar i { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: #22a55a; border: 2px solid var(--canvas); }
+.fr-avatar i.off { display: none; }
+.fr-avatar i.wait { background: var(--canvas); border: 2px dashed var(--control-focus); }
+.fr-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 400; }
+.fr-small { height: 26px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--canvas); color: var(--text); font-size: 12px; font-weight: 500; }
+.fr-req { display: flex; gap: 4px; }
+.fr-round { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--canvas); color: var(--text); font-size: 12px; }
+.fr-round.ok { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.fr-cards { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.fr-cards:empty { display: none; }
+.fr-card { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; background: var(--surface); }
+.fr-card-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.fr-card-join { height: 28px; padding: 0 12px; font-size: 12px; }
+.fr-card-x { border: 0; background: transparent; }
+/* Empty, signed out and nickname. */
+.fr-blank { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 36px 8px; text-align: center; }
+.fr-blank b { font-size: 14px; font-weight: 500; }
+.fr-full { flex: 1; }
+.fr-full b { font-size: 17px; }
+.fr-pill { height: 34px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font-size: 13px; font-weight: 500; }
+.fr-pill:hover { background: var(--hover); }
+.fr-search { width: min(320px, 100%); height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--canvas); color: var(--text); font: 400 14px Inter, Arial, sans-serif; }
+.fr-search:focus-visible { outline: none; border-color: var(--text); }
+.fr-error { margin: 0; color: #e5484d; font-size: 13px; }
+/* What the Friends nickname is for (owner 2026-11-16): one line, not the name Aro calls you or the Minecraft name. */
+.fr-nickname-about { max-width: 280px; margin: -6px 0 0; font-size: 13px; line-height: 1.5; }
+/* A friend whose world is open: Join stays visible (owner 2026-11-16), unlike the hover-only Invite. */
+.fr-live-actions { display: flex; gap: 6px; margin-left: auto; }
+/* Invite friends and Add friend. */
+.fr-dialog { width: min(400px, calc(100vw - 48px)); }
+.fr-dialog .dialog-heading h2 { font-size: 18px; font-weight: 600; letter-spacing: -.2px; }
+.fr-dialog .fr-search { width: 100%; margin: 12px 0 4px; }
+.fr-sheet-list { display: flex; flex-direction: column; margin-top: 8px; }
+.fr-sheet-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.fr-sheet-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; font-weight: 400; }
+.fr-sheet-name b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fr-mail { font-size: 12px; color: var(--muted); }
+.fr-none { margin: 12px 0 4px; font-size: 13px; text-align: center; }
+.fr-copy { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 4px 4px 4px 14px; border: 1px solid var(--line); border-radius: 999px; }
+.fr-copy code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px ui-monospace, Consolas, monospace; color: var(--text); }
+.fr-copy-block { margin-top: 16px; }
+.fr-copy-block[hidden] { display: none; }
+.fr-copy-block + .fr-copy-block { margin-top: 12px; }
+.fr-copy-label { margin: 0 0 6px 4px; font-size: 12px; font-weight: 500; }
+.fr-copy-block .fr-copy { margin-top: 0; }
+.fr-copy .fr-button.ghost { min-width: 72px; }
+@media (prefers-reduced-motion: reduce) { .fr-row-action, .fr-version { transition: none; } }
+@media (max-width: 860px) { .fr-body { grid-template-columns: minmax(0, 1fr) 240px; } .fr-column { padding: 60px 24px 32px; } .fr-panel { padding: 62px 12px 16px; } .fr-head h2 { font-size: 28px; letter-spacing: -.8px; } }
+/* Browse other sites. */
+.bp-sites-dialog { width: min(440px, calc(100vw - 48px)); }
+.bp-sites-dialog .dialog-heading h2 { font-size: 22px; font-weight: 700; letter-spacing: -.5px; }
+.bp-sites { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.bp-site { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border: 0; border-radius: 18px; background: var(--surface); color: var(--text); text-align: left; }
+.bp-site:hover { background: var(--hover); }
+.bp-site-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bp-site-name { font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
+.bp-site-note { font-size: 13px; font-weight: 500; }
+.bp-site svg { width: 20px; height: 20px; flex: 0 0 20px; }
+.bp-sites-hint { margin: 16px 2px 0; font-size: 13px; font-weight: 500; }
+@media (max-width: 850px) {
+    .app-nav { align-items: center; padding: 6px 0; }
+    .sidebar .nav-label { display: none; }
+    /* Builds and Friends start at their own titles, as in a wide window. */
+    .app-main:is([data-view="blueprints"], [data-view="friends"]) { padding-top: 0; }
+    .bp-column { padding: 4px 20px 32px; }
+    .bp-head h2 { font-size: 28px; }
+    .bp-browse span { display: none; }
+    .bp-browse { width: 40px; padding: 0; justify-content: center; }
+    .bp-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+}
+/* The spotlight tour (tour.js): the window dims, one part stays lit, Aro explains it beside it. */
+.tour { position: fixed; inset: 0; z-index: 50; }
+.tour-hole { position: fixed; border-radius: 16px; box-shadow: 0 0 0 200vmax rgb(8 9 11 / .76); pointer-events: none; transition: left 360ms var(--ease-out), top 360ms var(--ease-out), width 360ms var(--ease-out), height 360ms var(--ease-out); }
+.tour-hole[data-empty="false"] { outline: 2px solid rgb(255 255 255 / .9); outline-offset: 0; }
+.tour-bubble { position: fixed; display: flex; align-items: flex-end; gap: 12px; max-width: 360px; transition: left 360ms var(--ease-out), top 360ms var(--ease-out); }
+.tour-aro { flex: 0 0 116px; width: 116px; height: 116px; margin: 0 -10px -6px 0; }
+.tour-aro .avatar-ground { display: none; }
+.tour-body { position: relative; padding: 16px 18px 14px; border-radius: 22px 22px 22px 6px; background: #ffffff; color: #111214; box-shadow: 0 16px 40px rgb(0 0 0 / .35); }
+.tour-text { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; }
+.tour-actions { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.tour-count { margin-right: auto; color: #6b6e76; font-size: 12px; font-weight: 700; }
+.tour-skip { height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #4a4d55; font-size: 13px; font-weight: 600; }
+.tour-skip:hover { background: #f1f2f3; }
+.tour-next { height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: #111214; color: #ffffff; font-size: 13px; font-weight: 700; }
+.tour-next:hover { background: #2b2d31; }
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-bubble { transition: none; } }
+/* Leave one world and open another (decision 18). */
+.fr-confirm { text-align: center; }
+.fr-confirm h2 { margin: 6px 0 8px; font-size: 17px; font-weight: 500; }
+.fr-confirm-acts { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }

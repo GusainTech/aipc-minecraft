@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiPC — AI-Powered Minecraft Companion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation (Spotify style) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⛏</div>
+        <div class="brand-text">
+          <span class="brand-name">AiPC</span>
+          <span class="brand-tag">v1.0 • Companion</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="console">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Console & Chat</span>
+        </button>
+        <button class="nav-item" data-tab="config">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Configuration</span>
+        </button>
+        <button class="nav-item" data-tab="schematics">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Schematics</span>
+        </button>
+        <button class="nav-item" data-tab="places">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Memory & Places</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="bot-status-card">
+          <div class="status-indicator">
+            <span class="status-dot" id="sidebarStatusDot"></span>
+            <span class="status-label" id="sidebarStatusLabel">Offline</span>
+          </div>
+          <div class="status-details" id="sidebarTargetServer">127.0.0.1:25565</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar (YouTube style) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="header-pills">
+            <div class="status-pill" id="botNamePill">Bot: AroPlayer</div>
+            <div class="status-pill" id="botVitalsPill">HP: -- | Food: --</div>
+          </div>
+          <button class="btn btn-primary" id="toggleBotBtn">Start Bot</button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-container">
+        <!-- 1. DASHBOARD VIEW -->
+        <section class="tab-view active" id="view-dashboard">
+          <div class="metrics-grid">
+            <div class="metric-card card-status">
+              <span class="metric-title">Connection Status</span>
+              <div class="metric-value status-text" id="dashStatus">Disconnected</div>
+              <span class="metric-subtitle" id="dashServerInfo">Target: 127.0.0.1:25565</span>
+            </div>
+            
+            <div class="metric-card card-vitals">
+              <span class="metric-title">Live Player Vitals</span>
+              <div class="vitals-wrapper">
+                <div class="vital-item">
+                  <div class="vital-label-row">
+                    <span class="vital-icon-title"><span class="icon-heart">❤️</span> Health</span>
+                    <span class="vital-badge health-badge" id="dashHealth">0 / 20 HP</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-health" id="healthBarFill" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <div class="vital-item">
+                  <div class="vital-label-row">
+                    <span class="vital-icon-title"><span class="icon-drumstick">🍗</span> Food / Hunger</span>
+                    <span class="vital-badge food-badge" id="dashFood">0 / 20</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-food" id="foodBarFill" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card card-coords">
+              <span class="metric-title">3D World Position</span>
+              <div class="coords-display" id="dashCoords">
+                <span class="coord-pill coord-x">X: <b id="valCoordX">0</b></span>
+                <span class="coord-pill coord-y">Y: <b id="valCoordY">0</b></span>
+                <span class="coord-pill coord-z">Z: <b id="valCoordZ">0</b></span>
+              </div>
+              <span class="metric-subtitle dimension-tag" id="dashDimension">Dimension: Overworld</span>
+            </div>
+
+            <div class="metric-card card-ai">
+              <span class="metric-title">AI Intelligence Core</span>
+              <div class="metric-value ai-model-text" id="dashAiModel">gemini-2.5-flash</div>
+              <span class="metric-subtitle ai-provider-tag" id="dashAiProvider">Provider: Google Gemini Free</span>
+            </div>
+          </div>
+
+          <!-- Quick Action Bar -->
+          <div class="card-section">
+            <h2 class="section-title">Quick Commands</h2>
+            <div class="action-btn-row">
+              <button class="btn btn-action btn-follow" id="actFollowMaster">🚶 Follow Master</button>
+              <button class="btn btn-action btn-chop" id="actChop">🪓 Chop Tree</button>
+              <button class="btn btn-action btn-boat" id="actBoat">🛶 Sit in Boat</button>
+              <button class="btn btn-action btn-dismount" id="actDismount">🚪 Exit Boat</button>
+              <button class="btn btn-action btn-flee" id="actFlee">🏃 Flee Danger</button>
+              <button class="btn btn-action btn-eat" id="actEat">🍖 Eat Food</button>
+              <button class="btn btn-action btn-stop" id="actStop">🛑 Stop</button>
+              <button class="btn btn-action btn-sleep" id="actSleep">🛏️ Sleep</button>
+            </div>
+          </div>
+
+          <!-- Live Inventory Grid -->
+          <div class="card-section">
+            <h2 class="section-title">Bot Inventory</h2>
+            <div class="inventory-grid" id="inventoryGrid">
+              <div class="inventory-empty">No items loaded or bot is offline.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CONSOLE & CHAT VIEW -->
+        <section class="tab-view" id="view-console">
+          <div class="console-wrapper">
+            <div class="console-header">
+              <div class="console-title">Live Terminal & Bot Events</div>
+              <div class="console-actions">
+                <button class="btn btn-small" id="clearConsoleBtn">Clear Logs</button>
+              </div>
+            </div>
+            <div class="console-output" id="consoleOutput"></div>
+            <div class="chat-input-bar">
+              <input type="text" class="input-field" id="chatInput" placeholder="Send in-game message or instruction (e.g. 'come here', 'mine 5 oak wood', 'build house.litematic')...">
+              <button class="btn btn-primary" id="sendChatBtn">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CONFIGURATION VIEW -->
+        <section class="tab-view" id="view-config">
+          <form class="config-form" id="configForm">
+            <div class="form-section">
+              <h2 class="section-title">Minecraft Server & Auth</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="cfgHost">Server Host / IP</label>
+                  <input type="text" class="input-field" id="cfgHost" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfgPort">Server Port</label>
+                  <input type="number" class="input-field" id="cfgPort" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfgVersion">Version (empty = auto)</label>
+                  <input type="text" class="input-field" id="cfgVersion" placeholder="e.g. 1.20.1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfgUsername">Bot Username</label>
+                  <input type="text" class="input-field" id="cfgUsername" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfgAuth">Authentication</label>
+                  <select class="input-field" id="cfgAuth">
+                    <option value="offline">Offline / Cracked (Free)</option>
+                    <option value="microsoft">Microsoft Account</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfgIdleMode">Idle Mode</label>
+                  <select class="input-field" id="cfgIdleMode">
+                    <option value="follow_master">Follow Master</option>
+                    <option value="patrol">Patrol Area</option>
+                    <option value="standby">Standby (Stay Put)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="section-title">Master Whitelist & Security</h2>
+              <p class="section-description">Only players listed below can give commands to the bot in-game. Prevents unauthorized players from controlling your bot.</p>
+              <div class="form-group">
+                <label class="form-label" for="cfgWhitelist">Whitelisted Players (comma-separated)</label>
+                <input type="text" class="input-field" id="cfgWhitelist" placeholder="e.g. Notch, Steve, YourUsername">
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="section-title">AI Provider & Multi-Model Settings</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="cfgAiProvider">AI Provider</label>
+                  <select class="input-field" id="cfgAiProvider">
+                    <option value="gemini">Google Gemini (Free Tier)</option>
+                    <option value="groq">Groq (Ultra-Fast Free Tier)</option>
+                    <option value="ollama">Ollama (100% Free Local)</option>
+                    <option value="deepseek">DeepSeek AI</option>
+                    <option value="claude">Anthropic Claude</option>
+                    <option value="openai">OpenAI</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cfgAiModel">Model Identifier</label>
+                  <input type="text" class="input-field" id="cfgAiModel" placeholder="e.g. gemini-2.5-flash">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="cfgApiKey">API Key</label>
+                  <div class="password-field-wrapper">
+                    <input type="password" class="input-field" id="cfgApiKey" placeholder="Enter API Key (not needed for Ollama)">
+                    <button type="button" class="btn btn-small toggle-password-btn" id="toggleApiKeyBtn">Show</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveConfigBtn">Save Configuration</button>
+              <span class="save-status-msg" id="saveStatusMsg"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4. SCHEMATICS VIEW -->
+        <section class="tab-view" id="view-schematics">
+          <div class="schematics-header">
+            <div>
+              <h2 class="section-title">Schematic File Management</h2>
+              <p class="section-description">Upload <code>.litematic</code> or <code>.schematic</code> files. The AI companion can build them block-by-block in your world.</p>
+            </div>
+          </div>
+
+          <!-- Dropzone -->
+          <div class="dropzone" id="schematicDropzone">
+            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p class="dropzone-text">Drag and drop <code>.litematic</code> or <code>.schematic</code> files here, or <span class="dropzone-browse">browse files</span></p>
+            <input type="file" id="schematicFileInput" accept=".litematic,.schematic" style="display: none;">
+          </div>
+
+          <!-- File List Table -->
+          <div class="card-section">
+            <h3 class="section-title">Available Schematics</h3>
+            <div class="table-wrapper">
+              <table class="data-table" id="schematicsTable">
+                <thead>
+                  <tr>
+                    <th>Filename</th>
+                    <th>Size</th>
+                    <th>Last Modified</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="schematicsTableBody">
+                  <tr><td colspan="4" class="table-empty">Loading schematics...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. MEMORY & PLACES VIEW -->
+        <section class="tab-view" id="view-places">
+          <div class="places-header">
+            <div>
+              <h2 class="section-title">Place Memory Bank</h2>
+              <p class="section-description">Persistent waypoints remembered by your AI player or manually saved by you. The AI can travel to any of these points autonomously.</p>
+            </div>
+          </div>
+
+          <!-- Manual Coordinates Input Card -->
+          <div class="card-section form-card">
+            <h3 class="section-subtitle">📍 Save New Waypoint / Coordinates</h3>
+            <form id="manualPlaceForm" class="place-manual-form">
+              <div class="form-grid-places">
+                <div class="form-group">
+                  <label class="form-label" for="manualPlaceName">Waypoint Name</label>
+                  <input type="text" class="input-field" id="manualPlaceName" placeholder="e.g. Diamond Base, Iron Mine" required>
+                </div>
+                <div class="form-group coord-input-group">
+                  <label class="form-label">Coordinates (X, Y, Z)</label>
+                  <div class="coord-inputs-row">
+                    <input type="number" class="input-field coord-input" id="manualPlaceX" placeholder="X" required>
+                    <input type="number" class="input-field coord-input" id="manualPlaceY" placeholder="Y" required>
+                    <input type="number" class="input-field coord-input" id="manualPlaceZ" placeholder="Z" required>
+                    <button type="button" class="btn btn-small btn-autofill" id="autofillCoordsBtn" title="Grab current bot coords">📍 Use Bot Coords</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="manualPlaceDim">Dimension</label>
+                  <select class="input-field" id="manualPlaceDim">
+                    <option value="overworld">Overworld</option>
+                    <option value="the_nether">The Nether</option>
+                    <option value="the_end">The End</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="manualPlaceDesc">Description / Notes (Optional)</label>
+                  <input type="text" class="input-field" id="manualPlaceDesc" placeholder="e.g. Near ravine, chest room at level -58">
+                </div>
+              </div>
+              <div class="place-form-actions">
+                <button type="submit" class="btn btn-primary btn-save-place">Save Waypoint</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card-section">
+            <div class="table-header-row">
+              <h3 class="section-subtitle">Saved Waypoints & Landmarks</h3>
+              <span class="live-tag">● Real-time synced</span>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Waypoint Name</th>
+                    <th>Coordinates</th>
+                    <th>Dimension</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="placesTableBody">
+                  <tr><td colspan="5" class="table-empty">No places saved yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>

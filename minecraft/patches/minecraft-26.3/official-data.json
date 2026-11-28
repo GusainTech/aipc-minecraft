@@ -1,0 +1,1595 @@
+{
+  "official_client": {
+    "url": "https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar",
+    "sha1": "e877b6a07acd633fb3bb475002175cec036e7b87"
+  },
+  "added_recipe_variants": 2229,
+  "recipes": [
+    {
+      "source": "data/minecraft/recipe/acacia_planks.json",
+      "sha256": "7440d53a26e49a3fb2b2d0008a5ea87078513681c6f36a9deba71d65c0511084",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/bamboo_planks.json",
+      "sha256": "7d15e2d4cce6e4dd53dad6f0b48adebd7b3e62b9a15596359301b8cbf3ef155e",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/barrel.json",
+      "sha256": "b5dd245e3b85939e697139eae720b32383682e80eada1b743994fc8cbaf0615d",
+      "variants": 157
+    },
+    {
+      "source": "data/minecraft/recipe/beehive.json",
+      "sha256": "825776c6b11b0157dfb714194955e6ec30e47f0e6095ab43b889f0eee0bfcccf",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/birch_planks.json",
+      "sha256": "7724656e7ccf82b75b4027ac542ae2f947b494ca7ea8ef875de3ce48a1796662",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/black_bed.json",
+      "sha256": "a569e86d33fc8c500e762948c7de29cc79fff847ce159d361e80b3d124c2ba36",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/black_concrete_slab.json",
+      "sha256": "77bf26c0ec765ffecd25a47ee2432ef349335f58ce941c71bdd5606831019e05",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/black_concrete_stairs.json",
+      "sha256": "9028b9c35e06f05d1e8766cf565dfa77898719c4977d88f38362367d827776d9",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/black_cushion.json",
+      "sha256": "1b38895aa67e20fe0ba7e147af57d29472c405615a4d33b9c72c6adee73b54ce",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/black_wool_slab.json",
+      "sha256": "77c2ab315bc55946dd1b11320eeb9a59d7ecf678fa280be1244ccc001e616b8a",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/black_wool_stairs.json",
+      "sha256": "adfaafa32727eb84615c8f98b7139fbee15747d97869ca1b542018412f546c85",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/blue_bed.json",
+      "sha256": "c982e6b5a392d6e921fef4c5c6218299edffda1c86df6c5da5bb538504378a91",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/blue_concrete_slab.json",
+      "sha256": "6e58f73176b54d1e2890c0e37d5d61b9f55748c610c2971eb57fb0fc907000b6",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/blue_concrete_stairs.json",
+      "sha256": "a8faccb0d4fc68ef8f9e2dbc3f4cbdcf744447fbaa0b95b0cc934eafa642591d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/blue_cushion.json",
+      "sha256": "919c0db78443db7e612336ccc5a06d5539d99a7c67d61e57d5e08d7227534881",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/blue_wool_slab.json",
+      "sha256": "14a753fda0f35fd6e628b978a9a6bcb5c9eeab6394556a0562b1483835f083b2",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/blue_wool_stairs.json",
+      "sha256": "4338b9fe8a8caa035369dd1efbaa983e7fc8aa24dc2e40de5fc1623a23e43384",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/bookshelf.json",
+      "sha256": "a4e7d9a9e1cc9286c7b70735ec2dedf2e8dcd5a87462a510083afcdb520bbce9",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/bowl.json",
+      "sha256": "03e274467e10648e3392eb641ac19db49085e87ee0cb6d7bf058e0ecdfe83883",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/brown_bed.json",
+      "sha256": "5b3b27fb0df260c4b8535792b52e1ab21d3a69e39844c7a4d1c8d84b448fce5d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/brown_concrete_slab.json",
+      "sha256": "c98e080a8f1d4e483258750bf88b92182b9c38fb227ca346aa6ac6e2f0029c8a",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/brown_concrete_stairs.json",
+      "sha256": "9167123b2f119f42b2fab6a69ce2ce251046514d846125b964bb66e2ef8fba87",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/brown_cushion.json",
+      "sha256": "8a2150323e8e5e7846f163b4222c70d7ddff227c54e94f1b2197830f9d508853",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/brown_wool_slab.json",
+      "sha256": "eab77aa3a468174b6f03e9cad769941ac9977553e2abb71f4dba0fd14d55abee",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/brown_wool_stairs.json",
+      "sha256": "ee753fd93fcae285824febc41f70d46c7c071eebb09dba3e6568c48d3d9edd50",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/campfire.json",
+      "sha256": "b0682dc04f15588bc744ab031ee89634c31d6711e95a6f92d625c988b71403a9",
+      "variants": 52
+    },
+    {
+      "source": "data/minecraft/recipe/cartography_table.json",
+      "sha256": "b203fe820c0f2838f4cdda99613774399d147b8c1bc68999a008380356694b5a",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/cherry_planks.json",
+      "sha256": "ffff7197c10c228221f3b2d112e91b4587145130166c5141fead13b244669818",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/chest.json",
+      "sha256": "a2138509c2a81236a271552e7249643bc1b251779a3284a64036b15d40859f2d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/chiseled_bookshelf.json",
+      "sha256": "ea8a4b2b7fba7762d98dacd0946b3e5c0c59b5596e1f65a9c82444cc79525ce3",
+      "variants": 157
+    },
+    {
+      "source": "data/minecraft/recipe/composter.json",
+      "sha256": "e28428f7fb8fb8de7e584039c695f38ce858f10a2d08fe00a1dd73b76610d369",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/crafting_table.json",
+      "sha256": "a400eb22cbca14596197f27a537392103857edd3271bd21771f78c416abc18b9",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/creaking_heart.json",
+      "sha256": "f6e7da2291a640074bc2d72508e18768dd5943aca8750e50813799e237f69369",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/crimson_planks.json",
+      "sha256": "e561e1ad4efed21d707d7c62aa814e796d5015fc1da991c725ab34d30ccff1d8",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/cyan_bed.json",
+      "sha256": "c9888105777995351534cbdddba9be767a85c916a6708fd13f239b17658a40ba",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/cyan_concrete_slab.json",
+      "sha256": "8839fc0f94e118ff22ee69d453e01e2d6273805cbacb348b2793f8439bf9636f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/cyan_concrete_stairs.json",
+      "sha256": "09b18966d2de582bc53e567d97bc7eb4d74ea5e6e9ac1373d959194d803b292f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/cyan_cushion.json",
+      "sha256": "4b11f30797975dadd818a9051932ed7cc894c0f47cf45ff76671f358d767b903",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/cyan_wool_slab.json",
+      "sha256": "0b229e48596408d97b2324cee6e126a9602173a99e0d6bdf2449e313c08b108f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/cyan_wool_stairs.json",
+      "sha256": "858944f5f7c0e53f36ca4bba14bb40960a66d35211966a8924ccb4b3c0b90f46",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/dark_oak_planks.json",
+      "sha256": "89040fb0fcbc27eedf79b2a4fd0b683254316bfe23b2e2342afa149dc09400dc",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/daylight_detector.json",
+      "sha256": "b79c73035dc60dab60989161302abf27d6b90a509ffee50fef7f55788ac59892",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/dye_black_bed.json",
+      "sha256": "a10096a533706e980862e73c426129f78cb1c8bc94e20fb573878b02b0cf33a7",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_black_carpet.json",
+      "sha256": "d72d282078b431ce2ade33dc84d87b222179639c046ae88f317ad90dda53f739",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_black_cushion.json",
+      "sha256": "64d6562e956692f54df0c17478af9d9ddf64c1ea7408b32dbc37043afddf7273",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_black_harness.json",
+      "sha256": "e209fb15d090c39a8fba4a589db4b6bd263f36857db727f6e575e46dafb5e115",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_black_wool.json",
+      "sha256": "39b6b624189997437e8fe7234c706abcb439d796c90d2c2ba7bef10c50130878",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_black_wool_slab.json",
+      "sha256": "869a42fecbef823e465c0a51ed14039d7a134a8abcd5a84727fc3691f973ddd5",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_black_wool_stairs.json",
+      "sha256": "1f5819e6f693e725ca8b10819623d4a009f7763210ce7180a10a178bcbf278a2",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_blue_bed.json",
+      "sha256": "86a2ce6ea8963b36a2de7cb5ba46c45a935898edc1e7278543f6b79b4a14c693",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_blue_carpet.json",
+      "sha256": "8fb7097a5e803957db8c4f11f8ce63f95a5c91314e9f525300d744f2e20832bb",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_blue_cushion.json",
+      "sha256": "db39e6a3407f456deed988ba2508598daa024610cfabadd20125712cf7157604",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_blue_harness.json",
+      "sha256": "832f14053799a89a2490ea4ef97584444d1e9f56167662d065e2379cf742ca5e",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_blue_wool.json",
+      "sha256": "0976acc04e8565d7628ee1bd82e92fd03c610e630e2c69949e910620f96cfeea",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_blue_wool_slab.json",
+      "sha256": "49333f184b649d70327a117fda8c93f25aa935b1d9c934abc12ef48b237f9c62",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_blue_wool_stairs.json",
+      "sha256": "aa61407056932382d47b1fa9fd1386d3c271c952f3454b324a5bcfc4da3c11d6",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_brown_bed.json",
+      "sha256": "13db989a75ed64f0dea2ba76d4f55194befe651df4ebce0c5b506dc841037e6e",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_brown_carpet.json",
+      "sha256": "f4eb0e2598666c7ee5268f38ee8829022b946a36f0cb18b590faa5ae382af365",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_brown_cushion.json",
+      "sha256": "6c148ac347f17a482723cc9b790a4bdcff022924ee108506d8101b96038640dd",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_brown_harness.json",
+      "sha256": "0555547939891f694ff0235f6d258a312dc7774645482b04c52abff34d1ca198",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_brown_wool.json",
+      "sha256": "8aeed4a1fa492a5ebc8877feea7a95ad8796da9a6eb99f8be1740c655388ef6a",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_brown_wool_slab.json",
+      "sha256": "474de680ae0909f90d638ab3dc9380dd2463a8a1d141360ee40f8cfb2d277c79",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_brown_wool_stairs.json",
+      "sha256": "8fe487b318e0d799e04fd9e163dcdb8151d91e7118c3dd41e9149b1a8773bce4",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_cyan_bed.json",
+      "sha256": "fcefb4671da4b531180770b9affcbd5c25c60ba3ffc7185922364f4007e0eb83",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_cyan_carpet.json",
+      "sha256": "6029540774bae5c9b256bd80b5ac171541ae120fabade5625699c1836a2b08b0",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_cyan_cushion.json",
+      "sha256": "32c6ed9edcffcdcf7421b4fc21f52e365fffb7eb324bb55620b1bd3092150601",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_cyan_harness.json",
+      "sha256": "461ebd59bd32e3ccb406895a04f106a0d31dd8d6cec0367fd22e5ba17965996d",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_cyan_wool.json",
+      "sha256": "1ec406c88e47f40fa69402ade5948a499034e4cdaf19cce4f2bb57f080ebb2c7",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_cyan_wool_slab.json",
+      "sha256": "232944ad419284e70b84114d907889b68c30942e30dc2f1418f0698d49d6ac2f",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_cyan_wool_stairs.json",
+      "sha256": "d38de81ed57ca2dab6de2b838a602f23e19001c7ffe2e5590d9ede766c55ccf7",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_gray_bed.json",
+      "sha256": "555a612161b00741cec0d5e668c1cd4ab322cf5d9d3758c5910c3f89f49c0e89",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_gray_carpet.json",
+      "sha256": "55d93ffd79a084a3cd3c7917d593379f2bf090620d7a2a04ddb47178de7825f0",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_gray_cushion.json",
+      "sha256": "5d270c0c1768de8a0a1bd85789cd6f00b1350ee7e647dddd3d0bcca97cca3736",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_gray_harness.json",
+      "sha256": "4b9b3ba8cef5180fc7959a765ebadecc8c54896627bbad76874e16f5e9f5bc81",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_gray_wool.json",
+      "sha256": "69fe3b8d938062e79ca05881ee315f4cfe78c2f91dae6c469a7c638425e79e6e",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_gray_wool_slab.json",
+      "sha256": "60286b854e69edb0700fa9ab83b7d849665bec70e191639bdb28fc03b33cf86a",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_gray_wool_stairs.json",
+      "sha256": "e50583035a5041bfdcbff7ccd2900d31ad3f1ab7768afb0909c9aeeb26aceae9",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_green_bed.json",
+      "sha256": "70fb43bfc7d6b9086b136a868ff8856f51a8ec00eb7a897ad393ec0cb3599c90",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_green_carpet.json",
+      "sha256": "a2ff5ac5c25b904a2705d836116d8250e5139a049d312147103c00e38a7d868f",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_green_cushion.json",
+      "sha256": "2802d5caf613986a4e77a477d3d27ca3d82416bc9f944e00b2b3089cb429db7b",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_green_harness.json",
+      "sha256": "b59ab0da01844fbce96b89f7a10027755728e31d02b6c1bb6e29d730cf857d34",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_green_wool.json",
+      "sha256": "b5e3eb4cf3f7910634aa718511611079fa3021a539951e5db482d85be4ab5551",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_green_wool_slab.json",
+      "sha256": "fb5dcba287c4cba397f7d2e874d90b720efa86d311b2351f2dd690675734ee99",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_green_wool_stairs.json",
+      "sha256": "2464804092dc63d794226c085b77baa62dca399c253ae3095c442eda79de2097",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_blue_bed.json",
+      "sha256": "dfdd8497d30e2652831dbf44ba2886b1cddea2291589aca33d576cad60e2fdb0",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_blue_carpet.json",
+      "sha256": "d4a8242961e9fd7b484301b73353421abbe0e22b10d31b72f500c6ed3c9e2808",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_blue_cushion.json",
+      "sha256": "ff0d22e4717a21c376c94ab463aa000c6b2ac8082ad9499fddbffc786b6cf792",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_blue_harness.json",
+      "sha256": "c71fa85cb0e0d9037df0dad5969e382ad7c2c239e89c93ddd7f493d8f7750f48",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_blue_wool.json",
+      "sha256": "db324e6a2cbcdd49f63db4c9444c99e8d3b09997c2cfb1d884f2c477ac09a254",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_blue_wool_slab.json",
+      "sha256": "5c5f01044f9b6de1f8e88d38d1300c7a7459219d22eedb67d9842efa7760cec9",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_blue_wool_stairs.json",
+      "sha256": "bdb8938d695ea48d523c227ddb3414530152a02be9d3b5b127bc721319bd5238",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_gray_bed.json",
+      "sha256": "001cd6c3193a789896c2dadb73823d818764eb87519d7106f71564a50d922891",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_gray_carpet.json",
+      "sha256": "62b868914c163141446eafb0f9101dc86523f60fb74cf767d910234ad9ca6032",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_gray_cushion.json",
+      "sha256": "2f6b0baa8dbcf5f7ef37ba0ba3e0822642def345ffe83042fbbaf8606611f9f8",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_gray_harness.json",
+      "sha256": "b64b2723067f06e762e2d393b89a7544d6d2c6c96d7366ad7f3d43eb666d395b",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_gray_wool.json",
+      "sha256": "8dd9eb28107b34b5ae78ad86bd41579c804236bf52e488ef52bc1f4f1467f6dd",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_gray_wool_slab.json",
+      "sha256": "b3db57607b5eba013401c913ceeaf051f09d727841065008ec0fed514d4f775d",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_light_gray_wool_stairs.json",
+      "sha256": "19a731d9571f8416ec36dc721dadf2bcc447af8756b269a4aeee1b333ce4d1eb",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_lime_bed.json",
+      "sha256": "3d0a91e7583dbd554d305df3a3153327c6ff240d0860974310a7712cb4510ab6",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_lime_carpet.json",
+      "sha256": "4f8ef855f8f848cc846b7ddc7a3b18506d2e3db3e966ab0cea05aa386cd28b75",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_lime_cushion.json",
+      "sha256": "89eecc718a2b2eddf0ae8ae542d6af7dc3c1af7b37a3fd4d1cc0c1e77c544e07",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_lime_harness.json",
+      "sha256": "3ca5b0cc6f7a7934f4141e1d534b85bb9cabc6347f431cfcd2ddf529bdd41b94",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_lime_wool.json",
+      "sha256": "75d049e00998709526827f4a6a91fb850698f53bd829876bfafa65255ef300d9",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_lime_wool_slab.json",
+      "sha256": "6a4b048ced02d04de35755f0bcfdfe85232ee0f7b7f43bfdd1f17392b7baa8ea",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_lime_wool_stairs.json",
+      "sha256": "4522ff7af9036d41f6e54fb4415c4b489f929b931ba68bf6c62b3eab2bc6f44d",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_magenta_bed.json",
+      "sha256": "94fb167b7a35de7980bf487ff319e26d0feea5c3a0b42c639afef99fc9578032",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_magenta_carpet.json",
+      "sha256": "8f30687722ea80992a3494663a23d69e1c07a847e43263f40a65f462c0b239f7",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_magenta_cushion.json",
+      "sha256": "f18c172795f3b0ef2062e8e28fe268c66e9884db51c53149452a99ed99e27f8c",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_magenta_harness.json",
+      "sha256": "39bdbeb4c46955adec47c42c217770d3b18261e7363a9cc6a0c7e0593ec57e81",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_magenta_wool.json",
+      "sha256": "52b522ef36a01650bca7fe5c9892991e74de21d1b0f2d9ad30a69036779df0e0",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_magenta_wool_slab.json",
+      "sha256": "407ca3254eb971928b99245009bc8f391ba9021b71874923e79ce9ab23940ad0",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_magenta_wool_stairs.json",
+      "sha256": "5169162cfe0ae83f348c274cbe072745e222cf5c813bb726092fe04e41ded9c7",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_orange_bed.json",
+      "sha256": "f09eb1c7de1edc92c59f0b9b741d1bb73130de0fb8c0a9ab64f0103d3e7842b3",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_orange_carpet.json",
+      "sha256": "efd303744299cbf43713ece4cec5766944dc3c6016fea0d636499d2ae673bced",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_orange_cushion.json",
+      "sha256": "ae238a8b54d65058e82685f218198e29b83898429f34868a6b2c753f3d30d4d7",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_orange_harness.json",
+      "sha256": "eb6499648b4d10385958b1e471f7ba645b2e1ba3ad05c7d2b8448b5432cd73fa",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_orange_wool.json",
+      "sha256": "1903830ec215b5b2cec85d8f9e5173767961b1307f472a19cda5d8fd0e475ea0",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_orange_wool_slab.json",
+      "sha256": "346f2873bd6d7ff36d55f16156ac2d557abbf1d6c534d940baf208ff74e23568",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_orange_wool_stairs.json",
+      "sha256": "fac08ce09761cda3d0ab3fd1126e94f96726cd893cb20723dd85e4936d4c85bb",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_pink_bed.json",
+      "sha256": "8d52130f26a065a49c9c536a82ab9eb94418988a1f58986dbb4ee408c36514f8",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_pink_carpet.json",
+      "sha256": "8bfaa92431e294d9230c60b993bff946b63d736a43d6697cd8f1a3b0e078a1eb",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_pink_cushion.json",
+      "sha256": "0786ef9f3680ea72c163fe1f3915e48178e22f6253fd12866eea385f0e0d8a13",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_pink_harness.json",
+      "sha256": "3aceda4958b9375a164d81f57635cc9bca86590cf263951e53b7d3440acacfeb",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_pink_wool.json",
+      "sha256": "9e918bfbfb261d5102d45c30a5b1525f9bfc335d0c954ca10a79ee48cfb59ac5",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_pink_wool_slab.json",
+      "sha256": "382d8ddbc7f0121058dd5b81b1de8c6e1dafd51429b339949884f760359bc755",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_pink_wool_stairs.json",
+      "sha256": "a2333a408ac8573d75eed18ba76099f1c460564eec0755df8d032c51f9df91b0",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_purple_bed.json",
+      "sha256": "5dd6a5920eafec3eb071e9b0f2da2a5700890e5d4ec822b4e247c6e66193fd00",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_purple_carpet.json",
+      "sha256": "3964de09d7f4162250f878ab692ca1d0a1e3afe6d99ca963401010db1f2bdeb7",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_purple_cushion.json",
+      "sha256": "b987c74b4270ca268c8a1ced53afb1cfadbdb7c46fa3149e65c16a0d9358fc18",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_purple_harness.json",
+      "sha256": "990d1eeb876469d059184f3afe3bb865f0e29bf25dd020c016b03dfb54d7449c",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_purple_wool.json",
+      "sha256": "25c0adfe5125a1de0149f740d051b0a8d0e7a900233631558735800181be683f",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_purple_wool_slab.json",
+      "sha256": "e8f1d661a03b98e811dff1d1f3c52b5a8bd61bdf0ec9a850f66cf8af7e00aeea",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_purple_wool_stairs.json",
+      "sha256": "f293a89ebf429138a3fd94e633a4a408def6c80d8ce79f28d5b1b4ac1775a1f3",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_red_bed.json",
+      "sha256": "f178c15121c8624388fb14eaac030f7a6d96872d68ce9fb4fdb56ac8b04217aa",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_red_carpet.json",
+      "sha256": "0394128f2f22bc52e1b9f05b192bdbd2b3c175a553096eb4e24ccb4a5561c7f2",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_red_cushion.json",
+      "sha256": "060ab9c7fe08727196d6907aa2e3f5e81eb18faebc9535a584e7dcc3bb29468e",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_red_harness.json",
+      "sha256": "1c14c12aff3b2349a48a6caa1cbd3ea31b8f66b05fe65081a250f23415ca0800",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_red_wool.json",
+      "sha256": "a300ec586b216d2267d4123020454d85659c40d1bb34373c5be49c55774bb9ba",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_red_wool_slab.json",
+      "sha256": "216f61f8c5d47944743c46df00d80167fe3cd6ed84594411af4aefcbbcd6d4fe",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_red_wool_stairs.json",
+      "sha256": "4f9f83836b254955954bf29254a8c75adc0a94c384597c28f8e19924ebb6c1c8",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_white_bed.json",
+      "sha256": "d731c395841c12584ce47fe7c86410b25d2b82fbb70e37c037f2e6ab92073fbd",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_white_carpet.json",
+      "sha256": "b2016b6dac05b0165d8b5eb0d1126d6876a14a2eb36075c3de92df6211d36a0a",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_white_cushion.json",
+      "sha256": "088d3cbc00bcaf52169c34e367c56a2c6d17c835f95fc23422628c08d79acd61",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_white_harness.json",
+      "sha256": "16ee93a1aa9f7bd810f0422d19f3e92fa3e957ecad1c4223bcb685a63ac35916",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_white_wool.json",
+      "sha256": "708ce34728c55cbaf5768346e3a95fffd7efebc40dcf463a58876574777ab982",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_white_wool_slab.json",
+      "sha256": "c6193af9f38d01f45eeebfea509607856401d778ca17d8470493ae1b67f5b03c",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_white_wool_stairs.json",
+      "sha256": "b943db0d96cfb61d225be83c6f584fc7fa245b1efc3a979c6938dc6b19a54f7e",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_yellow_bed.json",
+      "sha256": "c935da4e68ea81b4f494e6d044b675de8b7286fde277ebd1f26ebb86124aad62",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_yellow_carpet.json",
+      "sha256": "3e1a9619d30b674c246de72fabab02405cbea4c317e77388f834730bac146748",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_yellow_cushion.json",
+      "sha256": "df551b8f6122549d2a374933a006c8036306855158339b397091ecac35782db8",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_yellow_harness.json",
+      "sha256": "c7198f5ef1ef8835d02f40e0988510f27643a32063954d552aef3afdd6175277",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_yellow_wool.json",
+      "sha256": "606d50301c83c0d98290000e9f1446129b1f451f8edbfc97b4f27687d930d785",
+      "variants": 14
+    },
+    {
+      "source": "data/minecraft/recipe/dye_yellow_wool_slab.json",
+      "sha256": "3ef46516544c5bfdecf0969074f5ef604198160d7650cd7f900389930322416b",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/dye_yellow_wool_stairs.json",
+      "sha256": "53d6483e477d587d4d61033c8b06d054c8a8eba0ff22919bfe44fa5167e05d94",
+      "variants": 15
+    },
+    {
+      "source": "data/minecraft/recipe/fire_charge.json",
+      "sha256": "9a85d7f271014531bdd0f16b5cb8ebea6fb9611f1daba4aac745867873293af8",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/fletching_table.json",
+      "sha256": "5ad8d3a779918ffdda41e9912d55cb4a538d35d1f5501aa74d5a0dc4ad33f250",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/gray_bed.json",
+      "sha256": "ea103178b8981814972d854d97a6f56d9966cfc0bb46d203ed42131a590ee9ba",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/gray_concrete_slab.json",
+      "sha256": "727348317c912aa3d137fa6e71a8aa49a306b8177e61fd067cd065282c13f28d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/gray_concrete_stairs.json",
+      "sha256": "d5282285c9aa513471d8f81e0b59c19be8e963da056406a04922488ca2d6e65f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/gray_cushion.json",
+      "sha256": "94b7eec8709f0ee70d4bbb1316072bfe4ed2d4f124e76c9189d20b0305e63fc0",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/gray_wool_slab.json",
+      "sha256": "ca8bc767b80cea5759bc463c9f74b384d576e81848b1d85314b283faa8382798",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/gray_wool_stairs.json",
+      "sha256": "51792080e2e2fee3c65b957a3062e97b71babde8c0aed7e629bef94cb200061b",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/green_bed.json",
+      "sha256": "c2812356fa767c3f33b823f8cdcf355a18bbae48100033414f188fc1b394deef",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/green_concrete_slab.json",
+      "sha256": "655bf70ea205ac914c54bf29378ec1eda1a9a098166952d02326a39a2194e8cf",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/green_concrete_stairs.json",
+      "sha256": "9aa8813d314fcbf2e9ab0bca23ca7fc246c8679bf4bab31fdfb05650ac295ac8",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/green_cushion.json",
+      "sha256": "7174308e64965b7508c9e2a3e29f25b9eb45c47d3d80adb5bb2f9f29889434c5",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/green_wool_slab.json",
+      "sha256": "c37d0b7ebe42c186e3c90c4d6fdc615707cff6364a6b5a5120b48bd359e54fb4",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/green_wool_stairs.json",
+      "sha256": "3bc563c59a9463d11add89a79a96df90794bc3300a34923f8f3c228352ae9a87",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/grindstone.json",
+      "sha256": "098c2db835ca075e30b0b460a5ebc0a2e33d826574cd7ba5fc2a94536b2ddf0f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/jukebox.json",
+      "sha256": "e5811658869fec9ca7a42d261ddc7265ee454a89ec06be99f96fbeff9108ebc9",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/jungle_planks.json",
+      "sha256": "164a08ff08146ea6278e602150d4d512bb90110185b3ad1f6d569890d522ad56",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/lectern.json",
+      "sha256": "41a111fc837a9c03f32f08076267b409c14e493f031be8d1f98b267d66d31b62",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_blue_bed.json",
+      "sha256": "11aca4ec0d66cce8ee8a68e53e948ed1bca4421bfe24dc6edc55979d20db98a9",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_blue_concrete_slab.json",
+      "sha256": "e95eb5a4d079a26e5218b225cad86001150f4f030227323fec1563200d033103",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_blue_concrete_stairs.json",
+      "sha256": "27702cf38d205eafff408dd0b4edad50d11e2ab335189d541f7106a222543cd0",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_blue_cushion.json",
+      "sha256": "110c8572c4566613eb79429bd13cb717bd1079b86367443cad9a649c3bc78c07",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_blue_wool_slab.json",
+      "sha256": "eb2c531190fa7bb91927183227b63b050f002e4667e8b94fc355e4f4c188d191",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_blue_wool_stairs.json",
+      "sha256": "b393cb5507e548ce170728f239bd47c49b5bf7c3da356dc254b49d9f91b19e01",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_gray_bed.json",
+      "sha256": "f45dd70c9c69fbca92b21141fd71032b02cb260d6ac265d73225dae66de6c065",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_gray_concrete_slab.json",
+      "sha256": "ce6041198c01aef69fcd47a8e425a5e359487695e09afa1b0549e3ef63ea336b",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_gray_concrete_stairs.json",
+      "sha256": "028849f8659d595d3c505a3d4116357a3fad13709a5d5ff5a945eaeb1db37e6a",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_gray_cushion.json",
+      "sha256": "3af3cd515977d1c9a40f5d3410035ed31013b71bae8f2cd784e6e1ed2abdfb28",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_gray_wool_slab.json",
+      "sha256": "13308969ad0f3090306eeb9acccf4931ad4f49a9f302afe16136bbdffe1e179b",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/light_gray_wool_stairs.json",
+      "sha256": "0172e757d5440ed6b88a27a2670576c28cacd29bad702d752e5e2185c5612974",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/lime_bed.json",
+      "sha256": "5bf0e689e1c5c80e17f2b2b9ac76524d1b25928964d5ab8eb45f611f1d599a7d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/lime_concrete_slab.json",
+      "sha256": "4b916ab493a0ebc0f3ac5f56fb19274e30bbff29a1efa4ae0454f32a4270b18d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/lime_concrete_stairs.json",
+      "sha256": "5e46cdd299466f4903f586f8d2905fba0e87eaa537e5d1eda0334b0c626747b1",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/lime_cushion.json",
+      "sha256": "ae6fa4bd32e971937e2ba31c779e0991223a6bbbdafcbda8cd2173c33aa5fe24",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/lime_wool_slab.json",
+      "sha256": "2ea7024b535a94801043391ae362b4a16ff93ce1a12c801fb156ede8b67fa442",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/lime_wool_stairs.json",
+      "sha256": "8f3feda7f2e8fbcbaa0ad042ad810e5b050adb358c4204dc28ddd6c564ef6601",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/loom.json",
+      "sha256": "39bd1a6d419df18b90f91e3eef5dad09f405880b29dd491da5e131218467b3c3",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/mace.json",
+      "sha256": "6f09f1d81b47b189fda09d4c0c5777c93d6a6337f4b304e60f595495b3e66cca",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/magenta_bed.json",
+      "sha256": "0c59d9e787ae5f5df0fed10646222bdcde4c1731b8d5a6b9dcd656885a38ad28",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/magenta_concrete_slab.json",
+      "sha256": "88aed6f4fdc1d0bfa3ac3f5dc4f7ea9ab1f9ee57366ab74ab5cffc098eac0a64",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/magenta_concrete_stairs.json",
+      "sha256": "8664bb7d0ca640c3937d70264f40006e6308f7e7e5eadfe0794db82789b38e7a",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/magenta_cushion.json",
+      "sha256": "ad7da4eef4ee3afcaf662f0c0edc118807f65c2378dca6cf66377a7013385657",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/magenta_wool_slab.json",
+      "sha256": "c7c855fcbc9474edd06645e08952ec13e541880b4f4a53aa2c8594d63d510411",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/magenta_wool_stairs.json",
+      "sha256": "674f27b26016ae32e74d6a847b3f1e73a45786a234d1352ea7eedb89842c5af8",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/mangrove_planks.json",
+      "sha256": "37c4e08ae61045f979aee295d41bffc676dc86b9e4aec1b3842e704869d2d43f",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/mushroom_stew.json",
+      "sha256": "c742a6108eca2da160f10f067fab227d719a641aa845ef094a6d791b19af676e",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/note_block.json",
+      "sha256": "77ef2f330c75960ee7a29ea28754a466e00198aa740ecbc9f8b193198839ca0b",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/oak_planks.json",
+      "sha256": "ac2a91a3f5aba762256b1d9a2041ff8dc511b99b1da092be1be51c6f11eea586",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/orange_bed.json",
+      "sha256": "607afd561cb739a226816c6868745564c6b8b256319ace1a6e4fdf2306bce584",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/orange_concrete_slab.json",
+      "sha256": "222ec96fd1c34f5667298bce6aca241922c7aced83c3ccb918300eb4f7f4ecd0",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/orange_concrete_stairs.json",
+      "sha256": "2b6b9702cc7f6a4d65114e3978e76f3549594b316ce55062e7ca0c525a4548d7",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/orange_cushion.json",
+      "sha256": "73b0002670d5330f0a11636818be0a99e651fcd3d7956b4f091cd4acb3dc9f79",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/orange_wool_slab.json",
+      "sha256": "e6d62f8b2421b26f94cfc59c2da3f4b81ebdd4b5c44fe12a53264adda2ad162f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/orange_wool_stairs.json",
+      "sha256": "2b2bbfdcd5ecabaf4739b45db8a1f3a13869ae679bdbda834400ead951b9e463",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/pale_oak_planks.json",
+      "sha256": "af58d7938f67868509da2146cf762a75e8515229743364b821a9c8adcd44a607",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/pink_bed.json",
+      "sha256": "5c7cad77496f2c90d90b8f39acbba198c41c70d04250fcb441818b73fc10e99a",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/pink_concrete_slab.json",
+      "sha256": "7c8a0e5d84f386ca19c0c3304036d2e2f056efa52f8eef797125a4d23fd2d6a7",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/pink_concrete_stairs.json",
+      "sha256": "2f85c193f9d0f812408e3eaee75137ecf7fac64bc21ecd4a51ca7ccb4bece5e6",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/pink_cushion.json",
+      "sha256": "8b3474064678b1ffc095928f53d245e35e95b548947c70d36ecef8ee6e0c5cce",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/pink_wool_slab.json",
+      "sha256": "a3506256ad3ee3cc55a19c8e763f0aee932c465b1e5e93f0820b5fbb5413ee3d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/pink_wool_stairs.json",
+      "sha256": "5713b6d0f9610c7fe7aa4362cb72c47d004fb3233aa7eb49bf728d37cf9eb969",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/piston.json",
+      "sha256": "5f499d1bc5c4a631964f8d4f9132f599b1af44a10f833468bf1a328e92aa161f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_boat.json",
+      "sha256": "8466cc3b831dd8feea0f75b1220cf25e58f821f96a30da80d6dcb9c526d0e56a",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_button.json",
+      "sha256": "07cd126b386245f6f1165bb435d113644d019355780981f940b9647086f52e53",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_chest_boat.json",
+      "sha256": "4c929d652892a5512cb90b1189fd4b4b181c27b26d551e8bbcf24a87be688680",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_door.json",
+      "sha256": "5a889a4a87a8d5774a48b28f33be83b0c2b1ecbdd87407604f03bb07e12f8851",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_fence.json",
+      "sha256": "69f85581814e1e1377e16d549700cecc594beae127aefb65cbc351f0873a79dc",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_fence_gate.json",
+      "sha256": "2be18d44fcc1f6fa2df127f879133079d5efc9112d08e0c9f5054e6ecc8d56a6",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_hanging_sign.json",
+      "sha256": "93c156479a602c2a5b66edecbb5b02f615b52b175e95827dd8a5623736ebdf89",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_planks.json",
+      "sha256": "f660edc7c9a6c8e5035fec710dc4157811daa19127779ef1b4fd318ecc7be288",
+      "variants": 4
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_pressure_plate.json",
+      "sha256": "c51e6e0c66a0ab614efb3bce9e257cb18f2d772dae70cd6ac8b5243a7d429c73",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_shelf.json",
+      "sha256": "913d253722deea87ca7326a94dea3df4ea1136f1289a07db84a2b450718848ef",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_sign.json",
+      "sha256": "96c3a9b7ecb7dae5e6b0517396fbc069d245cd0e002776f305d3d8ffb023fce1",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_slab.json",
+      "sha256": "17ddf4a8461d0ead8d1f6aed19747937f8c247e5df081f1e4b690781cd616cc7",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_stairs.json",
+      "sha256": "e1d40173a90638901ebf5c22ac61b2725467e6eeda86cde413f0c4ee6bd20410",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_trapdoor.json",
+      "sha256": "b4c5e78e1feccb3a4ec8beae2efeef4f024e9eea3fed0a56c8ff4e681a9d8d7b",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/poplar_wood.json",
+      "sha256": "6cea66102abb3c56b215209f8424edb50d286d2fb78f2bd3fbaaa3be668fe140",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/pumpkin_pie.json",
+      "sha256": "a1e9720f4ed176618c9864c3836683b3d163f49bbfb6842872e814b1633a471c",
+      "variants": 2
+    },
+    {
+      "source": "data/minecraft/recipe/purple_bed.json",
+      "sha256": "cfe76f01ba759f82f0f46f8f5e6931084d7b556327677bbd6e9d24710c1c1ec7",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/purple_concrete_slab.json",
+      "sha256": "0cb88cad782e3ab9664378e2c9f54b4fea3ffc81a03041cda6fa4db6859c4cbe",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/purple_concrete_stairs.json",
+      "sha256": "56d8eb49794c1955a92fd843539b56c520c41790d6d93ad4eb9b7468d5f8c263",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/purple_cushion.json",
+      "sha256": "d2737df408f8fb8493a947e7d513ec1e7f3d591d24007d9b4bbdf97b4f42348d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/purple_wool_slab.json",
+      "sha256": "536a67f003b4fe6fca24c3151920902726ee746997f72503b8764d7ceb069d20",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/purple_wool_stairs.json",
+      "sha256": "87e0c4a90cd99f7220d00eaa85387ebcbe22f0f249780a0f2d3da34e07818da9",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/rabbit_stew_from_shelf_mushroom.json",
+      "sha256": "466cda03ddc82f63b811afd1c566dfbe766ec11a1663a3e86b2f88a60cf7351f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/red_bed.json",
+      "sha256": "93d89a7668b758fadb5ad317f35ade3c579e3e9e431e768e5e200c13dd317477",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/red_concrete_slab.json",
+      "sha256": "458c55c599d7c874776a47db4d8eab5587a2c13a9f84cd11e524b1271e35c0f4",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/red_concrete_stairs.json",
+      "sha256": "2b21bdfbf977664aa5af70685662e3a1b87deee52b240e1ee5db5aea50eeab9e",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/red_cushion.json",
+      "sha256": "72c984caf76a942f4dec443a31f50ae5b6b42aabf95ec6292e0c2ab268f2370f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/red_wool_slab.json",
+      "sha256": "5174bb99a774c50a6cf456e51ab2e30f63c4918c5e75d9d3dd585a529cd4ac0b",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/red_wool_stairs.json",
+      "sha256": "848a3a6b656fa12bcf15b51d12177b9ffdd22dd8bb93d836d834a1690c35bb2e",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/shield.json",
+      "sha256": "a44e7aa402f35cdbe91bdba4552943a9cd8ed1bd94b4cf63129d071a3e700d79",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/smithing_table.json",
+      "sha256": "997d23d7935b29ab4c8fe3bf2bf84fd936fe714e02259218ef1d8b81e2589063",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/smoker.json",
+      "sha256": "1357a845ef815520b2b66e06f48e386d0d1d706eae7e14f4ea62068d05e65f55",
+      "variants": 4
+    },
+    {
+      "source": "data/minecraft/recipe/soul_campfire.json",
+      "sha256": "11f41ff3c2936748150cdb564fc8ade4ac49cd055fabd4daeaf656796d603cc8",
+      "variants": 52
+    },
+    {
+      "source": "data/minecraft/recipe/soul_torch.json",
+      "sha256": "83a0eb81cbbc2277886b870855164c782213c18d8ebc2546a6075dabbeff4071",
+      "variants": 2
+    },
+    {
+      "source": "data/minecraft/recipe/spruce_planks.json",
+      "sha256": "d2984957a9f96ead4bbc137bd3dc483210c877e85f3d0d3792b7a94c0da860f2",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/spyglass.json",
+      "sha256": "e2e01dc40c409727636a7bdd7ed538aad3782bbe21b1c55b5dc89eff1b6bcd47",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/stick.json",
+      "sha256": "b334d8dcab58ccb48e1bd208265b946a6b10282fb04bf29779ff48d9de9fa0d6",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/straw_bed.json",
+      "sha256": "26e1f130797a95ebeb585f41aab62b3d3c9fd4107b2514ac060317cc7d823785",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/stripped_poplar_wood.json",
+      "sha256": "84ad2a8fbaceaa056510533d0238edf092cb4c7ae9febf52971a129286868bc2",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/tripwire_hook.json",
+      "sha256": "7ec39d811abba53848d6a8af359eeb2cfa9ac65e84796c67a27329888b2c9fe8",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/warped_planks.json",
+      "sha256": "49e5bc566457b61bb8248e5edc7849c243e1db6e5ed46711a2b068e917bd4670",
+      "variants": 3
+    },
+    {
+      "source": "data/minecraft/recipe/waxed_chiseled_copper.json",
+      "sha256": "7958190b7886c92c6866a7a1afda2f2f988d4e942f23f8c1d49b5a87a66070ac",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/waxed_exposed_chiseled_copper.json",
+      "sha256": "39fdce844a2ca7b90825601486a9e86713c8b6d4c01bc6a2505ceb566b44c127",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/waxed_oxidized_chiseled_copper.json",
+      "sha256": "676f5b6f9ca6d7c8df9f6ae357e1fa25a1d690773d2d391d3a730e2e8f01ed95",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/waxed_weathered_chiseled_copper.json",
+      "sha256": "fc7685a5ff68973536f6b86f477f6fc0d4c657977d1d39fbd6e28f8f0f68daab",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/white_bed.json",
+      "sha256": "c6dff2e3da6fcd6ea3bbbb77e41e8ee97d74492cb894c58d7787fe4479319f29",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/white_concrete_slab.json",
+      "sha256": "35bf7baf14c91dde242dec52e5cba6f388601153a195bf0dcd0b6ec0ea1c1eec",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/white_concrete_stairs.json",
+      "sha256": "f29d80bdeb04268a05d7ead2a05f4d5fc8faf7d0d330974d15494397015eb8eb",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/white_cushion.json",
+      "sha256": "d47e69d68e2757eb191905798a0658cd2bcb27888ec2ca095bbc9befaf9ef3b1",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/white_wool_slab.json",
+      "sha256": "f77744562eb71db4380403fa22ebf4f284422ab1eaf3bb18adc7aa5467c30c15",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/white_wool_stairs.json",
+      "sha256": "423dfc50bca8a752bfa97e3260961704e68e5a65242bd1fb642ba26d3ee11797",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/wooden_axe.json",
+      "sha256": "7515bd198edf9348e8a909d715f24a4a652393c77b8701fca559e66ee9577c4f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/wooden_hoe.json",
+      "sha256": "e5cb8b640b18ad87909851b6cd3fdd48b7800fea5645246a047f1052ab513743",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/wooden_pickaxe.json",
+      "sha256": "908744d9608734a9ae7730a918d715d122c21070b4023b8818ac10d80a74063e",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/wooden_shovel.json",
+      "sha256": "70b6b72c7cc8c6f0c94baad398173297c15f2a55980c18a9a162207cd4530d5d",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/wooden_spear.json",
+      "sha256": "195f24569b8f88416207276c00c738f9f7fdc3f6321520ee5a5a8f807bad2390",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/wooden_sword.json",
+      "sha256": "f8a7db5742a43ba170a6c092cd515be77054873ef3a89d0ee998d78757637aca",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/yellow_bed.json",
+      "sha256": "4768b61e99fb38d9f8459ec46788f081ea9580c5ce33bf7efe778e4b5c1c1ec8",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/yellow_concrete_slab.json",
+      "sha256": "f923939af48741883ecfe5bdd9a3b3485ff20dcfa587ee7d83ac92779e14f852",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/yellow_concrete_stairs.json",
+      "sha256": "4dd83414c7bc0c0b16e0d36111e8924d291ce50102eae0f229ed74b749dac66c",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/yellow_cushion.json",
+      "sha256": "8d4514e17036480b66412a1e8e0b67ccad84c07d6d95f65ad40284c6e01d2e9f",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/yellow_wool_slab.json",
+      "sha256": "a79309256f6c107746438b42c8d7f165411e24ba38fbdefa54ba2a662cc026c1",
+      "variants": 1
+    },
+    {
+      "source": "data/minecraft/recipe/yellow_wool_stairs.json",
+      "sha256": "e056c94309d6b683f1e74adfcec2c72bba130c714c26f5a30964ba1cf65cd693",
+      "variants": 1
+    }
+  ],
+  "ignored_recipe_types": {
+    "minecraft:stonecutting": 351,
+    "minecraft:smelting": 73,
+    "minecraft:campfire_cooking": 9,
+    "minecraft:smoking": 9,
+    "minecraft:crafting_special_bannerduplicate": 16,
+    "minecraft:crafting_transmute": 33,
+    "minecraft:smithing_trim": 18,
+    "minecraft:crafting_special_bookcloning": 1,
+    "minecraft:brewing": 279,
+    "minecraft:blasting": 25,
+    "minecraft:crafting_decorated_pot": 1,
+    "minecraft:crafting_special_firework_rocket": 1,
+    "minecraft:crafting_special_firework_star": 1,
+    "minecraft:crafting_special_firework_star_fade": 1,
+    "minecraft:crafting_dye": 6,
+    "minecraft:crafting_special_mapextending": 1,
+    "minecraft:smithing_transform": 12,
+    "minecraft:crafting_special_repairitem": 1,
+    "minecraft:crafting_special_shielddecoration": 1,
+    "minecraft:crafting_imbue": 1
+  },
+  "skipped_component_results": [
+    "data/minecraft/recipe/suspicious_stew_from_allium.json",
+    "data/minecraft/recipe/suspicious_stew_from_azure_bluet.json",
+    "data/minecraft/recipe/suspicious_stew_from_blue_orchid.json",
+    "data/minecraft/recipe/suspicious_stew_from_closed_eyeblossom.json",
+    "data/minecraft/recipe/suspicious_stew_from_cornflower.json",
+    "data/minecraft/recipe/suspicious_stew_from_dandelion.json",
+    "data/minecraft/recipe/suspicious_stew_from_golden_dandelion.json",
+    "data/minecraft/recipe/suspicious_stew_from_lily_of_the_valley.json",
+    "data/minecraft/recipe/suspicious_stew_from_open_eyeblossom.json",
+    "data/minecraft/recipe/suspicious_stew_from_orange_tulip.json",
+    "data/minecraft/recipe/suspicious_stew_from_oxeye_daisy.json",
+    "data/minecraft/recipe/suspicious_stew_from_pink_tulip.json",
+    "data/minecraft/recipe/suspicious_stew_from_poppy.json",
+    "data/minecraft/recipe/suspicious_stew_from_red_tulip.json",
+    "data/minecraft/recipe/suspicious_stew_from_torchflower.json",
+    "data/minecraft/recipe/suspicious_stew_from_white_tulip.json",
+    "data/minecraft/recipe/suspicious_stew_from_wither_rose.json"
+  ],
+  "class_evidence": [
+    {
+      "path": "net/minecraft/core/component/BlockTransformer.class",
+      "sha256": "de5a5aab784785ef8a30968283242156624c90bb0c390a020414e0aec51f283d"
+    },
+    {
+      "path": "net/minecraft/core/component/DataComponents.class",
+      "sha256": "01c617441b2e5ae67f0f4fd26728f9b37cb8993204d1b8ea8aec0c0c6a4ab6da"
+    },
+    {
+      "path": "net/minecraft/network/codec/ByteBufCodecs$29.class",
+      "sha256": "d8317755efa3e94867237cce24303f8a9e960be029b6b8aec151349616bbba32"
+    },
+    {
+      "path": "net/minecraft/network/codec/ByteBufCodecs$32.class",
+      "sha256": "8794d1fc6293e4c6e2312e0b2f60a8b9618f0a8b2d7a443de28922bf30abbbb3"
+    },
+    {
+      "path": "net/minecraft/resources/Identifier.class",
+      "sha256": "ec2de8c5501b3bac6e4a0be7f148fc50b1b69a406e6a7a93500f4f7c56518394"
+    },
+    {
+      "path": "net/minecraft/resources/ResourceKey.class",
+      "sha256": "37e086e1b3bde3a44e6542b4ca7c946f54b75a722b0dfea6cdf70d17ee84f895"
+    },
+    {
+      "path": "net/minecraft/world/item/Items.class",
+      "sha256": "cf7c261ee18d6bb55af7da16adc51fbbb7994fa09f9f8f13bec2d159bb9c9a37"
+    },
+    {
+      "path": "net/minecraft/world/item/component/BrewingFuel.class",
+      "sha256": "f98194171ede209714a77fb27bcad6897acac1aae989827e5aac1e1d842715a5"
+    },
+    {
+      "path": "net/minecraft/world/item/component/Compostable.class",
+      "sha256": "5433b4857b7029846df22f5970dc3d8466e6a4dcd5d8da68b93537e1abac555a"
+    },
+    {
+      "path": "net/minecraft/world/item/component/CookingFuel.class",
+      "sha256": "7b57713eccf3d56120513b190ce058bbab20727326db16b0a6d27385e5a8a62e"
+    },
+    {
+      "path": "net/minecraft/world/level/block/AbstractBedBlock.class",
+      "sha256": "b862f4bd533b2b06e44ecfbca4ef8bc0094c97ee3203776871aab8d8e0fd5f86"
+    },
+    {
+      "path": "net/minecraft/world/level/block/Block.class",
+      "sha256": "2275d8eb742074b354c96fe31a6cf1d78e31d410a32acb18a96d84a1c9851ff5"
+    },
+    {
+      "path": "net/minecraft/world/level/block/Blocks.class",
+      "sha256": "2208668d8b07b2de44870cd557bb0e01625d451f55cac20c6b299f54f20638b7"
+    },
+    {
+      "path": "net/minecraft/world/level/block/ShelfMushroomBlock.class",
+      "sha256": "ff669fb6f73807352732c819ff86374eb3bed90b8aeaf7835db7b573e7e43d6a"
+    },
+    {
+      "path": "net/minecraft/world/level/block/StrawBedBlock.class",
+      "sha256": "6a118ff08f8af06bc2e39fe06d9a6de32dcdc9720d58aedda0fda2e0ca87949a"
+    },
+    {
+      "path": "net/minecraft/world/level/block/entity/DecoratedPotPatterns.class",
+      "sha256": "f569cde9853f90e9858d11f220a04f03bc7e1bcd0cb2b0f31aacf9376d4e01ca"
+    },
+    {
+      "path": "net/minecraft/world/level/storage/loot/providers/number/floats/ResolvableFloat$Constant.class",
+      "sha256": "2f8bc5251ce3716c179b3dccdb2aebc2ba81790bc2ae1c02826f815e0da1e2f3"
+    },
+    {
+      "path": "net/minecraft/world/level/storage/loot/providers/number/floats/ResolvableFloat$Reference.class",
+      "sha256": "57f6cb933e316c7a209d59a0871fd78bfa594542295514accee0da5cc36dc6d8"
+    },
+    {
+      "path": "net/minecraft/world/level/storage/loot/providers/number/floats/ResolvableFloat.class",
+      "sha256": "7a35d81f3d0ee742698c3a6c88777248065463c507625098f232c74e9ccbb8fe"
+    },
+    {
+      "path": "net/minecraft/world/level/storage/loot/providers/number/ints/ResolvableInt$Constant.class",
+      "sha256": "bcbb7c9b9364f7e10b5cee0d263db9ad971980714a702b8bd590348c60d2b2a4"
+    },
+    {
+      "path": "net/minecraft/world/level/storage/loot/providers/number/ints/ResolvableInt$Reference.class",
+      "sha256": "7226ce0b621715a79754f31f749684bb0b3366ceb59a0427694c74ab20775ffa"
+    },
+    {
+      "path": "net/minecraft/world/level/storage/loot/providers/number/ints/ResolvableInt.class",
+      "sha256": "034f2d31d552ced5a5e19a57eca984f0bc541a1cb32d22f1e1c8f9e15601c81b"
+    },
+    {
+      "path": "net/minecraft/world/phys/shapes/Shapes.class",
+      "sha256": "23add505fd7570b30c9f723734471f71cbd02a84998ad002cf27f87c6b0ddb66"
+    },
+    {
+      "path": "net/minecraft/world/entity/Entity.class",
+      "sha256": "7ac5f6a929abbf4fa00f0a87ad530669f7d96c8ee2bb86a5076ab1fab352fb3c"
+    },
+    {
+      "path": "net/minecraft/network/protocol/game/GameProtocols.class",
+      "sha256": "84991d08c0a09efe0e4a2555c4dc99eda6aab7b794110e943132c1018c486e9a"
+    },
+    {
+      "path": "net/minecraft/network/protocol/game/ServerboundPunchPacket.class",
+      "sha256": "9359410a23b9f80985455bd48f30a44886a18fc3827ea66cd2a167eba79852ab"
+    },
+    {
+      "path": "net/minecraft/network/protocol/game/ServerboundSpectatorActionPacket.class",
+      "sha256": "eaf2f2817a71bf3721d3f4a7e30c2ac75c050a5c7f301470497f783680211dd4"
+    },
+    {
+      "path": "net/minecraft/network/protocol/game/ClientboundSwingAnimationPacket.class",
+      "sha256": "332bb2e5e2c7e784408407d33ec968fa77f9108aa19c0db01e5367059aec4ea4"
+    },
+    {
+      "path": "net/minecraft/network/protocol/game/ServerboundSignUpdatePacket.class",
+      "sha256": "bb41e868b8db59e9971d661674603f41f12347e3595ef35e8510aedc70d7a167"
+    },
+    {
+      "path": "net/minecraft/world/level/block/entity/SignTextSlot.class",
+      "sha256": "0de9babca62fb2ac3f1c5bea3223566f8046d575b19171602124ce86ddef7d69"
+    },
+    {
+      "path": "net/minecraft/world/food/Foods.class",
+      "sha256": "6e5758247784c2f84a21c9deb3396da280713f50dbd504bb89eab1646a1e9937"
+    },
+    {
+      "path": "net/minecraft/network/protocol/game/ClientboundMoveEntityPacket$Rot.class",
+      "sha256": "c47b48332335901e1f52070fd526b60b1879065defc24f2a811e61480b5d048d"
+    }
+  ],
+  "codec_derivation": {
+    "block_transformer": "BlockTransformer.STREAM_CODEC -> ByteBufCodecs.holderRegistry -> ByteBufCodecs$32: registry VarInt, no added offset.",
+    "provides_pottery_pattern": "DataComponents.lambda$static$117 -> DecoratedPotPatterns.STREAM_CODEC -> ByteBufCodecs.holderRegistry: registry VarInt.",
+    "compostable": "Compostable.STREAM_CODEC: one ResolvableInt (layers).",
+    "cooking_fuel": "CookingFuel.STREAM_CODEC: ResolvableInt burnTime, then ResolvableFloat speedMultiplier.",
+    "brewing_fuel": "BrewingFuel.STREAM_CODEC: ResolvableInt uses, then ResolvableFloat speedMultiplier.",
+    "resolvable_numbers": "ByteBufCodecs$29 either writes boolean true for Constant and false for Reference. Int Constant uses ByteBufCodecs.INT (signed big-endian 32 bits); Float Constant uses FLOAT (big-endian 32 bits). Reference uses ResourceKey.streamCodec -> Identifier.STREAM_CODEC -> STRING_UTF8 (VarInt byte length + UTF-8).",
+    "sign_update": "ServerboundSignUpdatePacket (record pos, lines, slot).STREAM_CODEC: BlockPos.STREAM_CODEC, ByteBufCodecs.stringUtf8(384) through fixedSizeList(4) (four strings, no count prefix), then SignTextSlot.STREAM_CODEC = ByteBufCodecs.idMapper (VarInt). SignTextSlot.<clinit>: BACK id 0, FRONT id 1. 26.1.2 still wrote pos, a front boolean and four strings.",
+    "entity_rotation": "ClientboundMoveEntityPacket$Rot.read/write: entityId VarInt, onGround boolean, yRot signed byte, xRot signed byte. The 26.3 upstream table kept the earlier entityId/yRot/xRot/onGround order: onGround=1 became body yaw, horizontal yaw became pitch, and pitch became onGround. Verified by javap inspection of the official class and independent rotation-only packets from a vanilla 26.3 dedicated server."
+  },
+  "property_derivation": {
+    "straw_bed_stack": "Items.<clinit>, STRAW_BED registration: stacksTo(16). Upstream was 1.",
+    "straw_bed_collision": "StrawBedBlock.<clinit>, lambda$static$0/1, getShape: base 16x16 with height 4; head adds north-half pillow height 5. Shapes.rotateHorizontal maps the base to north, then 90/180/270 degrees. AbstractBedBlock.getConnectedDirection combined with getOpposite makes head rotation equal its facing. Coordinates divided by 16.",
+    "shelf_mushroom_collision": "ShelfMushroomBlock.lambda$static$0: age 0 north boxes [3,9,9,13,11,16], [5,8,12,11,9,16]; age 1 north boxes [1,8,6,15,11,16], [4,6,10,12,8,16]. Coordinates divided by 16 and rotated horizontally by facing. Upstream was empty.",
+    "shelf_mushroom_light": "Blocks.<clinit>, SHELF_MUSHROOM registration: no lightLevel override; default is zero. Upstream was 1.",
+    "restitution": "Blocks.<clinit> and lambda$static$44 define shelf mushroom / colored bed restitution 0.75, slime restitution 1. Entity.restituteMovementAfterCollisions uses the clipped movement fraction t=dy/incomingY, effective gravity g, and air drag d: rebound=(t*g-incomingY)*(1+t*(d-1))*restitution. It suppresses downward block rebound while sneaking or when -incomingY <= g. The adapter applies this for Java26.3 only.",
+    "fall_distance": "Blocks defines fallDistanceReduction 0.5 for shelf mushrooms and colored beds. Block.fallOn passes fallDistance*(1-reduction) to causeFallDamage. The registry records this; Kindred does not simulate health/damage locally and relies on server health packets. Actual damage still requires vanilla validation.",
+    "always_edible": "Foods.<clinit> calls alwaysEdible() for CHORUS_FRUIT, ENCHANTED_GOLDEN_APPLE, GOLDEN_APPLE, HONEY_BOTTLE and SUSPICIOUS_STEW. Items gives OMINOUS_BOTTLE Consumables.OMINOUS_BOTTLE and no food component, so hunger never blocks it. Applied to Mineflayer's full-hunger precheck, not to the registry."
+  },
+  "validation": "Static official-source comparison plus independently authored codec bytes and client TCP fixtures. Not a vanilla LAN gameplay certification."
+}

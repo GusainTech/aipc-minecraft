@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local secrets & runtime configuration (contains API keys)
+config.json
+.env
+
+# Local runtime state & waypoints
+data/
+
+# OS & Logs
+*.log
+.DS_Store
+Thumbs.db

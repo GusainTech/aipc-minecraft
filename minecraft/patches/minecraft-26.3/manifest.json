@@ -1,0 +1,291 @@
+{
+  "version": "26.3",
+  "protocol": 777,
+  "status": "supported",
+  "sources": [
+    {
+      "repository": "minecraft-data",
+      "url": "https://github.com/PrismarineJS/minecraft-data/pull/1301",
+      "commit": "924e26d6b3bb8f97a5d1e73d6190b09879c2e1e2"
+    },
+    {
+      "repository": "node-minecraft-protocol",
+      "url": "https://github.com/PrismarineJS/node-minecraft-protocol/pull/1538",
+      "commit": "a1a33809c49553e544a7efd3d8bc03eb0867f4ab"
+    },
+    {
+      "repository": "prismarine-chunk",
+      "url": "https://github.com/PrismarineJS/prismarine-chunk/pull/334",
+      "commit": "7382b4fef1c56290524665e7b9af58b7d1f34791"
+    },
+    {
+      "repository": "mineflayer",
+      "url": "https://github.com/PrismarineJS/mineflayer/pull/4130",
+      "commit": "93c7143c74afb42bffab553106147697c557d39f"
+    },
+    {
+      "repository": "mineflayer",
+      "url": "https://github.com/PrismarineJS/mineflayer/pull/4128",
+      "commit": "a0433e0668768bc3f98846dce27af779d4da35f9"
+    },
+    {
+      "repository": "mineflayer",
+      "url": "https://github.com/PrismarineJS/mineflayer/pull/4144",
+      "commit": "fddece587e865c8f8c77b9f2fb887f8302ae5884"
+    },
+    {
+      "repository": "mineflayer",
+      "url": "https://github.com/PrismarineJS/mineflayer/pull/4146",
+      "commit": "651195051e539c7737397b1c1167c882848031f3"
+    },
+    {
+      "repository": "mineflayer",
+      "url": "https://github.com/PrismarineJS/mineflayer/pull/4157",
+      "commit": "a3e1faccaf82e6b59034d1f6bd40b6896c265f36"
+    }
+  ],
+  "patches": [
+    {
+      "package": "minecraft-data",
+      "version": "3.117.0",
+      "file": "data.js",
+      "original_sha256": "14bc5fbc9d7629c000178986d9dc7639bfd743d72626edcb1cd10ab5bc820643",
+      "patched_sha256": "abd10f366c5f74fd4f5ec034758131e27f04d505a82eafedb9094369144f883c",
+      "asset": "minecraft-data/data.js.patch",
+      "asset_sha256": "0a5ba252125416b82fa4f2eb23864a65b138232ca52aed23b5575d6b99c6f2da",
+      "format": "patch"
+    },
+    {
+      "package": "minecraft-data",
+      "version": "3.117.0",
+      "file": "kindred-26.3.json",
+      "original_sha256": null,
+      "replaces_sha256": [
+        "fdd75a3546b32652a339c2b6081c9a923dd6b2d83d3e428e4dff180a1c8c7ee7",
+        "99703157651c98ae5379c970e0fcfc6d15e4251e6b62fd3ebb2cda1a512f2774",
+        "e4c4e0a560b3e76961dd7c2af86d2d70f65b1a5e1abc671f58a209a2edffe874",
+        "0996fd60598d8d83f2f89d4a57d79b24ea3a272bef1eb87d3a55fe089b003ba5"
+      ],
+      "patched_sha256": "e1517a2ded05892518b92073971bf00780232dd9633206394c8b974d7b937f67",
+      "asset": "minecraft-data/kindred-26.3.json.gz",
+      "asset_sha256": "ad6f11c702507793f854cb2988c65eff15647a0ef0537a70b0f2e273e77654ed",
+      "format": "gzip"
+    },
+    {
+      "package": "minecraft-data",
+      "version": "3.117.0",
+      "file": "minecraft-data/data/pc/common/features.json",
+      "original_sha256": "e73582fc7e7eb4529f86ecc6a576eda1b677e06207f1da5b1726955419a2f6c2",
+      "patched_sha256": "7362379fc18322c13194e691b137d49559fe10ff37a024a25e7231914d1b3da7",
+      "asset": "minecraft-data/minecraft-data/data/pc/common/features.json.patch",
+      "asset_sha256": "7c2d237cd1050d45787a3e72c199ae50e3326cc9cf4250bb2fda97991cc0ac37",
+      "format": "patch"
+    },
+    {
+      "package": "minecraft-protocol",
+      "version": "1.68.0",
+      "file": "src/datatypes/compiler-minecraft.js",
+      "original_sha256": "2ba73871743ee094249999490e83934d1e8b045819d584b86ef589e70bee9a38",
+      "patched_sha256": "8fc7c39fcd793a159534b4bee27436936154fbb54a1213a289ff4ea95e066fa7",
+      "asset": "minecraft-protocol/src/datatypes/compiler-minecraft.js.patch",
+      "asset_sha256": "6b33fe34dcbde6d3a03835a0bfd19303dc518dacad3eebb6861b196a173fce1a",
+      "format": "patch"
+    },
+    {
+      "package": "minecraft-protocol",
+      "version": "1.68.0",
+      "file": "src/datatypes/minecraft.js",
+      "original_sha256": "f9ed41827a9b884548b458193d5fb29e622b980d32486c6c4018fa940ac2be64",
+      "patched_sha256": "0eef4b734c8ccaa0620086340006b923b31293bc1b61aef7efca6de3918a7dc5",
+      "asset": "minecraft-protocol/src/datatypes/minecraft.js.patch",
+      "asset_sha256": "bb8794b690c18218b7924b9f1c7973ba70825e482c8a5b311bbeaeb5b4c5bd22",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/digging.js",
+      "original_sha256": "e615773295934145c59dbcd8502316def235ff337ea77f42d5a5781a4474a85e",
+      "patched_sha256": "e331d945c14d531853c7e60fa81570c99bc315aa63d506d1121538768007e646",
+      "asset": "mineflayer/lib/plugins/digging.js.patch",
+      "asset_sha256": "6f3efc692cd483b069637145010ee2c69720c6da9734d82e374eeb81f70047b4",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/entities.js",
+      "original_sha256": "f89d74340af3d9cc889298f3468e34ef267b188d5e9d142281e676ec05a472d0",
+      "patched_sha256": "19d38396c45e3f21874ea1898a1e6e34da00980699282f25edb011f4a860dd60",
+      "asset": "mineflayer/lib/plugins/entities.js.patch",
+      "asset_sha256": "96cdcb33e195c3a47fd8a813604a46f61d2f39e42360bdfbbf4ca600582f5b94",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/entities.js",
+      "original_sha256": "19d38396c45e3f21874ea1898a1e6e34da00980699282f25edb011f4a860dd60",
+      "patched_sha256": "50682ef61e77e1754aac1015510c90a352a27ac5b20b9895a8bc9f260a4faabb",
+      "asset": "mineflayer/lib/plugins/entities.js.passengers.patch",
+      "asset_sha256": "b73d8828ae70af7e33021db85df635c30bec5a55015d65aa0be613396a3a233d",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/inventory.js",
+      "original_sha256": "c7c4eb12a4ba606b2abd6ea62701933fd10f3751297590e6b2ee56d78798b4a8",
+      "patched_sha256": "8041ea1463e2c323e435059c94c908fde6ff3160abe42c7a0a5e2d29f44c838b",
+      "asset": "mineflayer/lib/plugins/inventory.js.patch",
+      "asset_sha256": "16e966dbf28ae4ce6a47d674458819d5d3d8450893460324d052de5f8d98fa13",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/inventory.js",
+      "original_sha256": "8041ea1463e2c323e435059c94c908fde6ff3160abe42c7a0a5e2d29f44c838b",
+      "patched_sha256": "985374e220794a5c56bfb6163e2062dd8e04d482fd52b51256dc3d3e98cf5dc3",
+      "asset": "mineflayer/lib/plugins/inventory.js.always-edible.patch",
+      "asset_sha256": "5d34375128705bfb780de1820c68480541e3ec561cf8dbb4ad2a348bdc648e86",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/physics.js",
+      "original_sha256": "881ed2ccb2b3f188684e9681ef309df6d097060c297e876b95953d61b0d7f425",
+      "patched_sha256": "3ffc02437ff68f128ee29c4b8b487bd92d93022aef727a11d55d80a354ef1c7e",
+      "asset": "mineflayer/lib/plugins/physics.js.patch",
+      "asset_sha256": "c885237805135306ac3db454abf9846fafabcf786870f8b070d5e9160dfdfa24",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/time.js",
+      "original_sha256": "0f8474d2a301184f7f8b39be6f5f4db822c2ea81c0fb2aff377958eeb85f0529",
+      "patched_sha256": "a62a1fb22428c2cc301b4cc218b3929eb2e13845993fc3b7d2327def726cacdd",
+      "asset": "mineflayer/lib/plugins/time.js.patch",
+      "asset_sha256": "53671d5852a08196a35bda1b9bd1853d0fd4f9896bd55bf3eb17c0ce02e07719",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/time.js",
+      "original_sha256": "a62a1fb22428c2cc301b4cc218b3929eb2e13845993fc3b7d2327def726cacdd",
+      "patched_sha256": "e4a0a8cc84d032d3b153d49d29b3ba9a9f594031c7ef42e2d1949adb4927951f",
+      "asset": "mineflayer/lib/plugins/time.js.game-time.patch",
+      "asset_sha256": "e9283fb31f935135030bb3b15cb76f066ada18e672a073b5866b666c3cf41b1f",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/version.js",
+      "original_sha256": "e25e11553df78cb700c1474d5af55781f6c6d2f34ba1cc59d6733c63a7c25da8",
+      "patched_sha256": "6f4eaa26979259cc5e819e8973c8f0704efc02a441cb5dcef14f8fae1680f71b",
+      "asset": "mineflayer/lib/version.js.patch",
+      "asset_sha256": "e48efeaa71ff77a50545bc06e2634ffee68f18adcfdfcee6208b785ced2b1fdc",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/bed.js",
+      "original_sha256": "b35d8b8476bbb53e6dc306da28522a19eea0b9832f907a9af10f22149f0a8650",
+      "patched_sha256": "67c7d7329809462c33ff33a4cccc712c3576aa5e1447d37d23a482460f561f3c",
+      "asset": "mineflayer/lib/plugins/bed.js.patch",
+      "asset_sha256": "7c049cf55b0a4a669ca3ab4dff057dd2ad414b70c6583afbb0f98438b0defb46",
+      "format": "patch"
+    },
+    {
+      "package": "mineflayer",
+      "version": "4.39.0",
+      "file": "lib/plugins/blocks.js",
+      "original_sha256": "691af345f3432fb0fe394b32c12272ae1ded5dbcc803145d95907066b1cff024",
+      "patched_sha256": "43bf99f1cf267eac25cdce02c2873d36c8325496786f366e5ef3c2f0a912a37b",
+      "asset": "mineflayer/lib/plugins/blocks.js.patch",
+      "asset_sha256": "816bc8219f769283289bbd99ec1b3de0457ebf845a4191ba0541338d751f8345",
+      "format": "patch"
+    },
+    {
+      "package": "prismarine-chunk",
+      "version": "1.41.0",
+      "file": "src/index.js",
+      "original_sha256": "84825b18daec84b8122b54a5084dc82f2d84ddca069aa582c09a8b4cb8f614fb",
+      "patched_sha256": "b90626e3f934a18facafd5ad873b256a01f50bfd0360d04f5d1372f08f0e6c50",
+      "asset": "prismarine-chunk/src/index.js.patch",
+      "asset_sha256": "6476f6aa67dc96a63d3654817701d38ee6dd79c11f89b5898d1b3c64411ab203",
+      "format": "patch"
+    },
+    {
+      "package": "prismarine-chunk",
+      "version": "1.41.0",
+      "file": "src/pc/1.18/ChunkColumn.js",
+      "original_sha256": "7293fd7603a87169f3f5ab9829c67cbc4eebb2eeb352b13af4df4946f1dac2d0",
+      "patched_sha256": "02dd4e42a35c69f266593d901ba131202b5b4d5f68a686d038b0bc5e66518e8c",
+      "asset": "prismarine-chunk/src/pc/1.18/ChunkColumn.js.patch",
+      "asset_sha256": "8b6a2f49c1db0c21f0d98138ea52b7dc1f21e405af6e8a06d17e52e7187b2805",
+      "format": "patch"
+    },
+    {
+      "package": "prismarine-chunk",
+      "version": "1.41.0",
+      "file": "src/pc/common/BitArrayNoSpan.js",
+      "original_sha256": "05fd681dd73e387ea465b78a8467fbd9f71d2c477505d3c9b56a13ad418e44e0",
+      "patched_sha256": "c6d5607cfec6c51eb525d7ea2100aaa7cc54ea1a6413a105efd70d7a938aea5c",
+      "asset": "prismarine-chunk/src/pc/common/BitArrayNoSpan.js.patch",
+      "asset_sha256": "ee4e4df46131fb065de086340eddac07570c79483d02bcaad851728fce10fa5f",
+      "format": "patch"
+    },
+    {
+      "package": "prismarine-chunk",
+      "version": "1.41.0",
+      "file": "src/pc/common/PaletteContainer.js",
+      "original_sha256": "8ca98ba594adcb1a9f927385bfb233cd71de6e29d8a8812ea0138180912eaf63",
+      "patched_sha256": "4cc7e2100cd7128b4d655047da3ec566a7420af72c8270762a513251c2868d9f",
+      "asset": "prismarine-chunk/src/pc/common/PaletteContainer.js.single-value-palette.patch",
+      "asset_sha256": "068b73eb65ad70bccdd29d32bd0ba6391cbf531882a88f175ca1b723c13b0d9b",
+      "format": "patch"
+    },
+    {
+      "package": "prismarine-physics",
+      "version": "1.11.1",
+      "file": "lib/features.json",
+      "original_sha256": "7816bd15283fbd99ab5839de3b8e576436456d690ff3b03ea646afcace6046c7",
+      "patched_sha256": "45bb1fece532a371c3434e329c7c79d8fd570fe53246061efbfada1708b38dbc",
+      "asset": "prismarine-physics/lib/features.json.patch",
+      "asset_sha256": "75330d6fea65e01ee4415ecf4835eb3b3822f4ad368e6561cf045974c589a97e",
+      "format": "patch"
+    },
+    {
+      "package": "prismarine-physics",
+      "version": "1.11.1",
+      "file": "index.js",
+      "original_sha256": "90f1c249a2a7b43f8e8cae8ef3a7f06b5f1fee5dad8d3efa09d8d9b2dd5a2719",
+      "patched_sha256": "f371f67805b23adaee9224214090f38a9b9883c5b87c2445026ea358dbdb5648",
+      "asset": "prismarine-physics/index.js.patch",
+      "asset_sha256": "4ec50276db9258c73009da25f0c8e4b5cc66c37229dcf492798f37c5b0a0c31b",
+      "format": "patch"
+    }
+  ],
+  "limitations": [
+    "26.3 has passed bounded vanilla LAN smoke tests, including one chest transfer workflow, bread consumption, command-driven Overworld/Nether return with camera and block-memory scope checks, sign writing, boat/horse mounting and dismounting, bed sleep/wake and full-hunger eating. Other containers/food, vehicle steering, actual portal traversal, End, authenticated signed chat and long-duration compatibility remain outside these native probes.",
+    "Some new-block collision shapes, material properties and physics behaviors remain unverified. Straw-bed collision and shelf-mushroom/colored-bed bounce were exercised on vanilla LAN; these are client trajectories without server corrections, not a numerical comparison against a native Java client. Slime and other new mechanics still need live coverage.",
+    "The reproduced colored-bed waypoint/grid mismatch is corrected and verified on vanilla LAN. Movement still accepts positive requested ranges plus a documented 0.05-block arrival tolerance; accepted completion is not proof of reaching the nominal radius. Receipts expose both checks. Broader geometry and route coverage remain incomplete.",
+    "Basic shaped/shapeless crafting recipes are supplemented from official 26.3 data. Special crafting, component-bearing results and every mixed-material tag combination have not been independently validated."
+  ],
+  "validation": {
+    "level": "vanilla_lan_smoke_tested",
+    "date": "2026-10-18",
+    "evidence": "validation.json"
+  },
+  "official_data": {
+    "client_sha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
+    "provenance": "official-data.json",
+    "derivation": "scripts/derive-minecraft-26-data.js"
+  }
+}

@@ -1,0 +1,62 @@
+@@ -32,17 +32,26 @@
+     clockNames = packet.entries.map(entry => entry.key.replace('minecraft:', ''))
+   })
+ 
++  // A server sends a clock's whole state only when it changes (joining, respawning, /time,
++  // a night slept through) and otherwise only the game time, every 20 game ticks. A clock
++  // moves `rate` ticks per game tick, and the game time stops, steps and speeds up with
++  // /tick exactly as the clocks do, so each clock is worked out from the game time of the
++  // packet that last set it. Counting the client's own physics ticks instead lost time
++  // whenever mineflayer stops physics (riding, dead, the chunk underfoot not loaded yet)
++  // and kept the clocks running under /tick freeze.
++  const clockStarts = {}
++
+   bot._client.on('update_time', (packet) => {
+     const age = longToBigInt(packet.age)
+     bot.time.bigAge = age
+     bot.time.age = Number(age)
+ 
+     if (packet.clockUpdates) {
++      // Only the clocks that changed are sent, so the others keep their last state.
+       for (const update of packet.clockUpdates) {
+-        // Only the clocks that changed are sent, so the others have to keep their state.
+-        // Copied instead of stored by reference because physicsTick below advances them.
+-        bot.time.clocks[clockNames[update.id] ?? `unknown_clock_${update.id}`] = { ...update }
++        clockStarts[clockNames[update.id] ?? `unknown_clock_${update.id}`] = { ...update, age }
+       }
++      for (const [name, start] of Object.entries(clockStarts)) bot.time.clocks[name] = clockAt(start, age)
+       applyPrimaryClock()
+     } else {
+       const time = longToBigInt(packet.time)
+@@ -54,23 +63,14 @@
+     bot.emit('time')
+   })
+ 
+-  // The server only sends update_time periodically, but every clock carries a rate and a
+-  // partial tick so the client is expected to keep them running in between.
+-  bot.on('physicsTick', () => {
+-    let advanced = false
+-    for (const clock of Object.values(bot.time.clocks)) {
+-      if (!clock.rate) continue
+-      clock.partialTick += clock.rate
+-      const fullTicks = Math.floor(clock.partialTick)
+-      if (fullTicks === 0) continue
+-      clock.partialTick -= fullTicks
+-      clock.totalTicks += fullTicks
+-      advanced = true
+-    }
+-    // The derived fields have to follow, otherwise bot.time.timeOfDay would disagree
+-    // with bot.time.clocks until the next packet arrives
+-    if (advanced) applyPrimaryClock()
+-  })
++  // The clock `start` (a clockUpdates entry and the game time it came with) at game time
++  // `age`: the server adds `rate` to the partial tick each game tick and carries whole ticks
++  // over, so a paused clock (rate 0) stays put.
++  function clockAt (start, age) {
++    const ticks = start.partialTick + start.rate * Number(age - start.age)
++    const whole = Math.floor(ticks)
++    return { id: start.id, totalTicks: Number(start.totalTicks) + whole, partialTick: ticks - whole, rate: start.rate }
++  }
+ 
+   function applyPrimaryClock () {
+     const clock = bot.time.clocks[PRIMARY_CLOCK] ?? lowestIdClock()

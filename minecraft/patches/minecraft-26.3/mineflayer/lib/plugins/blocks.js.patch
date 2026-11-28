@@ -1,0 +1,18 @@
+@@ -499,6 +499,17 @@
+       }
+     }
+ 
++    // 26.3 sends (pos, four lines, SignTextSlot) with no front flag before the
++    // lines, BACK 0 / FRONT 1 after them (official ServerboundSignUpdatePacket).
++    if (bot.registry.protocol?.play?.toServer?.types?.packet_update_sign?.[1]?.some(field => field.name === 'slot')) {
++      bot._client.write('update_sign', {
++        location: block.position,
++        lines: [signData.text1, signData.text2, signData.text3, signData.text4],
++        slot: back ? 0 : 1
++      })
++      return
++    }
++
+     bot._client.write('update_sign', {
+       location: block.position,
+       isFrontText: !back,

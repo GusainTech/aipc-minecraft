@@ -1,0 +1,86 @@
+/* Inter and the colour tokens, shared by the main window (styles.css) and Aro Mini (mini.css).
+   Electron nativeTheme applies the saved Dark / Light / System preference to both windows before paint. */
+@font-face {
+    font-family: 'Inter';
+    src: url('assets/InterVariable.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root {
+    color-scheme: light;
+    font-family: 'Inter', Arial, sans-serif;
+    font-optical-sizing: auto;
+    font-synthesis: none;
+    color: var(--text);
+    background: var(--canvas);
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --radius-panel: 28px;
+    --radius-bubble: 22px;
+    --radius-control: 16px;
+    --muted: #686c75;
+    --line: #e6e7eb;
+    --text: #1b1c1f;
+    --canvas: #ffffff;
+    --sidebar: #f5f5f4;
+    --sidebar-line: #ececea;
+    --selected: #e8e9e7;
+    --selected-hover: #dedfdd;
+    --surface: #f1f2f3;
+    --composer: #ffffff;
+    --composer-line: #ececec;
+    --composer-shadow: #0000000b;
+    --bubble: #f4f4f4;
+    --plus: #f3f3f3;
+    --plus-ink: #5d5d5d;
+    --hover: #f2f3f5;
+    --control-line: #dedfe4;
+    --control-focus: #aeb2bd;
+    --focus: #5469d4;
+    --primary: #222326;
+    --primary-hover: #383a3e;
+    --on-primary: #ffffff;
+    --placeholder: #646973;
+    --disabled: #eeeff1;
+    --disabled-ink: #888c95;
+    --error: #a64d3e;
+    --scrollbar: #d7d9de;
+    --dialog: #ffffff;
+    --shadow: #15171c1a;
+    --backdrop: #1b1c1f38;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --text: #eeeff1;
+        --canvas: #191919;
+        --sidebar: #171717;
+        --sidebar-line: #282a2d;
+        --muted: #a3a6af;
+        --line: #2b2d31;
+        --selected: #2c2c2e;
+        --selected-hover: #363638;
+        --surface: #28282a;
+        --composer: #222223;
+        --composer-line: #333335;
+        --composer-shadow: #0000001f;
+        --bubble: #2c2c2e;
+        --plus: #303032;
+        --plus-ink: #a3a6af;
+        --hover: #2b2b2d;
+        --control-line: #4d5058;
+        --control-focus: #858a96;
+        --focus: #bbc4e5;
+        --primary: #e8e7e4;
+        --primary-hover: #ffffff;
+        --on-primary: #1b1c1f;
+        --placeholder: #a3a6af;
+        --disabled: #33363c;
+        --disabled-ink: #a0a4ad;
+        --error: #f3a49a;
+        --scrollbar: #555961;
+        --dialog: #202022;
+        --shadow: #00000066;
+        --backdrop: #08090b99;
+    }
+}

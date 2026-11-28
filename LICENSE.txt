@@ -1,0 +1,8 @@
+Aro
+Copyright (c) 2026 RedQuest Inc. All rights reserved.
+
+Aro, including the companion engine in resources/companion, is proprietary software of RedQuest Inc. It is licensed, not sold, under the Aro Terms of Service (https://heyaro.app/terms). You may install and use it only to play with Aro as those terms allow.
+
+You may not copy, modify, distribute, sell, rent or sublicense it or make works based on it, and you may not reverse engineer, decompile or disassemble it or otherwise try to derive its source code, behaviour or data, except to the extent the law that applies to you allows this despite this limitation.
+
+Third-party components keep their own licenses: see resources/companion/THIRD_PARTY_NOTICES.md, LICENSE.electron.txt and LICENSES.chromium.html.

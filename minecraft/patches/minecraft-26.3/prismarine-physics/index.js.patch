@@ -1,0 +1,31 @@
+@@ -11,6 +11,11 @@ function makeSupportFeature (mcData) {
+ function Physics (mcData, world) {
+   const supportFeature = makeSupportFeature(mcData)
+   const blocksByName = mcData.blocksByName
++  // Official Java 26.3 Entity.restituteMovementAfterCollisions; older versions
++  // retain their existing movement behavior. Values come from the verified registry.
++  const blockRestitution = mcData.version.majorVersion === '26.3'
++    ? Object.fromEntries(Object.values(blocksByName).filter(block => block.bounceRestitution).map(block => [block.id, block.bounceRestitution]))
++    : null
+ 
+   // Block Slipperiness
+   // https://www.mcpk.wiki/w/index.php?title=Slipperiness
+@@ -305,7 +310,17 @@ function Physics (mcData, world) {
+     if (dx !== oldVelX) vel.x = 0
+     if (dz !== oldVelZ) vel.z = 0
+     if (dy !== oldVelY) {
+-      if (blockAtFeet && blockAtFeet.type === slimeBlockId && !entity.control.sneak) {
++      if (blockRestitution) {
++        const restitution = blockAtFeet ? (blockRestitution[blockAtFeet.type] || 0) : 0
++        const gravity = physics.gravity * (entity.slowFalling > 0 ? physics.slowFalling : 1)
++        if (entity.onGround && !entity.control.sneak && -oldVelY > gravity && restitution > 0) {
++          const elapsedFraction = dy / oldVelY
++          const partialDrag = 1 + elapsedFraction * (physics.airdrag - 1)
++          vel.y = (elapsedFraction * gravity - oldVelY) * partialDrag * restitution
++        } else {
++          vel.y = 0
++        }
++      } else if (blockAtFeet && blockAtFeet.type === slimeBlockId && !entity.control.sneak) {
+         vel.y = -vel.y
+       } else {
+         vel.y = 0

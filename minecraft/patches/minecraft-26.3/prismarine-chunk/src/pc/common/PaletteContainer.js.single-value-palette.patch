@@ -1,0 +1,6 @@
+--- a/src/pc/common/PaletteContainer.js
++++ b/src/pc/common/PaletteContainer.js
+@@ -145,1 +145,3 @@
+     this.value = options?.value ?? 0
++    // Let section searches skip a single state that cannot match.
++    this.palette = [this.value]

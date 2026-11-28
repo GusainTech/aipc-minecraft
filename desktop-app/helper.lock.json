@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "companion-helper",
+  "agentVersion": "0.19.2",
+  "fileName": "companion-helper.jar",
+  "commit": "c584febf6e5b25f501a5eedaf357e892e6ec0a5d",
+  "repository": "https://github.com/jsfood/companion-helper.git",
+  "sha256": "8233d985d7e6ba3c6e9e54f8079f61c89e37d98fb3c2a86dcb7620db594acc89",
+  "size": 896619,
+  "javaRelease": 8,
+  "builtWith": "javac 21.0.13.0.2",
+  "notes": "Built from the pinned commit with npm run build; staged into build/helper by npm run stage:helper; installed at runtime to C:/Users/Public/CompanionDesktop/helper/<agentVersion>/companion-helper.jar"
+}
